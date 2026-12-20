@@ -363,9 +363,10 @@ const Footer = () => {
               </div>
             </div>
             <div>
-              <h4 className="col-title">Account</h4>
+              <h4 className="col-title">Account &amp; Support</h4>
               <div className="col-links">
                 <a href="https://app.gamiflow.com/auth/login" className="link-text" style={{ textDecoration: 'none' }}>Log in</a>
+                <a href="mailto:support@gamiflow.com" className="link-text" style={{ textDecoration: 'none' }}>Support</a>
               </div>
             </div>
           </div>
@@ -527,13 +528,17 @@ const Footer = () => {
                 </div>
               </div>
 
-              {/* Account & Copyright Column */}
+              {/* Account, Support & Copyright Column */}
               <div style={{ display: 'flex', flexDirection: 'column', width: '260px' }}>
-                <h4 className="col-title">Account</h4>
+                <h4 className="col-title">Account &amp; Support</h4>
                 <div className="col-links">
                   <a href="https://app.gamiflow.com/auth/login" className="link-item" style={{ textDecoration: 'none' }}>
                     <div className="link-dot" />
                     <p className="link-text">Log in</p>
+                  </a>
+                  <a href="mailto:support@gamiflow.com" className="link-item" style={{ textDecoration: 'none' }}>
+                    <div className="link-dot" />
+                    <p className="link-text">support@gamiflow.com</p>
                   </a>
                 </div>
                 <p className="copyright-text">

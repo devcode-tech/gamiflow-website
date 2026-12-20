@@ -11,6 +11,9 @@ interface CampaignCard {
   actionLabel: string;
   href: string;
   artworkSrc: string;
+  artworkSrcSet: string;
+  artworkWidth: number;
+  artworkHeight: number;
   artworkAlt: string;
   cardBg: string;
   borderColor: string;
@@ -23,7 +26,10 @@ const CAMPAIGN_CARDS: CampaignCard[] = [
     formatLabel: 'Spin Wheel',
     actionLabel: 'Play Spin Wheel',
     href: '/play/spin-wheel',
-    artworkSrc: '/demos/art/morning-spin.png',
+    artworkSrc: '/demos/art/morning-spin.webp',
+    artworkSrcSet: '/demos/art/morning-spin-640.webp 640w, /demos/art/morning-spin.webp 875w',
+    artworkWidth: 875,
+    artworkHeight: 656,
     artworkAlt: 'Roast & Bloom Café Morning Spin wheel with 15% Off and Try Again sectors',
     cardBg: '#FBF6F0',
     borderColor: '#E6D5C3',
@@ -34,7 +40,10 @@ const CAMPAIGN_CARDS: CampaignCard[] = [
     formatLabel: 'Tap Reaction',
     actionLabel: 'Play Tap Reaction',
     href: '/play/tap-reaction',
-    artworkSrc: '/demos/art/coffee-rush.png',
+    artworkSrc: '/demos/art/coffee-rush.webp',
+    artworkSrcSet: '/demos/art/coffee-rush-640.webp 640w, /demos/art/coffee-rush.webp 1216w',
+    artworkWidth: 1216,
+    artworkHeight: 912,
     artworkAlt: 'Roast & Bloom Café Coffee Rush Tap Reaction round in progress with active targets, timer, and score',
     cardBg: '#1E102B',
     borderColor: '#3B2352',
@@ -109,6 +118,12 @@ const GamePreviewSection = () => {
               >
                 <img
                   src={card.artworkSrc}
+                  srcSet={card.artworkSrcSet}
+                  sizes="(max-width: 767px) calc(100vw - 32px), 504px"
+                  width={card.artworkWidth}
+                  height={card.artworkHeight}
+                  loading="lazy"
+                  decoding="async"
                   alt={card.artworkAlt}
                   className="block w-full h-full object-cover object-center transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:scale-[1.015]"
                 />

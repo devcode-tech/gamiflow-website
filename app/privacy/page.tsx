@@ -80,6 +80,17 @@ export default function PrivacyPage() {
           The Gamiflow application uses core hosting, database, and authentication infrastructure to run workspaces, store campaign data, and serve public games. Optional features—such as bot protection on participant forms, transactional/reward email delivery, error monitoring, and merchant-configured outbound webhooks—process only the data required for those features when enabled.
         </p>
       </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-[#0F172A] m-0">6. Contact for Privacy &amp; Support</h2>
+        <p className="m-0">
+          For privacy questions or requests, email{' '}
+          <a href="mailto:support@gamiflow.com" className="text-[#1D4ED8] font-semibold underline">
+            support@gamiflow.com
+          </a>
+          . For participant data collected inside a merchant&apos;s published experience, please also contact the merchant operating that promotion.
+        </p>
+      </section>
     </LegalPageShell>
   );
 }
