@@ -13,7 +13,7 @@ import FooterGrowlio from '@/components/templates/smm-agency-landing-page-growli
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen overflow-x-clip">
       <HeaderGrowlio />
       <GamePreviewGrowlio />
       <OurServicesGrowlio />
