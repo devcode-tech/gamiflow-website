@@ -6,6 +6,13 @@ export const metadata: Metadata = {
   title: 'Terms & Conditions | Gamiflow',
   description:
     'Product terms overview covering website visitors, merchant accounts, and interactive game experiences.',
+  alternates: { canonical: '/terms' },
+  openGraph: {
+    title: 'Terms & Conditions | Gamiflow',
+    description:
+      'Product terms overview covering website visitors, merchant accounts, and interactive game experiences.',
+    url: 'https://gamiflow.com/terms',
+  },
 };
 
 export default function TermsPage() {

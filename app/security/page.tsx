@@ -5,6 +5,13 @@ export const metadata: Metadata = {
   title: 'Security | Gamiflow',
   description:
     'Plain-language overview of the technical security controls implemented in Gamiflow.',
+  alternates: { canonical: '/security' },
+  openGraph: {
+    title: 'Security | Gamiflow',
+    description:
+      'Plain-language overview of the technical security controls implemented in Gamiflow.',
+    url: 'https://gamiflow.com/security',
+  },
 };
 
 export default function SecurityPage() {

@@ -5,6 +5,13 @@ export const metadata: Metadata = {
   title: 'Privacy Policy | Gamiflow',
   description:
     'How Gamiflow handles data for website visitors, merchant accounts, and game participants.',
+  alternates: { canonical: '/privacy' },
+  openGraph: {
+    title: 'Privacy Policy | Gamiflow',
+    description:
+      'How Gamiflow handles data for website visitors, merchant accounts, and game participants.',
+    url: 'https://gamiflow.com/privacy',
+  },
 };
 
 export default function PrivacyPage() {

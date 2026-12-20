@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
@@ -390,7 +392,7 @@ const styles = {
     fontWeight: 400,
     fontSize: '16px',
     lineHeight: '26px',
-    color: '#2563EB',
+    color: '#1D4ED8',
     margin: 0,
     width: '598px',
   },
@@ -482,7 +484,7 @@ const styles = {
     fontWeight: 500,
     fontSize: '18px',
     lineHeight: '22px',
-    color: '#2563EB',
+    color: '#1D4ED8',
   },
   bottomRightText: {
     position: 'absolute',
@@ -494,7 +496,7 @@ const styles = {
     fontWeight: 400,
     fontSize: '16px',
     lineHeight: '26px',
-    color: '#2563EB',
+    color: '#1D4ED8',
     margin: 0,
   }
 } satisfies Record<string, React.CSSProperties>;

@@ -53,11 +53,11 @@ const Testimonials = () => {
                   animate={{ rotate: 360 }}
                   transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}
                 >
-                  <Sparkle size={18} className="text-[#2563EB] fill-[#2563EB]" />
+                  <Sparkle size={18} className="text-[#1D4ED8] fill-[#2563EB]" />
                 </motion.div>
               </div>
               <div className="px-4 py-2.5 rounded-full border border-[#BFDBFE] flex items-center justify-center bg-white shadow-xs">
-                <span className="text-[15px] font-semibold text-[#2563EB] tracking-tight whitespace-nowrap">
+                <span className="text-[15px] font-semibold text-[#1D4ED8] tracking-tight whitespace-nowrap">
                   Built for Real Operations
                 </span>
               </div>
@@ -69,7 +69,7 @@ const Testimonials = () => {
             >
               Operational controls
               <br />
-              <span className="text-[#2563EB]">built into Gamiflow</span>
+              <span className="text-[#1D4ED8]">built into Gamiflow</span>
             </h2>
           </div>
 
@@ -98,19 +98,19 @@ const Testimonials = () => {
 
             <div className="space-y-[16px] mb-[32px]">
               <div className="flex items-center gap-[12px]">
-                <MapPin size={17} className="text-[#2563EB] shrink-0" />
+                <MapPin size={17} className="text-[#1D4ED8] shrink-0" />
                 <span className="text-[14px] text-[#334155] font-medium tracking-tight">
                   1 live Experience per location, inherited by Touchpoints
                 </span>
               </div>
               <div className="flex items-center gap-[12px]">
-                <Shield size={17} className="text-[#2563EB] shrink-0" />
+                <Shield size={17} className="text-[#1D4ED8] shrink-0" />
                 <span className="text-[14px] text-[#334155] font-medium tracking-tight">
                   Origin-locked embeds &amp; SHA-256 hashed codes
                 </span>
               </div>
               <div className="flex items-center gap-[12px]">
-                <Layers size={17} className="text-[#2563EB] shrink-0" />
+                <Layers size={17} className="text-[#1D4ED8] shrink-0" />
                 <span className="text-[14px] text-[#334155] font-medium tracking-tight">
                   Reusable Themes, Saved Games &amp; versioned Forms
                 </span>
@@ -192,7 +192,7 @@ const Testimonials = () => {
                     key={idx}
                     className="bg-white p-6 rounded-[24px] border border-[#E2E8F0] shadow-xs flex flex-col shrink-0"
                   >
-                    <div className="flex items-center gap-1.5 mb-3 text-[#2563EB] text-[12px] font-bold uppercase tracking-wider">
+                    <div className="flex items-center gap-1.5 mb-3 text-[#1D4ED8] text-[12px] font-bold uppercase tracking-wider">
                       <CheckCircle2 size={14} className="shrink-0" />
                       <span>In App Source</span>
                     </div>
@@ -200,7 +200,7 @@ const Testimonials = () => {
                       {item.quote}
                     </p>
                     <div className="mt-auto flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#2563EB] font-bold text-[12px] flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] font-bold text-[12px] flex items-center justify-center shrink-0">
                         {item.initials}
                       </div>
                       <div>

@@ -4,7 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 const Badge = ({ children }: { children: React.ReactNode }) => (
-  <span className="bg-[#EFF6FF] text-[#2563EB] text-[11px] font-semibold px-2 py-0.5 rounded-full border border-[#BFDBFE]/60">
+  <span className="bg-[#EFF6FF] text-[#1D4ED8] text-[11px] font-semibold px-2 py-0.5 rounded-full border border-[#BFDBFE]/60">
     {children}
   </span>
 );
@@ -13,8 +13,8 @@ const FilterPill = ({ children, active = false }: { children: React.ReactNode; a
   <span
     className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border flex items-center gap-1.5 ${
       active
-        ? 'bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE]'
-        : 'bg-[#F4F5F5] text-[#64748B] border-transparent'
+        ? 'bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]'
+        : 'bg-[#F4F5F5] text-[#475569] border-transparent'
     }`}
   >
     <span>⚙</span>
@@ -34,7 +34,7 @@ const CardFooter = ({ title, description }: { title: string; description: string
     <button
       type="button"
       onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
-      className="text-[#2563EB] text-[13.5px] font-semibold flex items-center gap-1.5 group hover:text-[#1D4ED8] cursor-pointer bg-transparent border-0 p-0"
+      className="text-[#1D4ED8] text-[13.5px] font-semibold flex items-center gap-1.5 group hover:text-[#1D4ED8] cursor-pointer bg-transparent border-0 p-0"
     >
       Learn More
       <svg
@@ -78,7 +78,7 @@ const BentoFeaturesSection = () => {
           <div>
             <div className="flex items-center gap-2 mb-3">
               <span className="w-2 h-2 rounded-[2px] bg-[#2563EB]" />
-              <span className="text-[14px] font-semibold uppercase tracking-[0.08em] text-[#2563EB]">
+              <span className="text-[14px] font-semibold uppercase tracking-[0.08em] text-[#1D4ED8]">
                 Platform Architecture
               </span>
             </div>
@@ -132,7 +132,7 @@ const BentoFeaturesSection = () => {
                   <span
                     key={tab}
                     className={`px-2.5 py-1 rounded-md cursor-pointer ${
-                      idx === 0 ? 'bg-[#2563EB] text-white shadow-sm' : 'text-[#64748B]'
+                      idx === 0 ? 'bg-[#1D4ED8] text-white shadow-sm' : 'text-[#475569]'
                     }`}
                   >
                     {tab}
@@ -243,7 +243,7 @@ const BentoFeaturesSection = () => {
 
               <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-3 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-7 h-7 rounded-full bg-[#DBEAFE] text-[#2563EB] text-[11px] font-bold flex items-center justify-center">
+                  <div className="w-7 h-7 rounded-full bg-[#DBEAFE] text-[#1D4ED8] text-[11px] font-bold flex items-center justify-center">
                     QR
                   </div>
                   <span className="text-[13px] font-medium text-[#334155]">Switch live game anytime</span>
@@ -253,16 +253,16 @@ const BentoFeaturesSection = () => {
 
               <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-3 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <span className="text-[14px] text-[#2563EB]">🔗</span>
+                  <span className="text-[14px] text-[#1D4ED8]">🔗</span>
                   <span className="text-[13px] font-medium text-[#334155]">Shareable creator link</span>
                 </div>
                 <FilterPill active>Live</FilterPill>
               </div>
 
-              <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-3 flex items-center justify-between opacity-75">
+              <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-3 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <span className="text-[14px] text-[#64748B]">✎</span>
-                  <span className="text-[13px] font-medium text-[#475569]">Website Thank You embed</span>
+                  <span className="text-[14px] text-[#475569]">✎</span>
+                  <span className="text-[13px] font-medium text-[#334155]">Website Thank You embed</span>
                 </div>
                 <FilterPill>Ready</FilterPill>
               </div>
@@ -370,7 +370,7 @@ const BentoFeaturesSection = () => {
             <div className="bg-white rounded-[20px] border border-[#E2E8F0] p-6 pb-5 flex flex-col h-[443px] overflow-hidden shadow-[0_8px_24px_rgba(37,99,235,0.04)]">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[12px] font-semibold text-[#0F172A]">Staff Redemption</span>
-                <span className="text-[10px] font-bold text-[#2563EB] bg-[#EFF6FF] px-2 py-0.5 rounded-full">Example</span>
+                <span className="text-[10px] font-bold text-[#1D4ED8] bg-[#EFF6FF] px-2 py-0.5 rounded-full">Example</span>
               </div>
 
               <div
@@ -392,7 +392,7 @@ const BentoFeaturesSection = () => {
 
                   <div className="flex items-center justify-between text-[12px]">
                     <span className="font-mono font-bold text-[#0F172A]">SAMPLE-CODE</span>
-                    <span className="flex items-center gap-1.5 font-semibold text-[#2563EB]">
+                    <span className="flex items-center gap-1.5 font-semibold text-[#1D4ED8]">
                       <motion.span
                         initial={{ scale: 0 }}
                         whileInView={{ scale: 1 }}
@@ -405,9 +405,9 @@ const BentoFeaturesSection = () => {
                   </div>
                 </div>
 
-                <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-3.5 opacity-90">
-                  <div className="flex items-center gap-2 text-[11px] text-[#64748B] font-semibold">
-                    <span className="text-[#2563EB]">✓</span> Location-checked
+                <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-3.5">
+                  <div className="flex items-center gap-2 text-[11px] text-[#475569] font-semibold">
+                    <span className="text-[#1D4ED8]">✓</span> Location-checked
                   </div>
                   <div className="flex items-center justify-between mt-1">
                     <span className="text-[14px] font-bold text-[#0F172A]">Wrong branch rejected</span>

@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
@@ -137,9 +139,6 @@ const Header = () => {
   return (
     <div style={isMobile ? { ...styles.fullWidthWrapper, height: 'auto', minHeight: '100vh', padding: '20px', boxSizing: 'border-box', position: 'relative' } : styles.fullWidthWrapper}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap');
-        
-        
         .cta-btn:hover {
           opacity: 0.9;
         }
@@ -194,17 +193,22 @@ const Header = () => {
           backgroundColor: isMenuOpen ? '#ddebfb' : 'transparent'
         } : styles.navBar}>
           {/* Logo Group */}
-          <div style={styles.logoGroup} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            <svg width="24" height="22" viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 0L23.5 11L12 22L0.5 11L12 0Z" fill="#2563EB"/>
+          <button
+            type="button"
+            style={{ ...styles.logoGroup, background: 'transparent', border: 'none', padding: 0 }}
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            aria-label="Gamiflow — back to top"
+          >
+            <svg width="24" height="22" viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 0L23.5 11L12 22L0.5 11L12 0Z" fill="#1D4ED8"/>
               <path d="M12 5L18 11L12 17L6 11L12 5Z" fill="#ddebfb"/>
-              <circle cx="12" cy="11" r="2.5" fill="#2563EB" />
+              <circle cx="12" cy="11" r="2.5" fill="#1D4ED8" />
             </svg>
-            <span style={styles.logoText}>Gamiflow</span>
-          </div>
+            <span style={{ ...styles.logoText, color: '#1D4ED8' }}>Gamiflow</span>
+          </button>
 
           {!isMobile && (
-            <div style={styles.menuGroup}>
+            <nav aria-label="Primary navigation" style={styles.menuGroup}>
               {[
                 { label: 'Preview', target: 'game-preview' },
                 { label: 'Experiences', target: 'experiences' },
@@ -214,44 +218,50 @@ const Header = () => {
                 { label: 'Pricing', target: 'pricing' },
                 { label: 'FAQ', target: 'faq' }
               ].map((item, idx) => (
-                <div
+                <a
                   key={idx}
-                  style={styles.menuItem}
+                  href={`#${item.target}`}
+                  style={{ ...styles.menuItem, textDecoration: 'none' }}
                   className="nav-item"
-                  onClick={() => document.getElementById(item.target)?.scrollIntoView({ behavior: 'smooth' })}
                 >
-                  <div style={styles.menuDot}></div>
-                  <span style={styles.menuText}>{item.label}</span>
-                </div>
+                  <div style={{ ...styles.menuDot, backgroundColor: '#2563EB' }} aria-hidden="true"></div>
+                  <span style={{ ...styles.menuText, color: '#1D4ED8' }}>{item.label}</span>
+                </a>
               ))}
-            </div>
+            </nav>
           )}
 
           {isMobile ? (
-            <div style={{ cursor: 'pointer', padding: '8px' }} onClick={() => setIsMenuOpen(!isMenuOpen)}>
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <button
+              type="button"
+              aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMenuOpen}
+              style={{ cursor: 'pointer', padding: '8px', background: 'transparent', border: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <line x1="4" y1="12" x2="20" y2="12"></line>
                 <line x1="4" y1="6" x2="20" y2="6"></line>
                 <line x1="4" y1="18" x2="20" y2="18"></line>
               </svg>
-            </div>
+            </button>
           ) : (
             <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
               <a
                 href="https://app.gamiflow.com/auth/login"
-                style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: '15px', color: '#2563EB', cursor: 'pointer', textDecoration: 'none' }}
+                style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 600, fontSize: '15px', color: '#1D4ED8', cursor: 'pointer', textDecoration: 'none' }}
               >
                 Log in
               </a>
-              <div
-                style={styles.startProject}
+              <a
+                href="#pricing"
+                style={{ ...styles.startProject, textDecoration: 'none' }}
                 className="nav-item"
-                onClick={() => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })}
               >
-                <div style={{ ...styles.menuDot, backgroundColor: '#2563EB' }}></div>
-                <span style={styles.startProjectText}>Start Creating</span>
-                <div style={{ ...styles.menuDot, backgroundColor: '#2563EB' }}></div>
-              </div>
+                <div style={{ ...styles.menuDot, backgroundColor: '#2563EB' }} aria-hidden="true"></div>
+                <span style={{ ...styles.startProjectText, color: '#1D4ED8' }}>Start Creating</span>
+                <div style={{ ...styles.menuDot, backgroundColor: '#2563EB' }} aria-hidden="true"></div>
+              </a>
             </div>
           )}
 
@@ -280,35 +290,31 @@ const Header = () => {
                 { label: 'Pricing', target: 'pricing' },
                 { label: 'FAQ', target: 'faq' }
               ].map((item, idx) => (
-                <div
+                <a
                   key={idx}
-                  style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer' }}
-                  onClick={() => {
-                    setIsMenuOpen(false);
-                    document.getElementById(item.target)?.scrollIntoView({ behavior: 'smooth' });
-                  }}
+                  href={`#${item.target}`}
+                  style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer', textDecoration: 'none' }}
+                  onClick={() => setIsMenuOpen(false)}
                 >
-                  <div style={{ width: '6px', height: '6px', backgroundColor: '#2563EB', borderRadius: '50%' }}></div>
-                  <span style={{ fontFamily: 'Inter Tight', fontSize: '17px', fontWeight: 500, color: '#2563EB' }}>{item.label}</span>
-                </div>
+                  <div style={{ width: '6px', height: '6px', backgroundColor: '#2563EB', borderRadius: '50%' }} aria-hidden="true"></div>
+                  <span style={{ fontFamily: 'Inter Tight', fontSize: '17px', fontWeight: 500, color: '#1D4ED8' }}>{item.label}</span>
+                </a>
               ))}
               <a
                 href="https://app.gamiflow.com/auth/login"
                 onClick={() => setIsMenuOpen(false)}
                 style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none' }}
               >
-                <div style={{ width: '6px', height: '6px', backgroundColor: '#2563EB', borderRadius: '50%' }}></div>
-                <span style={{ fontFamily: 'Inter Tight', fontSize: '17px', fontWeight: 500, color: '#2563EB' }}>Log in</span>
+                <div style={{ width: '6px', height: '6px', backgroundColor: '#2563EB', borderRadius: '50%' }} aria-hidden="true"></div>
+                <span style={{ fontFamily: 'Inter Tight', fontSize: '17px', fontWeight: 500, color: '#1D4ED8' }}>Log in</span>
               </a>
-              <div
-                style={{ ...styles.startProject, alignSelf: 'flex-start', marginTop: '10px' }}
-                onClick={() => {
-                  setIsMenuOpen(false);
-                  document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' });
-                }}
+              <a
+                href="#pricing"
+                style={{ ...styles.startProject, alignSelf: 'flex-start', marginTop: '10px', textDecoration: 'none' }}
+                onClick={() => setIsMenuOpen(false)}
               >
-                <span style={styles.startProjectText}>Start Creating</span>
-              </div>
+                <span style={{ ...styles.startProjectText, color: '#1D4ED8' }}>Start Creating</span>
+              </a>
             </div>
           )}
         </div>
@@ -342,87 +348,46 @@ const Header = () => {
               fontSize: '12px',
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
-              color: '#2563EB'
+              color: '#1D4ED8'
             }}>
               Playable Experiences Platform
             </span>
           </div>
 
-          <motion.h1 
+          <h1
             style={isMobile ? {
               fontFamily: "'Orbitron', sans-serif",
               fontWeight: 700,
               fontSize: '42px',
               lineHeight: '1.1',
-              color: '#2563EB'
+              color: '#1D4ED8',
+              margin: 0
             } : styles.heroTitle}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, amount: 0.5 }}
-            variants={{
-              visible: { transition: { staggerChildren: 0.08 } },
-              hidden: {}
-            }}
           >
-            {"Turn everyday interactions into playable experiences.".split(" ").map((word, i, arr) => (
-              <React.Fragment key={i}>
-                <span style={{ overflow: 'hidden', display: 'inline-flex', verticalAlign: 'top' }}>
-                  <motion.span
-                    variants={{
-                      hidden: { y: '-100%', opacity: 0 },
-                      visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
-                    }}
-                  >
-                    {word}
-                  </motion.span>
-                </span>
-                {i < arr.length - 1 && ' '}
-              </React.Fragment>
-            ))}
-          </motion.h1>
+            Turn everyday interactions into playable experiences.
+          </h1>
 
-          <motion.p 
+          <p
             style={isMobile ? {
               fontFamily: "'Inter Tight', sans-serif",
               fontWeight: 500,
               fontSize: '15px',
               lineHeight: '1.5',
               color: '#1E3A8A',
-              opacity: 0.85
+              margin: 0
             } : styles.heroSubtitle}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, amount: 0.5 }}
-            variants={{
-              visible: { transition: { staggerChildren: 0.02, delayChildren: 0.3 } },
-              hidden: {}
-            }}
           >
-            {"Create interactive mini-games that engage your audience, reward participation, and make every interaction more memorable. Whether you're a business, agency, or creator, Gamiflow turns engagement into play.".split(" ").map((word, i, arr) => (
-              <React.Fragment key={i}>
-                <span style={{ overflow: 'hidden', display: 'inline-flex', verticalAlign: 'top' }}>
-                  <motion.span
-                    variants={{
-                      hidden: { y: '-100%', opacity: 0 },
-                      visible: { y: 0, opacity: 1, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } }
-                    }}
-                  >
-                    {word}
-                  </motion.span>
-                </span>
-                {i < arr.length - 1 && ' '}
-              </React.Fragment>
-            ))}
-          </motion.p>
+            Create interactive mini-games that engage your audience, reward participation, and make every interaction more memorable. Whether you&apos;re a business, agency, or creator, Gamiflow turns engagement into play.
+          </p>
 
           <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', alignItems: isMobile ? 'center' : 'center', gap: '16px' }}>
             {/* Primary CTA */}
-            <div
+            <a
+              href="#pricing"
               className="animated-btn"
-              style={isMobile ? { ...styles.ctaWrapper, marginTop: 0 } : styles.ctaWrapper}
-              onClick={() => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })}
+              style={{ ...(isMobile ? { ...styles.ctaWrapper, marginTop: 0 } : styles.ctaWrapper), textDecoration: 'none' }}
             >
-              <div style={styles.ctaIconCircle}>
+              <div style={styles.ctaIconCircle} aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M6 5L13 12L6 19" stroke="white" strokeWidth="2.5" strokeLinecap="square" strokeDasharray="4 5" />
                   <path d="M13 5L20 12L13 19" stroke="white" strokeWidth="2.5" strokeLinecap="square" strokeDasharray="4 5" />
@@ -431,31 +396,32 @@ const Header = () => {
               <div style={styles.ctaTextPill}>
                 <span style={styles.ctaText}>Start Creating</span>
               </div>
-            </div>
+            </a>
 
             {/* Secondary CTA */}
-            <div
+            <a
+              href="#experiences"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
                 padding: '14px 22px',
                 borderRadius: '100px',
-                border: '1.5px solid rgba(37, 99, 235, 0.3)',
+                border: '1.5px solid rgba(29, 78, 216, 0.35)',
                 cursor: 'pointer',
-                backgroundColor: 'transparent'
+                backgroundColor: 'transparent',
+                textDecoration: 'none'
               }}
-              onClick={() => document.getElementById('experiences')?.scrollIntoView({ behavior: 'smooth' })}
             >
               <span style={{
                 fontFamily: "'Inter Tight', sans-serif",
                 fontWeight: 600,
                 fontSize: '16px',
-                color: '#2563EB'
+                color: '#1D4ED8'
               }}>
                 Explore Experiences →
               </span>
-            </div>
+            </a>
           </div>
 
           {/* Supporting Microcopy */}
@@ -627,10 +593,10 @@ const Header = () => {
                 <svg width="16" height="14" viewBox="0 0 24 22" fill="none">
                   <path d="M12 0L23.5 11L12 22L0.5 11L12 0Z" fill="#2563EB"/>
                 </svg>
-                <span style={{ fontFamily: 'Inter Tight', fontSize: '13px', fontWeight: 700, color: '#2563EB' }}>Gamiflow Brand</span>
+                <span style={{ fontFamily: 'Inter Tight', fontSize: '13px', fontWeight: 700, color: '#1E3A8A' }}>Gamiflow Brand</span>
               </div>
 
-              <h4 style={{ fontFamily: "'Orbitron', sans-serif", fontSize: '20px', color: '#2563EB', margin: '0 0 4px 0', textAlign: 'center' }}>
+              <h4 style={{ fontFamily: "'Orbitron', sans-serif", fontSize: '20px', color: '#1E3A8A', margin: '0 0 4px 0', textAlign: 'center' }}>
                 Spin the Wheel!
               </h4>
               <p style={{ fontFamily: 'Inter Tight', fontSize: '10px', color: '#1E3A8A', opacity: 0.8, margin: '0 0 16px 0', textAlign: 'center' }}>
@@ -674,7 +640,7 @@ const Header = () => {
                     justifyContent: 'center',
                     fontWeight: 700,
                     fontSize: '11px',
-                    color: '#2563EB'
+                    color: '#1D4ED8'
                   }}>
                     WIN
                   </div>
@@ -686,7 +652,7 @@ const Header = () => {
                 marginTop: 'auto',
                 width: '100%',
                 padding: '10px 0',
-                backgroundColor: '#2563EB',
+                backgroundColor: '#1D4ED8',
                 borderRadius: '999px',
                 display: 'flex',
                 alignItems: 'center',
@@ -694,7 +660,7 @@ const Header = () => {
                 boxShadow: '0 6px 16px rgba(37, 99, 235, 0.3)',
                 cursor: 'pointer'
               }}>
-                <span style={{ fontFamily: 'Inter Tight', fontSize: '13px', fontWeight: 700, color: '#FEFFFE' }}>
+                <span style={{ fontFamily: 'Inter Tight', fontSize: '13px', fontWeight: 700, color: '#FFFFFF' }}>
                   Spin Now 🎯
                 </span>
               </div>
@@ -734,8 +700,8 @@ const Header = () => {
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{ fontFamily: 'Inter Tight', fontSize: '14px', fontWeight: 800, color: '#2563EB' }}>10% OFF UNLOCKED</span>
-                <span style={{ fontFamily: 'Inter Tight', fontSize: '11px', color: '#6A7381', fontWeight: 600 }}>Code: REWARD-10</span>
+                <span style={{ fontFamily: 'Inter Tight', fontSize: '14px', fontWeight: 800, color: '#1D4ED8' }}>10% OFF UNLOCKED</span>
+                <span style={{ fontFamily: 'Inter Tight', fontSize: '11px', color: '#475569', fontWeight: 600 }}>Code: REWARD-10</span>
               </div>
             </motion.div>
           )}
@@ -770,7 +736,7 @@ const Header = () => {
                   <rect x="18" y="18" width="4" height="4" />
                 </svg>
               </div>
-              <span style={{ fontFamily: 'Inter Tight', fontSize: '10px', fontWeight: 700, color: '#2563EB' }}>Scan & Play</span>
+              <span style={{ fontFamily: 'Inter Tight', fontSize: '10px', fontWeight: 700, color: '#1D4ED8' }}>Scan & Play</span>
             </motion.div>
           )}
 
@@ -802,13 +768,13 @@ const Header = () => {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#2563EB'
+                color: '#1D4ED8'
               }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
                 <span style={{ fontFamily: 'Inter Tight', fontSize: '12px', fontWeight: 700, color: '#1E283B' }}>Your reward is ready!</span>
-                <span style={{ fontFamily: 'Inter Tight', fontSize: '10px', color: '#2563EB', fontWeight: 600 }}>Sent to customer inbox</span>
+                <span style={{ fontFamily: 'Inter Tight', fontSize: '10px', color: '#1D4ED8', fontWeight: 600 }}>Sent to customer inbox</span>
               </div>
             </motion.div>
           )}
@@ -861,7 +827,7 @@ const styles = {
     fontWeight: 700,
     fontSize: '21px',
     letterSpacing: '-0.02em',
-    color: '#2563EB',
+    color: '#1D4ED8',
   },
   menuGroup: {
     display: 'flex',
@@ -904,7 +870,7 @@ const styles = {
     fontFamily: "'Inter Tight', sans-serif",
     fontWeight: 600,
     fontSize: '16px',
-    color: '#2563EB',
+    color: '#1D4ED8',
   },
   heroContent: {
     display: 'flex',
@@ -925,7 +891,7 @@ const styles = {
     fontSize: '52px',
     lineHeight: '60px',
     letterSpacing: '-0.02em',
-    color: '#2563EB',
+    color: '#1D4ED8',
     margin: 0,
   },
   heroSubtitle: {
@@ -1014,7 +980,7 @@ const styles = {
     fontFamily: "'Inter Tight', sans-serif",
     fontWeight: 600,
     fontSize: '13px',
-    color: '#2563EB',
+    color: '#1D4ED8',
   }
 } satisfies Record<string, React.CSSProperties>;
 

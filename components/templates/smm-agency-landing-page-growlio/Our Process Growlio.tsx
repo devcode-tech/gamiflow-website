@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
 
@@ -7,7 +9,7 @@ const ProcessCreateDesign = () => (
     <div style={{ flex: 1, backgroundColor: '#F8FAFC', borderRadius: '16px', padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: '14px', justifyContent: 'center' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <h4 style={{ margin: 0, fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#0F172A' }}>Game Library & Brand Themes</h4>
-        <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', backgroundColor: '#EFF6FF', padding: '4px 10px', borderRadius: '999px' }}>Step 01</span>
+        <span style={{ fontSize: '11px', fontWeight: 700, color: '#1D4ED8', backgroundColor: '#EFF6FF', padding: '4px 10px', borderRadius: '999px' }}>Step 01</span>
       </div>
       
       <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
@@ -42,12 +44,12 @@ const ProcessCreateDesign = () => (
       <div style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: '16px', border: '1px solid #E2E8F0', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
         <h5 style={{ margin: 0, fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '14px', color: '#0F172A' }}>Brand Identity</h5>
         <p style={{ margin: 0, fontSize: '11px', color: '#64748B' }}>Custom logos, fonts, colors & background assets</p>
-        <span style={{ fontSize: '10px', color: '#2563EB', fontWeight: 700 }}>✓ Matches your brand</span>
+        <span style={{ fontSize: '10px', color: '#1D4ED8', fontWeight: 700 }}>✓ Matches your brand</span>
       </div>
       <div style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: '16px', border: '1px solid #E2E8F0', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
         <h5 style={{ margin: 0, fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '14px', color: '#0F172A' }}>No Code Setup</h5>
         <p style={{ margin: 0, fontSize: '11px', color: '#64748B' }}>Start with a proven game, not a blank canvas</p>
-        <span style={{ fontSize: '10px', color: '#2563EB', fontWeight: 700 }}>✓ Ready in minutes</span>
+        <span style={{ fontSize: '10px', color: '#1D4ED8', fontWeight: 700 }}>✓ Ready in minutes</span>
       </div>
     </div>
   </div>
@@ -59,12 +61,12 @@ const ProcessRewardsDesign = () => (
     <div style={{ flex: 1, backgroundColor: '#F8FAFC', borderRadius: '16px', padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: '14px', justifyContent: 'center' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <h4 style={{ margin: 0, fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#0F172A' }}>Flexible Reward Management</h4>
-        <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', backgroundColor: '#EFF6FF', padding: '4px 10px', borderRadius: '999px' }}>Step 02</span>
+        <span style={{ fontSize: '11px', fontWeight: 700, color: '#1D4ED8', backgroundColor: '#EFF6FF', padding: '4px 10px', borderRadius: '999px' }}>Step 02</span>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
         {[
-          { label: '10% OFF Welcome Code', pct: 45, color: '#2563EB' },
+          { label: '10% OFF Welcome Code', pct: 45, color: '#1D4ED8' },
           { label: 'Free Add-On Voucher', pct: 25, color: '#3B82F6' },
           { label: '15% OFF Next Order', pct: 20, color: '#60A5FA' },
           { label: 'Mystery Gift Prize', pct: 10, color: '#93C5FD' }
@@ -83,12 +85,12 @@ const ProcessRewardsDesign = () => (
     <div style={{ display: 'flex', gap: '16px', height: '130px' }}>
       <div style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: '16px', border: '1px solid #E2E8F0', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
         <span style={{ fontSize: '11px', color: '#64748B', fontWeight: 600 }}>Upload Your Coupons</span>
-        <span style={{ fontSize: '14px', fontWeight: 800, color: '#2563EB' }}>Bulk CSV Import</span>
+        <span style={{ fontSize: '14px', fontWeight: 800, color: '#1D4ED8' }}>Bulk CSV Import</span>
         <span style={{ fontSize: '10px', color: '#475569' }}>Unique code per player</span>
       </div>
       <div style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: '16px', border: '1px solid #E2E8F0', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
         <span style={{ fontSize: '11px', color: '#64748B', fontWeight: 600 }}>Reward Inventory</span>
-        <span style={{ fontSize: '14px', fontWeight: 800, color: '#2563EB' }}>Controlled Distribution</span>
+        <span style={{ fontSize: '14px', fontWeight: 800, color: '#1D4ED8' }}>Controlled Distribution</span>
         <span style={{ fontSize: '10px', color: '#475569' }}>Expiration & probability rules</span>
       </div>
     </div>
@@ -101,12 +103,12 @@ const ProcessActivationDesign = () => (
     <div style={{ flex: 1, backgroundColor: '#F8FAFC', borderRadius: '16px', padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: '14px', justifyContent: 'center' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <h4 style={{ margin: 0, fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#0F172A' }}>Activations & Touchpoints</h4>
-        <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', backgroundColor: '#EFF6FF', padding: '4px 10px', borderRadius: '999px' }}>Step 03</span>
+        <span style={{ fontSize: '11px', fontWeight: 700, color: '#1D4ED8', backgroundColor: '#EFF6FF', padding: '4px 10px', borderRadius: '999px' }}>Step 03</span>
       </div>
 
       <div style={{ backgroundColor: '#FFFFFF', borderRadius: '12px', border: '1px solid #E2E8F0', padding: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
-          <span style={{ fontSize: '10px', color: '#2563EB', fontWeight: 700, textTransform: 'uppercase' }}>Active Campaign</span>
+          <span style={{ fontSize: '10px', color: '#1D4ED8', fontWeight: 700, textTransform: 'uppercase' }}>Active Campaign</span>
           <h5 style={{ margin: '2px 0 0 0', fontSize: '15px', fontWeight: 800, color: '#0F172A' }}>Spring Store & Online Activation</h5>
         </div>
         <span style={{ fontSize: '11px', backgroundColor: '#DBEAFE', color: '#1D4ED8', padding: '4px 10px', borderRadius: '999px', fontWeight: 700 }}>Live Experience</span>
@@ -119,7 +121,7 @@ const ProcessActivationDesign = () => (
           { label: 'Touchpoint 03', name: 'Website Embed' }
         ].map((tp, i) => (
           <div key={i} style={{ backgroundColor: '#FFFFFF', borderRadius: '10px', border: '1px solid #E2E8F0', padding: '12px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            <span style={{ fontSize: '9px', color: '#2563EB', fontWeight: 700 }}>{tp.label}</span>
+            <span style={{ fontSize: '9px', color: '#1D4ED8', fontWeight: 700 }}>{tp.label}</span>
             <span style={{ fontSize: '12px', color: '#0F172A', fontWeight: 700 }}>{tp.name}</span>
           </div>
         ))}
@@ -145,15 +147,15 @@ const ProcessShareDesign = () => (
           <rect x="14" y="14" width="4" height="4" />
           <rect x="18" y="18" width="4" height="4" />
         </svg>
-        <span style={{ fontSize: '9px', fontWeight: 700, color: '#2563EB', marginTop: '4px' }}>SCAN TO PLAY</span>
+        <span style={{ fontSize: '9px', fontWeight: 700, color: '#1D4ED8', marginTop: '4px' }}>SCAN TO PLAY</span>
       </div>
 
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', textTransform: 'uppercase' }}>Step 04 • Publish Anywhere</span>
+        <span style={{ fontSize: '11px', fontWeight: 700, color: '#1D4ED8', textTransform: 'uppercase' }}>Step 04 • Publish Anywhere</span>
         <h4 style={{ margin: 0, fontFamily: 'Inter Tight', fontWeight: 800, fontSize: '18px', color: '#0F172A' }}>QR, Link or Embed Code</h4>
         <div style={{ padding: '8px 12px', backgroundColor: '#FFFFFF', borderRadius: '8px', border: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <span style={{ fontSize: '11px', color: '#334154', fontFamily: 'monospace' }}>play.gamiflow.io/brand</span>
-          <span style={{ fontSize: '10px', fontWeight: 700, color: '#2563EB', cursor: 'pointer' }}>Copy Link</span>
+          <span style={{ fontSize: '10px', fontWeight: 700, color: '#1D4ED8', cursor: 'pointer' }}>Copy Link</span>
         </div>
       </div>
     </div>
@@ -188,7 +190,7 @@ const ProcessDeliverDesign = () => (
         <div key={i} style={{ backgroundColor: '#FFFFFF', borderRadius: '12px', border: '1px solid #E2E8F0', padding: '12px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
           <span style={{ fontSize: '9px', color: '#64748B', fontWeight: 600 }}>{stat.label}</span>
           <span style={{ fontSize: '15px', fontWeight: 800, color: '#0F172A' }}>{stat.val}</span>
-          <span style={{ fontSize: '10px', color: '#2563EB', fontWeight: 700 }}>{stat.grow}</span>
+          <span style={{ fontSize: '10px', color: '#1D4ED8', fontWeight: 700 }}>{stat.grow}</span>
         </div>
       ))}
     </div>
@@ -196,7 +198,7 @@ const ProcessDeliverDesign = () => (
     <div style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: '16px', border: '1px solid #E2E8F0', padding: '16px', display: 'flex', flexDirection: 'column' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
         <h5 style={{ margin: 0, fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '14px', color: '#0F172A' }}>Activation Performance</h5>
-        <span style={{ fontSize: '10px', color: '#2563EB', fontWeight: 600, backgroundColor: '#EFF6FF', padding: '2px 8px', borderRadius: '999px' }}>Step 05 • Real-time</span>
+        <span style={{ fontSize: '10px', color: '#1D4ED8', fontWeight: 600, backgroundColor: '#EFF6FF', padding: '2px 8px', borderRadius: '999px' }}>Step 05 • Real-time</span>
       </div>
 
       <div style={{ flex: 1, position: 'relative' }}>
@@ -319,7 +321,7 @@ const Process = () => {
 
   if (isMobile) {
     return (
-      <div id="how-it-works" style={{ width: '100%', backgroundColor: '#1D4ED8', padding: '60px 20px', boxSizing: 'border-box' }}>
+      <div id="how-it-works" style={{ width: '100%', backgroundColor: '#2563EB', padding: '60px 20px', boxSizing: 'border-box' }}>
         <style>
           {`
             @keyframes processMarquee {
@@ -462,7 +464,7 @@ const Process = () => {
                   onClick={() => setActiveStepIndex(index)}
                   style={{
                     ...styles.navItem,
-                    color: isActive ? '#FFFFFF' : 'rgba(219, 234, 254, 0.55)',
+                    color: isActive ? '#FFFFFF' : 'rgba(255, 255, 255, 0.88)',
                     cursor: 'pointer',
                     transition: 'color 0.3s ease'
                   }}
@@ -693,7 +695,7 @@ const styles = {
     fontWeight: 400,
     fontSize: '16px',
     lineHeight: '26px',
-    color: '#E2E8F0',
+    color: '#FFFFFF',
     margin: 0,
   },
   screenPreviewWrapper: {
@@ -738,14 +740,13 @@ const styles = {
     fontFamily: "'Orbitron', sans-serif",
     fontWeight: 700,
     fontSize: '36px',
-    color: '#2563EB',
+    color: '#1D4ED8',
   },
   metricLabel: {
     fontFamily: "'Inter Tight', sans-serif",
     fontWeight: 500,
     fontSize: '16px',
-    color: '#2563EB',
-    opacity: 0.85,
+    color: '#1D4ED8',
   }
 } satisfies Record<string, React.CSSProperties>;
 

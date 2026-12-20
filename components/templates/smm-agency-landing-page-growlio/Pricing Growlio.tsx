@@ -135,7 +135,7 @@ function renderComparisonCell(cell: { kind: 'bool' | 'text' | 'unavailable'; val
   if (cell.kind === 'bool') {
     return cell.value ? (
       <div className="flex items-center justify-center">
-        <div className="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-[#2563EB]">
+        <div className="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-[#1D4ED8]">
           <svg className="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-label="Included">
             <path
               fillRule="evenodd"
@@ -254,7 +254,7 @@ const Pricing = ({ feedUrl, initialSnapshot = null }: PricingProps) => {
           font-size: 14px;
           letter-spacing: 0.08em;
           text-transform: uppercase;
-          color: #2563EB;
+          color: #1D4ED8;
         }
 
         .pricing-title {
@@ -511,7 +511,7 @@ const Pricing = ({ feedUrl, initialSnapshot = null }: PricingProps) => {
           height: 18px;
           border-radius: 50%;
           background: #EFF6FF;
-          color: #2563EB;
+          color: #1D4ED8;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -531,7 +531,7 @@ const Pricing = ({ feedUrl, initialSnapshot = null }: PricingProps) => {
         .toggle-comparison-btn {
           background: #FFFFFF;
           border: 1px solid rgba(37, 99, 235, 0.25);
-          color: #2563EB;
+          color: #1D4ED8;
           font-family: 'Inter Tight', sans-serif;
           font-size: 14px;
           font-weight: 600;
@@ -548,7 +548,7 @@ const Pricing = ({ feedUrl, initialSnapshot = null }: PricingProps) => {
 
         .toggle-comparison-btn:hover {
           background: #EFF6FF;
-          border-color: #2563EB;
+          border-color: #1D4ED8;
         }
 
         .comparison-table-wrapper {

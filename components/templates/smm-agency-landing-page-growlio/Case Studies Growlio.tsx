@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import { motion, useMotionValue, useTransform, animate } from 'framer-motion';
 
@@ -87,15 +89,15 @@ const CaseStudy = () => {
 
   const renderLogos = () => (
     <>
-      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#2563EB' }}>RETAIL STORES</span>
-      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#2563EB' }}>RESTAURANTS & CAFES</span>
-      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#2563EB' }}>ECOMMERCE</span>
-      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#2563EB' }}>CONTENT CREATORS</span>
-      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#2563EB' }}>LIVE STREAMERS</span>
-      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#2563EB' }}>NEWSLETTERS</span>
-      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#2563EB' }}>AGENCIES</span>
-      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#2563EB' }}>EVENTS & EXPOS</span>
-      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#2563EB' }}>SAAS & DIGITAL</span>
+      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>RETAIL STORES</span>
+      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>RESTAURANTS & CAFES</span>
+      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>ECOMMERCE</span>
+      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>CONTENT CREATORS</span>
+      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>LIVE STREAMERS</span>
+      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>NEWSLETTERS</span>
+      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>AGENCIES</span>
+      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>EVENTS & EXPOS</span>
+      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>SAAS & DIGITAL</span>
     </>
   );
 
@@ -168,7 +170,7 @@ const CaseStudy = () => {
             </div>
           )}
           <div>
-            <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', textTransform: 'uppercase' }}>{activeData.tag}</span>
+            <span style={{ fontSize: '11px', fontWeight: 700, color: '#1D4ED8', textTransform: 'uppercase' }}>{activeData.tag}</span>
             <h3 style={{ ...styles.cardLogoText, fontSize: '26px', margin: '6px 0 10px 0', textAlign: 'left' }}>{activeData.logo}</h3>
             <p style={{ ...styles.cardDescription, fontSize: '15px', lineHeight: '24px', marginBottom: '16px' }}>
               {activeData.description}
@@ -309,7 +311,7 @@ const CaseStudy = () => {
                     return (
                       <div key={row} style={{ padding: '11px 16px', borderRadius: '12px', background: isCurrent ? '#FFFFFF' : 'rgba(255,255,255,0.1)', color: isCurrent ? '#0F172A' : '#E2E8F0', fontWeight: isCurrent ? 700 : 500, fontSize: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <span>{row}</span>
-                        {isCurrent && <span style={{ fontSize: '11px', color: '#2563EB', fontWeight: 800 }}>ACTIVE</span>}
+                        {isCurrent && <span style={{ fontSize: '11px', color: '#1D4ED8', fontWeight: 800 }}>ACTIVE</span>}
                       </div>
                     );
                   })}
@@ -429,7 +431,7 @@ const styles = {
     textAlign: 'center',
     textTransform: 'uppercase',
     letterSpacing: '0.06em',
-    color: '#2563EB',
+    color: '#1D4ED8',
   },
   titleGroup: {
     display: 'flex',
@@ -532,7 +534,7 @@ const styles = {
     fontFamily: "'Inter Tight', sans-serif",
     fontSize: '12px',
     fontWeight: 700,
-    color: '#2563EB',
+    color: '#1D4ED8',
     backgroundColor: '#EFF6FF',
     padding: '5px 12px',
     borderRadius: '999px',
@@ -578,7 +580,7 @@ const styles = {
     fontWeight: 600,
     fontSize: '14px',
     lineHeight: '20px',
-    color: '#2563EB',
+    color: '#1D4ED8',
     whiteSpace: 'nowrap',
   },
   logoBarWrapper: {

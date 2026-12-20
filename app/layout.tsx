@@ -14,10 +14,38 @@ const orbitron = Orbitron({
   variable: '--font-orbitron',
 });
 
+const SITE_URL = 'https://gamiflow.com';
+const isProduction = process.env.VERCEL_ENV === 'production';
+
 export const metadata: Metadata = {
-  title: 'Gamiflow | Turn Everyday Interactions into Playable Experiences',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'Gamiflow | Turn Everyday Interactions into Playable Experiences',
+    template: '%s',
+  },
   description:
-    'Create interactive mini-games that engage your audience, reward participation, and make every interaction more memorable.',
+    'Create interactive mini-games that engage your audience, distribute rewards per location, and connect QR codes, links, and embeds with Gamiflow.',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: SITE_URL,
+    siteName: 'Gamiflow',
+    title: 'Gamiflow | Turn Everyday Interactions into Playable Experiences',
+    description:
+      'Create interactive mini-games that engage your audience, distribute rewards per location, and connect QR codes, links, and embeds with Gamiflow.',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Gamiflow | Turn Everyday Interactions into Playable Experiences',
+    description:
+      'Create interactive mini-games that engage your audience, distribute rewards per location, and connect QR codes, links, and embeds with Gamiflow.',
+  },
+  robots: isProduction
+    ? { index: true, follow: true }
+    : { index: false, follow: false, nocache: true },
 };
 
 export default function RootLayout({

@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -122,7 +122,7 @@ const FAQ = () => {
           font-size: 14px;
           letter-spacing: 0.08em;
           text-transform: uppercase;
-          color: #2563EB;
+          color: #1D4ED8;
         }
 
         .faq-title {
@@ -168,8 +168,8 @@ const FAQ = () => {
         }
 
         .faq-item.active {
-          background: #2563EB;
-          border-color: #2563EB;
+          background: #1D4ED8;
+          border-color: #1D4ED8;
         }
 
         .faq-question-row {
@@ -200,14 +200,14 @@ const FAQ = () => {
           display: flex;
           align-items: center;
           justify-content: center;
-          color: #2563EB;
+          color: #1D4ED8;
           flex-shrink: 0;
           transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .faq-item.active .faq-icon-btn {
           background: #FFFFFF;
-          color: #2563EB;
+          color: #1D4ED8;
           transform: rotate(45deg);
         }
 
@@ -221,7 +221,7 @@ const FAQ = () => {
         }
 
         .faq-item.active .faq-answer {
-          color: #DBEAFE;
+          color: #FFFFFF;
         }
 
         /* Mobile Layout */
@@ -275,14 +275,17 @@ const FAQ = () => {
             {faqs.map((faq, idx) => {
               const isOpen = activeQuestion === idx;
               return (
-                <div
+                <button
+                  type="button"
                   key={idx}
+                  aria-expanded={isOpen}
                   className={`faq-item ${isOpen ? 'active' : ''}`}
+                  style={{ width: '100%', textAlign: 'left', fontFamily: 'inherit' }}
                   onClick={() => setActiveQuestion(isOpen ? -1 : idx)}
                 >
                   <div className="faq-question-row">
-                    <h4 className="faq-question" style={{ fontSize: '16px' }}>{faq.question}</h4>
-                    <div className="faq-icon-btn">
+                    <h3 className="faq-question" style={{ fontSize: '16px' }}>{faq.question}</h3>
+                    <div className="faq-icon-btn" aria-hidden="true">
                       <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                         <line x1="6" y1="1" x2="6" y2="11"></line>
                         <line x1="1" y1="6" x2="11" y2="6"></line>
@@ -290,9 +293,9 @@ const FAQ = () => {
                     </div>
                   </div>
                   {isOpen && (
-                    <p className="faq-answer">{faq.answer}</p>
+                    <p className="faq-answer" style={{ marginBottom: 0 }}>{faq.answer}</p>
                   )}
-                </div>
+                </button>
               );
             })}
           </div>
@@ -340,14 +343,17 @@ const FAQ = () => {
               {faqs.map((faq, idx) => {
                 const isOpen = activeQuestion === idx;
                 return (
-                  <div
+                  <button
+                    type="button"
                     key={idx}
+                    aria-expanded={isOpen}
                     className={`faq-item ${isOpen ? 'active' : ''}`}
+                    style={{ width: '100%', textAlign: 'left', fontFamily: 'inherit' }}
                     onClick={() => setActiveQuestion(isOpen ? -1 : idx)}
                   >
                     <div className="faq-question-row">
-                      <h4 className="faq-question">{faq.question}</h4>
-                      <div className="faq-icon-btn">
+                      <h3 className="faq-question">{faq.question}</h3>
+                      <div className="faq-icon-btn" aria-hidden="true">
                         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                           <line x1="6" y1="1" x2="6" y2="11"></line>
                           <line x1="1" y1="6" x2="11" y2="6"></line>
@@ -357,6 +363,7 @@ const FAQ = () => {
                     {isOpen && (
                       <motion.p
                         className="faq-answer"
+                        style={{ marginBottom: 0 }}
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         transition={{ duration: 0.25 }}
@@ -364,7 +371,7 @@ const FAQ = () => {
                         {faq.answer}
                       </motion.p>
                     )}
-                  </div>
+                  </button>
                 );
               })}
             </div>

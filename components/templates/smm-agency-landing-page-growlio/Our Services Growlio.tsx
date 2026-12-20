@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
@@ -37,17 +39,17 @@ const Card1Design = () => (
                 justifyContent: 'center',
                 fontSize: '9px',
                 fontWeight: 800,
-                color: '#2563EB'
+                color: '#1D4ED8'
               }}>
                 SPIN
               </div>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB' }}>GAME LIBRARY</span>
+              <span style={{ fontSize: '11px', fontWeight: 700, color: '#1D4ED8' }}>GAME LIBRARY</span>
               <h4 style={{ fontSize: '18px', fontWeight: 800, margin: 0, color: '#0E172B' }}>Spin the Wheel</h4>
               <p style={{ fontSize: '11px', color: '#64748A', margin: 0 }}>Start with a game, not a blank canvas</p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '4px', color: '#2563EB', fontSize: '11px', fontWeight: 700 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '4px', color: '#1D4ED8', fontSize: '11px', fontWeight: 700 }}>
                 <ArrowUpIcon /> Example Configuration
               </div>
             </div>
@@ -60,7 +62,7 @@ const Card1Design = () => (
               { label: '10% OFF Code', odds: '40%', color: '#3B82F6' },
               { label: 'Free Add-On', odds: '30%', color: '#818CF8' },
               { label: '15% OFF VIP', odds: '20%', color: '#60A5FA' },
-              { label: 'Mystery Gift', odds: '10%', color: '#2563EB' }
+              { label: 'Mystery Gift', odds: '10%', color: '#1D4ED8' }
             ].map((seg, i) => (
               <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -79,14 +81,14 @@ const Card1Design = () => (
           <div style={{ flex: 1.2, backgroundColor: 'white', borderRadius: '16px', padding: '16px', boxShadow: '0 10px 30px rgba(0,0,0,0.03)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <p style={{ fontSize: '12px', fontWeight: 700, color: '#1E283B', margin: 0 }}>Instant Web Access</p>
-              <span style={{ fontSize: '9px', backgroundColor: '#EFF6FF', color: '#2563EB', padding: '2px 8px', borderRadius: '999px', fontWeight: 700 }}>Zero Download</span>
+              <span style={{ fontSize: '9px', backgroundColor: '#EFF6FF', color: '#1D4ED8', padding: '2px 8px', borderRadius: '999px', fontWeight: 700 }}>Zero Download</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
               <div style={{ padding: '8px', backgroundColor: '#F9FBF9', borderRadius: '8px', border: '1px solid #E5E7EA' }}>
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{ fontSize: '13px', fontWeight: 800, color: '#2563EB' }}>QR Code or Link</span>
+                <span style={{ fontSize: '13px', fontWeight: 800, color: '#1D4ED8' }}>QR Code or Link</span>
                 <span style={{ fontSize: '10px', color: '#64748A' }}>Scannable from tables, posters & packaging</span>
               </div>
             </div>
@@ -190,7 +192,7 @@ const Card3Design = () => (
     {/* Center Phone Mockup displaying Slot Machine */}
     <div style={{ width: '200px', height: '340px', backgroundColor: 'white', borderRadius: '24px', padding: '12px', boxShadow: '0 20px 40px rgba(0,0,0,0.1)', display: 'flex', flexDirection: 'column', zIndex: 10, position: 'relative' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-        <span style={{ fontSize: '10px', fontWeight: 800, color: '#2563EB' }}>🎰 Arcade & Rewards</span>
+        <span style={{ fontSize: '10px', fontWeight: 800, color: '#1D4ED8' }}>🎰 Arcade & Rewards</span>
         <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#2563EB' }} />
       </div>
 
@@ -216,12 +218,12 @@ const Card3Design = () => (
 
     {/* Floating Left Pill */}
     <div style={{ position: 'absolute', left: '25px', top: '60px', backgroundColor: 'white', padding: '8px 14px', borderRadius: '14px', boxShadow: '0 10px 25px rgba(0,0,0,0.06)', zIndex: 12 }}>
-      <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB' }}>Pick a Gift 🎁</span>
+      <span style={{ fontSize: '11px', fontWeight: 700, color: '#1D4ED8' }}>Pick a Gift 🎁</span>
     </div>
 
     {/* Floating Right Pill */}
     <div style={{ position: 'absolute', right: '25px', bottom: '60px', backgroundColor: 'white', padding: '10px 14px', borderRadius: '14px', boxShadow: '0 10px 25px rgba(0,0,0,0.06)', zIndex: 12 }}>
-      <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB' }}>Mystery Box 📦</span>
+      <span style={{ fontSize: '11px', fontWeight: 700, color: '#1D4ED8' }}>Mystery Box 📦</span>
     </div>
   </div>
 );
@@ -234,7 +236,7 @@ const Card4Design = () => (
     {/* Center Quiz Card Mockup */}
     <div style={{ width: '220px', backgroundColor: 'white', borderRadius: '20px', padding: '16px', boxShadow: '0 20px 40px rgba(0,0,0,0.08)', display: 'flex', flexDirection: 'column', gap: '10px', zIndex: 10 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <span style={{ fontSize: '10px', fontWeight: 700, color: '#2563EB' }}>Question 3 of 3</span>
+        <span style={{ fontSize: '10px', fontWeight: 700, color: '#1D4ED8' }}>Question 3 of 3</span>
         <span style={{ fontSize: '10px', fontWeight: 700, color: '#64748A' }}>100 Pts</span>
       </div>
       <h5 style={{ fontSize: '13px', fontWeight: 800, margin: 0, color: '#1E283B' }}>
@@ -244,7 +246,7 @@ const Card4Design = () => (
         {['A. Retail & In-Store QR', 'B. Post-Purchase Thank You', 'C. Newsletter Activation'].map((opt, i) => (
           <div key={i} style={{ padding: '8px 10px', borderRadius: '8px', backgroundColor: i === 0 ? '#EFF6FF' : '#F8FAFC', border: i === 0 ? '1.5px solid #2563EB' : '1px solid #E2E8F0', fontSize: '10px', fontWeight: 600, color: i === 0 ? '#2563EB' : '#475569', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span>{opt}</span>
-            {i === 0 && <span style={{ color: '#2563EB', fontWeight: 800 }}>✓</span>}
+            {i === 0 && <span style={{ color: '#1D4ED8', fontWeight: 800 }}>✓</span>}
           </div>
         ))}
       </div>
@@ -658,7 +660,7 @@ const styles = {
     textAlign: 'center',
     textTransform: 'uppercase',
     letterSpacing: '0.06em',
-    color: '#2563EB',
+    color: '#1D4ED8',
   },
   titleGroup: {
     display: 'flex',

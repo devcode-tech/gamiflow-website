@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
@@ -162,7 +164,7 @@ const Footer = () => {
           font-family: 'Orbitron', sans-serif;
           font-weight: 700;
           font-size: 22px;
-          color: #2563EB;
+          color: #1D4ED8;
           margin: 0;
         }
 
@@ -327,20 +329,20 @@ const Footer = () => {
             Ready to make engagement more interesting? Give people something to play and start creating your first experience with Gamiflow.
           </p>
 
-          <div
+          <a
+            href="#pricing"
             className="get-started-btn animated-btn"
-            style={{ marginBottom: '50px' }}
-            onClick={() => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })}
+            style={{ marginBottom: '50px', textDecoration: 'none' }}
           >
             <div className="btn-text-container">
               <span className="btn-text" style={{ fontSize: '18px' }}>Get Started</span>
             </div>
-            <div className="btn-arrow-container" style={{ width: '44px', height: '44px' }}>
+            <div className="btn-arrow-container" style={{ width: '44px', height: '44px' }} aria-hidden="true">
               <svg width="12" height="16" viewBox="0 0 14 19" fill="none">
-                <path d="M1.54 1.54L11.81 9.76L1.54 17.98" stroke="#2563EB" strokeWidth="2.5"/>
+                <path d="M1.54 1.54L11.81 9.76L1.54 17.98" stroke="#1D4ED8" strokeWidth="2.5"/>
               </svg>
             </div>
-          </div>
+          </a>
 
           {/* Mobile Footer Links — confirmed live destinations only */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px', width: '100%', textAlign: 'left' }}>
@@ -403,7 +405,7 @@ const Footer = () => {
             ))}
 
             <div className="footer-header">
-              <motion.h1 
+              <motion.h2 
                 className="footer-title"
                 initial="hidden"
                 whileInView="visible"
@@ -428,7 +430,7 @@ const Footer = () => {
                     {i < arr.length - 1 && ' '}
                   </React.Fragment>
                 ))}
-              </motion.h1>
+              </motion.h2>
 
               <motion.p 
                 className="footer-subtitle"
@@ -440,23 +442,24 @@ const Footer = () => {
                 Ready to make engagement more interesting? Give people something to play and start creating your first experience with Gamiflow.
               </motion.p>
               
-              <motion.div 
+              <motion.a 
+                href="#pricing"
                 className="get-started-btn animated-btn"
+                style={{ textDecoration: 'none' }}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.5 }}
                 transition={{ duration: 0.6, delay: 1 }}
-                onClick={() => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 <div className="btn-text-container">
                   <p className="btn-text">Get Started</p>
                 </div>
-                <div className="btn-arrow-container">
+                <div className="btn-arrow-container" aria-hidden="true">
                   <svg width="14" height="19" viewBox="0 0 14 19" fill="none">
-                    <path d="M1.54 1.54L11.81 9.76L1.54 17.98" stroke="#2563EB" strokeWidth="3.08" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="3.08 3.08"/>
+                    <path d="M1.54 1.54L11.81 9.76L1.54 17.98" stroke="#1D4ED8" strokeWidth="3.08" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="3.08 3.08"/>
                   </svg>
                 </div>
-              </motion.div>
+              </motion.a>
             </div>
 
             {/* Interactive Eye Elements */}

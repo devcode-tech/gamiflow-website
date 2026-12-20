@@ -1,4 +1,6 @@
-﻿import React, { useState, useEffect } from 'react';
+'use client';
+
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
 const About = () => {
@@ -349,7 +351,7 @@ const styles = {
     fontFamily: "'Orbitron', sans-serif",
     fontWeight: 700,
     fontSize: '16px',
-    color: '#2563EB',
+    color: '#1D4ED8',
   },
 } satisfies Record<string, React.CSSProperties>;
 

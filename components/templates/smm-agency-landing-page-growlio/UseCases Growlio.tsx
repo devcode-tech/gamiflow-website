@@ -1,4 +1,6 @@
-﻿import React, { useState, useEffect } from 'react';
+'use client';
+
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
 const UseCases = () => {
@@ -184,8 +186,8 @@ const UseCases = () => {
         {/* Header */}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '18px', textAlign: 'center', marginBottom: '50px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <div style={{ width: '8px', height: '8px', backgroundColor: '#2563EB', borderRadius: '2px' }} />
-            <span style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 600, fontSize: '15px', color: '#2563EB', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <div style={{ width: '8px', height: '8px', backgroundColor: '#1D4ED8', borderRadius: '2px' }} />
+            <span style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 600, fontSize: '15px', color: '#1D4ED8', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Use Cases
             </span>
           </div>
@@ -279,7 +281,7 @@ const UseCases = () => {
           marginBottom: '90px'
         }}>
           <div style={{ flex: 1.3, display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <span style={{ fontSize: '12px', fontWeight: 700, color: '#2563EB', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+            <span style={{ fontSize: '12px', fontWeight: 700, color: '#1D4ED8', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
               {useCases[activeTab].badge}
             </span>
             <h3 style={{
@@ -300,7 +302,7 @@ const UseCases = () => {
                 <span key={idx} style={{
                   fontSize: '12.5px',
                   fontWeight: 600,
-                  color: '#2563EB',
+                  color: '#1D4ED8',
                   backgroundColor: '#EFF6FF',
                   padding: '6px 12px',
                   borderRadius: '999px'
@@ -313,7 +315,7 @@ const UseCases = () => {
 
           <div style={{
             flex: 1,
-            backgroundColor: '#2563EB',
+            backgroundColor: '#1D4ED8',
             borderRadius: '22px',
             padding: '26px',
             color: '#FFFFFF',
@@ -324,7 +326,7 @@ const UseCases = () => {
             boxSizing: 'border-box'
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '11px', color: '#BFDBFE', fontWeight: 700, textTransform: 'uppercase' }}>
+              <span style={{ fontSize: '11px', color: '#FFFFFF', fontWeight: 700, textTransform: 'uppercase' }}>
                 {useCases[activeTab].preview.tag}
               </span>
               <span style={{ fontSize: '10px', backgroundColor: 'rgba(255,255,255,0.16)', padding: '3px 10px', borderRadius: '999px', fontWeight: 600 }}>
@@ -333,17 +335,17 @@ const UseCases = () => {
             </div>
             
             <div style={{ backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: '14px', padding: '18px' }}>
-              <span style={{ fontSize: '12px', color: '#DBEAFE' }}>Selected Experience:</span>
+              <span style={{ fontSize: '12px', color: '#FFFFFF' }}>Selected Experience:</span>
               <h4 style={{ fontSize: '21px', fontWeight: 800, margin: '4px 0 12px 0', color: '#FFFFFF' }}>
                 {useCases[activeTab].preview.game}
               </h4>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <span style={{ fontSize: '16px' }}>🎁</span>
-                <span style={{ fontSize: '13.5px', fontWeight: 600, color: '#EFF6FF' }}>{useCases[activeTab].preview.reward}</span>
+                <span style={{ fontSize: '13.5px', fontWeight: 600, color: '#FFFFFF' }}>{useCases[activeTab].preview.reward}</span>
               </div>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12.5px', color: '#DBEAFE' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12.5px', color: '#FFFFFF' }}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
               <span>Touchpoint: {useCases[activeTab].preview.touchpoint}</span>
             </div>
@@ -353,8 +355,8 @@ const UseCases = () => {
         {/* Feature Grid Header */}
         <div id="features" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', textAlign: 'center', marginBottom: '44px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <div style={{ width: '8px', height: '8px', backgroundColor: '#2563EB', borderRadius: '2px' }} />
-            <span style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 600, fontSize: '15px', color: '#2563EB', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <div style={{ width: '8px', height: '8px', backgroundColor: '#1D4ED8', borderRadius: '2px' }} />
+            <span style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 600, fontSize: '15px', color: '#1D4ED8', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Platform Capabilities
             </span>
           </div>
@@ -392,8 +394,8 @@ const UseCases = () => {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <div style={{ width: '8px', height: '8px', backgroundColor: '#2563EB', borderRadius: '2px' }} />
-                <span style={{ fontFamily: "'Inter Tight', sans-serif", fontSize: '12px', fontWeight: 700, color: '#2563EB', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                <div style={{ width: '8px', height: '8px', backgroundColor: '#1D4ED8', borderRadius: '2px' }} />
+                <span style={{ fontFamily: "'Inter Tight', sans-serif", fontSize: '12px', fontWeight: 700, color: '#1D4ED8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   {feat.title}
                 </span>
               </div>
