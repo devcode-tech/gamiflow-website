@@ -342,26 +342,18 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Mobile Footer Links */}
+          {/* Mobile Footer Links — confirmed live destinations only */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px', width: '100%', textAlign: 'left' }}>
             <div>
               <h4 className="col-title">Product</h4>
               <div className="col-links">
-                <span className="link-text" style={{ color: '#60A5FA', fontWeight: 700 }}>Gamification</span>
-                <span className="link-text">Spin the Wheel</span>
-                <span className="link-text">Scratch Cards</span>
+                <a href="#game-preview" className="link-text" style={{ textDecoration: 'none' }}>Play a campaign</a>
+                <a href="#how-it-works" className="link-text" style={{ textDecoration: 'none' }}>How It Works</a>
+                <a href="#pricing" className="link-text" style={{ textDecoration: 'none' }}>Pricing</a>
               </div>
             </div>
             <div>
-              <h4 className="col-title">Resources</h4>
-              <div className="col-links">
-                <span className="link-text">Documentation</span>
-                <span className="link-text">Help Center</span>
-                <span className="link-text">Contact</span>
-              </div>
-            </div>
-            <div>
-              <h4 className="col-title">Company</h4>
+              <h4 className="col-title">Legal</h4>
               <div className="col-links">
                 <a href="/privacy" className="link-text" style={{ textDecoration: 'none' }}>Privacy Policy</a>
                 <a href="/terms" className="link-text" style={{ textDecoration: 'none' }}>Terms &amp; Conditions</a>
@@ -369,11 +361,9 @@ const Footer = () => {
               </div>
             </div>
             <div>
-              <h4 className="col-title">Social</h4>
+              <h4 className="col-title">Account</h4>
               <div className="col-links">
-                <span className="link-text">LinkedIn</span>
-                <span className="link-text">X (Twitter)</span>
-                <span className="link-text">YouTube</span>
+                <a href="https://app.gamiflow.com/auth/login" className="link-text" style={{ textDecoration: 'none' }}>Log in</a>
               </div>
             </div>
           </div>
@@ -500,43 +490,24 @@ const Footer = () => {
               <div style={{ display: 'flex', flexDirection: 'column' }}>
                 <h4 className="col-title">Product</h4>
                 <div className="col-links">
-                  <div className="link-item">
-                    <div className="link-dot" style={{ backgroundColor: '#60A5FA', opacity: 1 }} />
-                    <p className="link-text" style={{ color: '#60A5FA', fontWeight: 700 }}>Gamification (Current)</p>
-                  </div>
-                  <div className="link-item">
+                  <a href="#game-preview" className="link-item" style={{ textDecoration: 'none' }}>
                     <div className="link-dot" />
-                    <p className="link-text">Spin the Wheel</p>
-                  </div>
-                  <div className="link-item">
+                    <p className="link-text">Play a campaign</p>
+                  </a>
+                  <a href="#how-it-works" className="link-item" style={{ textDecoration: 'none' }}>
                     <div className="link-dot" />
-                    <p className="link-text">Scratch Cards</p>
-                  </div>
+                    <p className="link-text">How It Works</p>
+                  </a>
+                  <a href="#pricing" className="link-item" style={{ textDecoration: 'none' }}>
+                    <div className="link-dot" />
+                    <p className="link-text">Pricing</p>
+                  </a>
                 </div>
               </div>
 
-              {/* Resources Column */}
+              {/* Legal Column */}
               <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <h4 className="col-title">Resources</h4>
-                <div className="col-links">
-                  <div className="link-item">
-                    <div className="link-dot" />
-                    <p className="link-text">Documentation</p>
-                  </div>
-                  <div className="link-item">
-                    <div className="link-dot" />
-                    <p className="link-text">Help Center</p>
-                  </div>
-                  <div className="link-item">
-                    <div className="link-dot" />
-                    <p className="link-text">Contact</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Company Column */}
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <h4 className="col-title">Company</h4>
+                <h4 className="col-title">Legal</h4>
                 <div className="col-links">
                   <a href="/privacy" className="link-item" style={{ textDecoration: 'none' }}>
                     <div className="link-dot" />
@@ -553,13 +524,14 @@ const Footer = () => {
                 </div>
               </div>
 
-              {/* Social & Legal Column */}
+              {/* Account & Copyright Column */}
               <div style={{ display: 'flex', flexDirection: 'column', width: '260px' }}>
-                <h4 className="col-title">Social</h4>
-                <div className="col-links" style={{ flexDirection: 'row', gap: '16px' }}>
-                  <span className="link-text" style={{ cursor: 'pointer' }}>LinkedIn</span>
-                  <span className="link-text" style={{ cursor: 'pointer' }}>X</span>
-                  <span className="link-text" style={{ cursor: 'pointer' }}>YouTube</span>
+                <h4 className="col-title">Account</h4>
+                <div className="col-links">
+                  <a href="https://app.gamiflow.com/auth/login" className="link-item" style={{ textDecoration: 'none' }}>
+                    <div className="link-dot" />
+                    <p className="link-text">Log in</p>
+                  </a>
                 </div>
                 <p className="copyright-text">
                   © Gamiflow. All rights reserved.

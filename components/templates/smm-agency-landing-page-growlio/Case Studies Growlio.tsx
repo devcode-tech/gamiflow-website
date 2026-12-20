@@ -1,38 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useMotionValue, useTransform, animate } from 'framer-motion';
 
-const AnimatedMetric = ({ metric, index, studyIndex }: { metric: string; index: number; studyIndex: number }) => {
-  const match = metric.match(/^([^\d]*)(\d+)(.*)$/);
-
-  if (match) {
-    const prefix = match[1];
-    const value = parseInt(match[2], 10);
-    const suffix = match[3];
-
-    const count = useMotionValue(0);
-    const rounded = useTransform(count, Math.round);
-
-    useEffect(() => {
-      count.set(0);
-      const timeout = setTimeout(() => {
-        animate(count, value, { duration: 1.2, ease: 'easeOut' });
-      }, 100 + index * 100);
-      return () => {
-        clearTimeout(timeout);
-        count.stop();
-      };
-    }, [value, index, studyIndex, count]);
-
-    return (
-      <span style={{ display: 'inline-flex', alignItems: 'center', whiteSpace: 'nowrap' }}>
-        {prefix}
-        <motion.span>{rounded}</motion.span>
-        {suffix}
-      </span>
-    );
-  }
-
-  return <span>{metric}</span>;
+const AnimatedMetric = ({ metric }: { metric: string; index: number; studyIndex: number }) => {
+  // Keep operational labels such as "1 Live Per Location" static (no 0 -> 1 count-up flash).
+  return <span style={{ whiteSpace: 'nowrap' }}>{metric}</span>;
 };
 
 const CaseStudy = () => {

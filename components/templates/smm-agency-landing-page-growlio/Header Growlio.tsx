@@ -237,9 +237,12 @@ const Header = () => {
             </div>
           ) : (
             <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-              <span style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: '15px', color: '#2563EB', cursor: 'pointer' }}>
+              <a
+                href="https://app.gamiflow.com/auth/login"
+                style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: '15px', color: '#2563EB', cursor: 'pointer', textDecoration: 'none' }}
+              >
                 Log in
-              </span>
+              </a>
               <div
                 style={styles.startProject}
                 className="nav-item"
@@ -275,8 +278,7 @@ const Header = () => {
                 { label: 'Features', target: 'bento-features' },
                 { label: 'How It Works', target: 'how-it-works' },
                 { label: 'Pricing', target: 'pricing' },
-                { label: 'FAQ', target: 'faq' },
-                { label: 'Log In', target: 'pricing' }
+                { label: 'FAQ', target: 'faq' }
               ].map((item, idx) => (
                 <div
                   key={idx}
@@ -290,6 +292,14 @@ const Header = () => {
                   <span style={{ fontFamily: 'Inter Tight', fontSize: '17px', fontWeight: 500, color: '#2563EB' }}>{item.label}</span>
                 </div>
               ))}
+              <a
+                href="https://app.gamiflow.com/auth/login"
+                onClick={() => setIsMenuOpen(false)}
+                style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none' }}
+              >
+                <div style={{ width: '6px', height: '6px', backgroundColor: '#2563EB', borderRadius: '50%' }}></div>
+                <span style={{ fontFamily: 'Inter Tight', fontSize: '17px', fontWeight: 500, color: '#2563EB' }}>Log in</span>
+              </a>
               <div
                 style={{ ...styles.startProject, alignSelf: 'flex-start', marginTop: '10px' }}
                 onClick={() => {
