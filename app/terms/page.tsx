@@ -1,0 +1,62 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { LegalPageShell } from '@/components/LegalPageShell';
+
+export const metadata: Metadata = {
+  title: 'Terms & Conditions | Gamiflow',
+  description:
+    'Product terms overview covering website visitors, merchant accounts, and interactive game experiences.',
+};
+
+export default function TermsPage() {
+  return (
+    <LegalPageShell
+      eyebrow="Terms & Conditions"
+      title="Terms of Use Overview"
+      summary="Plain-language overview of how this website, merchant workspaces, and participant-facing experiences are intended to be used."
+      activePath="/terms"
+    >
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-[#0F172A] m-0">1. Website &amp; Interactive Demos</h2>
+        <p className="m-0">
+          Content on this website is provided for general product information. The interactive Spin Wheel and Tap Reaction demos use sample rewards only—playing a demo does not enter a sweepstakes, create an account, reserve inventory, or issue a redeemable coupon or discount.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-[#0F172A] m-0">2. Merchant Accounts &amp; Campaigns</h2>
+        <p className="m-0">
+          Merchants, agencies, and creators using Gamiflow are responsible for:
+        </p>
+        <ul className="list-disc pl-5 space-y-1.5 m-0">
+          <li>Maintaining accurate account credentials and assigning appropriate workspace roles (owner, admin, member, viewer).</li>
+          <li>Providing lawful promotional rules, reward descriptions, redemption instructions, and consent language for any participant forms they enable.</li>
+          <li>Honoring valid rewards issued through their campaigns and managing their own uploaded coupon inventories.</li>
+          <li>Using exported CSV participant data in accordance with applicable privacy and marketing laws.</li>
+        </ul>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-[#0F172A] m-0">3. Embedded Experiences &amp; Touchpoints</h2>
+        <p className="m-0">
+          Website embeds run inside cross-origin frames restricted to workspace-approved origins. Permanent QR codes link to assigned placements and cannot be rotated through the website embed endpoint so printed materials remain consistent. Merchants must not attempt to bypass embed origin controls, rate limits, or reward allocation rules.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-[#0F172A] m-0">4. Game Participants</h2>
+        <p className="m-0">
+          Participants accessing a merchant&apos;s published experience interact with a promotion operated by that merchant. Reward eligibility, claim expiration, redemption rules, and local availability are set by the merchant and enforced by the experience configuration. Screenshots of expired or already-redeemed codes are not valid proof of redemption.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-[#0F172A] m-0">5. Related Policies</h2>
+        <p className="m-0">
+          Please review our <Link href="/privacy" className="text-[#2563EB] font-semibold">Privacy Policy</Link> and{' '}
+          <Link href="/security" className="text-[#2563EB] font-semibold">Security Overview</Link> for details on how data and platform protections are implemented.
+        </p>
+      </section>
+    </LegalPageShell>
+  );
+}
