@@ -42,6 +42,7 @@ export function StaticDemoView({
       if (data.demoId === demoId && typeof data.height === 'number' && data.height > 120) {
         const next = Math.ceil(data.height) + 4;
         setFrameHeight((prev) => (Math.abs(prev - next) <= 1 ? prev : next));
+        setLoaded(true);
       }
     };
     window.addEventListener('message', onMessage);
@@ -94,6 +95,21 @@ export function StaticDemoView({
             </svg>
             <span>Back to games</span>
           </Link>
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold tracking-wide"
+            style={{
+              borderColor: theme.border,
+              color: theme.pageText,
+              opacity: 0.85,
+            }}
+          >
+            <span
+              className="w-1.5 h-1.5 rounded-full"
+              style={{ backgroundColor: theme.accent }}
+              aria-hidden="true"
+            />
+            <span>Isolated simulation</span>
+          </span>
         </div>
       </header>
 

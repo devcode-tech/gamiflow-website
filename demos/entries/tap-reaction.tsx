@@ -1,43 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { getDefaultTapReactionConfig, type TapReactionConfig } from '@gamiflow/engage-core/games/tap-reaction';
 import { TapReactionGame } from '@/features/engage/games/tap-reaction/TapReactionGame';
+import {
+  TAP_REACTION_COFFEE_RUSH_PRESET,
+  buildTapReactionPresetConfig,
+} from '@/features/engage/games/tap-reaction/tap-reaction-presets';
 
-const CAFE_NAME = 'Roast & Bloom Café';
+const PRESET = TAP_REACTION_COFFEE_RUSH_PRESET;
+const CAFE_NAME = PRESET.locationName;
 const SAMPLE_REWARD_TITLE = 'Free Pastry';
 
-const baseConfig = getDefaultTapReactionConfig();
-const DEMO_CONFIG: TapReactionConfig = {
-  ...baseConfig,
-  duration: 10,
-  difficulty: 'medium',
-  maxAttempts: 1,
-  treatment: 'legacy',
-  gameplay: {
-    targetSizePx: 60,
-    spawnIntervalMs: 520,
-    targetLifetimeMs: 2200,
-    maxConcurrentTargets: 3,
-  },
-  content: {
-    ...baseConfig.content,
-    title: 'Coffee Rush',
-    subtitle: 'Tap the targets before time runs out.',
-    instructions: 'Tap the glowing targets quickly before they vanish.',
-    startButtonText: 'Start',
-    successTitle: 'Round complete',
-    successMessage: 'Continue to see your simulated outcome.',
-    retryButtonText: 'Play again',
-  },
-  // Deep-plum canvas with warm amber/gold café accents
-  theme: {
-    primaryColor: '#D97706',
-    accentColor: '#F59E0B',
-    backgroundColor: '#1E102B',
-    cardColor: '#2B183D',
-    textColor: '#FBF6F0',
-  },
-};
+const DEMO_CONFIG = buildTapReactionPresetConfig(PRESET);
 
 function useAutoFrameHeight(demoId: string, dep: unknown) {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -79,59 +52,79 @@ function TapReactionStaticDemo() {
     setRoundKey((k) => k + 1);
   };
 
-  const earnedCoupon = lastScore !== null && lastScore > 0;
+  const earnedCoupon = lastScore !== null && lastScore >= PRESET.rewardMinimumScore;
 
   return (
     <div
       ref={containerRef}
-      className="w-full bg-[#1E102B] text-[#FBF6F0] flex flex-col items-center justify-center px-3 py-5 sm:px-5 sm:py-6 font-sans"
+      className="w-full bg-[#1C1410] text-[#FEF3C7] flex flex-col items-center justify-center px-3 py-5 sm:px-5 sm:py-6 font-sans"
     >
-      <div className="w-full max-w-[400px] flex flex-col gap-3">
+      <div className="w-full max-w-[420px] flex flex-col gap-3">
         {lastScore !== null ? (
           <div
             role="status"
+            aria-live="polite"
             data-result-kind={earnedCoupon ? 'win' : 'no_win'}
-            className="rounded-2xl border-2 border-dashed border-[#D97706]/55 bg-[#2B183D] px-6 py-9 text-center flex flex-col items-center justify-center gap-4 shadow-lg"
+            className="rounded-[22px] border border-[#D97706]/45 bg-[#291E18] overflow-hidden text-center flex flex-col shadow-[0_20px_48px_-18px_rgba(0,0,0,0.72)]"
           >
-            <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#FBBF24]">
-              {CAFE_NAME}
+            <div className="bg-gradient-to-r from-[#92400E] via-[#D97706] to-[#92400E] px-5 py-2.5 flex items-center justify-between text-white">
+              <span className="text-[10px] font-bold uppercase tracking-[0.16em]">
+                {CAFE_NAME}
+              </span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider bg-black/20 px-2 py-0.5 rounded-full">
+                Simulated Pass
+              </span>
             </div>
-            {earnedCoupon ? (
-              <>
-                <div className="space-y-1.5">
-                  <div className="text-[34px] font-black text-[#FBF6F0] leading-none tracking-tight">
-                    {SAMPLE_REWARD_TITLE}
+
+            <div className="px-6 py-8 flex flex-col items-center justify-center gap-4">
+              {earnedCoupon ? (
+                <>
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[#F59E0B]/15 border border-[#F59E0B]/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#FCD34D]">
+                    <span className="size-1.5 rounded-full bg-[#F59E0B]" aria-hidden="true" />
+                    Simulated Reward Unlocked
                   </div>
-                  <div className="text-sm font-semibold text-[#E9D5FF]">
-                    Score: <strong>{lastScore}</strong>
+                  <div className="space-y-1.5">
+                    <div className="text-[36px] font-black text-[#FFFBEB] leading-none tracking-tight">
+                      {SAMPLE_REWARD_TITLE}
+                    </div>
+                    <div className="text-sm font-semibold text-[#FDE68A]/90">
+                      Final Score: <strong className="text-[#FFFBEB]">{lastScore}</strong>
+                    </div>
+                  </div>
+                  <div className="w-full max-w-[264px] rounded-xl bg-[#1C1410] border-2 border-dashed border-[#D97706]/55 px-4 py-3.5 my-1">
+                    <div className="text-[10px] font-semibold uppercase tracking-widest text-[#FCD34D]">
+                      Sample Coupon Code
+                    </div>
+                    <div className="font-mono text-[20px] font-extrabold tracking-[0.14em] text-[#FFFBEB] mt-1">
+                      PASTRY-GO
+                    </div>
+                    <div className="text-[10px] text-[#D6B896] mt-1">
+                      Browser simulation · No real coupon issued
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div className="space-y-2 py-3">
+                  <div className="inline-flex items-center rounded-full bg-white/10 border border-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#FDE68A]">
+                    Round Complete
+                  </div>
+                  <div className="text-[30px] font-black text-[#FFFBEB] leading-tight tracking-tight">
+                    Score: {lastScore}
+                  </div>
+                  <div className="text-sm font-medium text-[#FDE68A]/85 max-w-[260px] mx-auto leading-relaxed">
+                    Tap at least {PRESET.rewardMinimumScore} coffee bean to unlock the demo coupon.
                   </div>
                 </div>
-                <div className="w-full max-w-[250px] rounded-xl bg-[#1E102B] border border-[#D97706]/40 px-4 py-3.5 my-1">
-                  <div className="text-[10px] font-semibold uppercase tracking-widest text-[#FCD34D]">
-                    Demo coupon
-                  </div>
-                  <div className="font-mono text-[19px] font-extrabold tracking-[0.14em] text-[#FBF6F0] mt-1">
-                    PASTRY-GO
-                  </div>
-                </div>
-              </>
-            ) : (
-              <div className="space-y-2 py-2">
-                <div className="text-[28px] font-black text-[#FBF6F0] leading-tight tracking-tight">
-                  Score: {lastScore}
-                </div>
-                <div className="text-sm font-medium text-[#E9D5FF] max-w-[260px] mx-auto leading-relaxed">
-                  Tap at least one target to unlock the demo coupon.
-                </div>
-              </div>
-            )}
-            <button
-              type="button"
-              onClick={handleReplay}
-              className="mt-1 px-9 py-3 rounded-full bg-[#D97706] hover:bg-[#B45309] text-white text-sm font-bold cursor-pointer transition-colors"
-            >
-              Play again
-            </button>
+              )}
+
+              <button
+                type="button"
+                onClick={handleReplay}
+                className="mt-1 min-h-[44px] px-9 py-2.5 rounded-full bg-[#D97706] hover:bg-[#B45309] text-white text-sm font-bold cursor-pointer transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#291E18]"
+              >
+                Play again
+              </button>
+            </div>
           </div>
         ) : (
           <div className="w-full">
@@ -141,10 +134,10 @@ function TapReactionStaticDemo() {
               placementCode="preview-code"
               clientToken="preview-token"
               config={DEMO_CONFIG}
-              experienceName="Coffee Rush"
+              experienceName={PRESET.experienceName}
               locationName={CAFE_NAME}
-              colorMode="dark"
-              rewardMinimumScore={1}
+              colorMode={PRESET.colorMode}
+              rewardMinimumScore={PRESET.rewardMinimumScore}
               preview={true}
               hideGamiflowBranding={true}
               onComplete={handleComplete}

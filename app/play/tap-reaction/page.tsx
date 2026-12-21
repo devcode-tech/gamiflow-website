@@ -16,11 +16,11 @@ export default function PlayTapReactionPage() {
       title="Coffee Rush — Tap Reaction"
       initialHeight={620}
       theme={{
-        pageBg: '#1E102B',
-        pageText: '#FBF6F0',
-        border: 'rgba(217, 119, 6, 0.25)',
+        pageBg: '#1C1410',
+        pageText: '#FEF3C7',
+        border: 'rgba(217, 119, 6, 0.28)',
         accent: '#F59E0B',
-        spinnerTrack: 'rgba(251, 246, 240, 0.16)',
+        spinnerTrack: 'rgba(254, 243, 199, 0.16)',
         backHoverBg: 'rgba(255, 255, 255, 0.08)',
       }}
     />

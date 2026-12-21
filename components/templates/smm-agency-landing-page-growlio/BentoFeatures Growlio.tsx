@@ -212,8 +212,8 @@ const BentoFeaturesSection = () => {
             </div>
 
             <CardFooter
-              title="Branch & Touchpoint Reporting"
-              description="Filter funnel, progression, and reward reports by Activation, Touchpoint, or Experience — with CSV export."
+              title="Website Embeds & Analytics"
+              description="Embed experiences on any page and filter funnel, progression, and reward analytics by Activation, Touchpoint, or Location — with CSV export."
             />
           </div>
 
@@ -269,8 +269,8 @@ const BentoFeaturesSection = () => {
             </div>
 
             <CardFooter
-              title="Activations & Touchpoints"
-              description="One Experience can run at multiple locations; each location has one live Experience that its Touchpoints inherit."
+              title="Permanent QR & Touchpoints"
+              description="Reuse saved games, themes, and forms across locations. Permanent QR codes, links, and embeds inherit each branch's live experience automatically."
             />
           </div>
 
@@ -361,8 +361,8 @@ const BentoFeaturesSection = () => {
               </div>
 
               <CardFooter
-                title="Per-Location Rewards"
-                description="Import coupon batches per location, set issuance limits, and pause supply by branch."
+                title="Multi-Location & Branch Inventory"
+                description="Import coupon CSV batches per location, enforce branch-level issuance limits, and pause supply without breaking printed QR codes."
               />
             </div>
 
