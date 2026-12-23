@@ -34,7 +34,7 @@ const Testimonials = () => {
   return (
     <section
       id="testimonials"
-      className="w-full bg-[#ddebfb] py-[110px] px-8 md:px-[80px] font-['Inter_Tight',_sans-serif] selection:bg-[#2563EB] selection:text-white"
+      className="w-full bg-[#ddebfb] py-[110px] px-8 md:px-[80px] selection:bg-[#2563EB] selection:text-white"
     >
       <style>{`
         @keyframes marquee-up {
@@ -65,7 +65,7 @@ const Testimonials = () => {
 
             <h2
               className="text-[42px] md:text-[56px] text-[#0F172A] leading-[1.08] tracking-tight m-0"
-              style={{ fontFamily: "'Orbitron', sans-serif", fontWeight: 700 }}
+              style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700 }}
             >
               Operational controls
               <br />

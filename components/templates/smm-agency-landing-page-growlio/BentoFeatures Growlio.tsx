@@ -26,7 +26,7 @@ const CardFooter = ({ title, description }: { title: string; description: string
   <div className="pt-4 mt-auto">
     <h3
       className="text-[#0F172A] text-[19px] font-normal mb-1.5"
-      style={{ fontFamily: "'Orbitron', sans-serif" }}
+      style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif" }}
     >
       {title}
     </h3>
@@ -70,7 +70,7 @@ const BentoFeaturesSection = () => {
   return (
     <section
       id="bento-features"
-      className="w-full bg-[#ddebfb] pt-[80px] pb-[120px] px-6 md:px-[48px] font-['Inter_Tight',_sans-serif]"
+      className="w-full bg-[#ddebfb] pt-[80px] pb-[120px] px-6 md:px-[48px] "
     >
       <div className="max-w-[1248px] mx-auto">
         {/* Section Header */}
@@ -84,7 +84,7 @@ const BentoFeaturesSection = () => {
             </div>
             <h2
               className="text-[#0F172A] text-[36px] md:text-[50px] leading-[1.12] tracking-[-0.02em] max-w-[640px] m-0"
-              style={{ fontFamily: "'Orbitron', sans-serif", fontWeight: 700 }}
+              style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700 }}
             >
               Everything you need to create an engaging experience
             </h2>
@@ -443,7 +443,7 @@ const BentoFeaturesSection = () => {
               <div className="relative z-10">
                 <div
                   className="text-[52px] text-white leading-none mb-2"
-                  style={{ fontFamily: "'Orbitron', sans-serif", fontWeight: 700 }}
+                  style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700 }}
                 >
                   40
                 </div>

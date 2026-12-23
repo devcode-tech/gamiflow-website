@@ -80,7 +80,7 @@ const GamePreviewSection = () => {
   return (
     <div
       id="game-preview"
-      className="w-full bg-white flex flex-col items-center justify-center font-['Inter_Tight',_sans-serif]"
+      className="w-full bg-white flex flex-col items-center justify-center "
     >
       <section className="w-full max-w-[1440px] px-4 md:px-6 py-16 md:py-[110px] flex flex-col items-center mx-auto my-auto relative bg-white overflow-hidden">
         {/* Ambient Soft Blue Glows */}
@@ -94,7 +94,7 @@ const GamePreviewSection = () => {
             className="text-center tracking-normal text-[#0F172A] text-[34px] sm:text-[48px] md:text-[60px] lg:text-[70px] leading-[40px] sm:leading-[54px] md:leading-[66px] lg:leading-[74px]"
             style={{
               alignSelf: 'stretch',
-              fontFamily: "'Orbitron', sans-serif",
+              fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
               fontWeight: 700,
             }}
           >
@@ -133,7 +133,7 @@ const GamePreviewSection = () => {
                 <div className="min-w-0">
                   <h3
                     className="text-[22px] sm:text-[24px] font-bold text-[#0F172A] leading-tight m-0"
-                    style={{ fontFamily: "'Orbitron', sans-serif" }}
+                    style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif" }}
                   >
                     {card.campaignTitle}
                   </h3>

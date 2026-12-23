@@ -221,7 +221,7 @@ const Pricing = ({ feedUrl, initialSnapshot = null }: PricingProps) => {
           flex-direction: column;
           align-items: center;
           padding: 80px 20px;
-          font-family: 'Inter Tight', sans-serif;
+          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
           box-sizing: border-box;
           position: relative;
         }
@@ -258,7 +258,7 @@ const Pricing = ({ feedUrl, initialSnapshot = null }: PricingProps) => {
         }
 
         .pricing-title {
-          font-family: 'Orbitron', sans-serif;
+          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
           font-weight: 700;
           font-size: 52px;
           line-height: 58px;
@@ -288,7 +288,7 @@ const Pricing = ({ feedUrl, initialSnapshot = null }: PricingProps) => {
         }
 
         .pricing-empty-heading {
-          font-family: 'Orbitron', sans-serif;
+          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
           font-size: 24px;
           font-weight: 700;
           color: #0F172A;
@@ -317,7 +317,7 @@ const Pricing = ({ feedUrl, initialSnapshot = null }: PricingProps) => {
         .toggle-btn {
           border: none;
           background: transparent;
-          font-family: 'Inter Tight', sans-serif;
+          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
           font-size: 14px;
           font-weight: 500;
           color: #64748B;
@@ -407,7 +407,7 @@ const Pricing = ({ feedUrl, initialSnapshot = null }: PricingProps) => {
         }
 
         .plan-name {
-          font-family: 'Inter Tight', sans-serif;
+          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
           font-size: 20px;
           font-weight: 700;
           color: #0F172A;
@@ -532,7 +532,7 @@ const Pricing = ({ feedUrl, initialSnapshot = null }: PricingProps) => {
           background: #FFFFFF;
           border: 1px solid rgba(37, 99, 235, 0.25);
           color: #1D4ED8;
-          font-family: 'Inter Tight', sans-serif;
+          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
           font-size: 14px;
           font-weight: 600;
           padding: 10px 24px;
@@ -619,9 +619,9 @@ const Pricing = ({ feedUrl, initialSnapshot = null }: PricingProps) => {
 
         {!hasPlans ? (
           <div className="pricing-empty-card" data-testid="pricing-coming-soon">
-            <h3 className="pricing-empty-heading">Pricing coming soon</h3>
+            <h3 className="pricing-empty-heading">Plan details unavailable</h3>
             <p className="pricing-empty-body">
-              Published plan details will appear here once finalized. No checkout is active on this site yet.
+              Please check back shortly or contact support@gamiflow.com for current plan details.
             </p>
           </div>
         ) : (

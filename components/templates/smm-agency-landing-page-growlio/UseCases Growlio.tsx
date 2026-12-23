@@ -187,14 +187,14 @@ const UseCases = () => {
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '18px', textAlign: 'center', marginBottom: '50px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <div style={{ width: '8px', height: '8px', backgroundColor: '#1D4ED8', borderRadius: '2px' }} />
-            <span style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 600, fontSize: '15px', color: '#1D4ED8', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 600, fontSize: '15px', color: '#1D4ED8', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Use Cases
             </span>
           </div>
 
           <motion.h2 
             style={{
-              fontFamily: "'Orbitron', sans-serif",
+              fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
               fontWeight: 700,
               fontSize: isMobile ? '36px' : '58px',
               lineHeight: isMobile ? '42px' : '64px',
@@ -226,7 +226,7 @@ const UseCases = () => {
             ))}
           </motion.h2>
 
-          <p style={{ fontFamily: "'Inter Tight', sans-serif", fontSize: '17px', lineHeight: '26px', color: '#334155', maxWidth: '660px', margin: 0 }}>
+          <p style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '17px', lineHeight: '26px', color: '#334155', maxWidth: '660px', margin: 0 }}>
             Gamiflow adapts to the way businesses, creators, and communities interact with their audiences.
           </p>
         </div>
@@ -252,7 +252,7 @@ const UseCases = () => {
                 backgroundColor: activeTab === idx ? '#2563EB' : '#FFFFFF',
                 color: activeTab === idx ? '#FFFFFF' : '#1E293B',
                 border: activeTab === idx ? '1px solid #2563EB' : '1px solid rgba(37, 99, 235, 0.16)',
-                fontFamily: "'Inter Tight', sans-serif",
+                fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
                 fontWeight: 600,
                 fontSize: '14px',
                 cursor: 'pointer',
@@ -285,7 +285,7 @@ const UseCases = () => {
               {useCases[activeTab].badge}
             </span>
             <h3 style={{
-              fontFamily: "'Orbitron', sans-serif",
+              fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
               fontWeight: 700,
               fontSize: isMobile ? '28px' : '36px',
               lineHeight: '1.15',
@@ -294,7 +294,7 @@ const UseCases = () => {
             }}>
               {useCases[activeTab].headline}
             </h3>
-            <p style={{ fontFamily: "'Inter Tight', sans-serif", fontSize: '16px', lineHeight: '26px', color: '#334155', margin: 0 }}>
+            <p style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '16px', lineHeight: '26px', color: '#334155', margin: 0 }}>
               {useCases[activeTab].description}
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '4px' }}>
@@ -356,12 +356,12 @@ const UseCases = () => {
         <div id="features" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', textAlign: 'center', marginBottom: '44px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <div style={{ width: '8px', height: '8px', backgroundColor: '#1D4ED8', borderRadius: '2px' }} />
-            <span style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 600, fontSize: '15px', color: '#1D4ED8', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 600, fontSize: '15px', color: '#1D4ED8', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Platform Capabilities
             </span>
           </div>
           <h2 style={{
-            fontFamily: "'Orbitron', sans-serif",
+            fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
             fontWeight: 700,
             fontSize: isMobile ? '34px' : '48px',
             lineHeight: isMobile ? '40px' : '54px',
@@ -395,14 +395,14 @@ const UseCases = () => {
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <div style={{ width: '8px', height: '8px', backgroundColor: '#1D4ED8', borderRadius: '2px' }} />
-                <span style={{ fontFamily: "'Inter Tight', sans-serif", fontSize: '12px', fontWeight: 700, color: '#1D4ED8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '12px', fontWeight: 700, color: '#1D4ED8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   {feat.title}
                 </span>
               </div>
-              <h4 style={{ fontFamily: "'Orbitron', sans-serif", fontSize: '23px', fontWeight: 400, color: '#0F172A', margin: 0, lineHeight: '1.25' }}>
+              <h4 style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '23px', fontWeight: 400, color: '#0F172A', margin: 0, lineHeight: '1.25' }}>
                 {feat.subtitle}
               </h4>
-              <p style={{ fontFamily: "'Inter Tight', sans-serif", fontSize: '14.5px', lineHeight: '23px', color: '#475569', margin: 0 }}>
+              <p style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '14.5px', lineHeight: '23px', color: '#475569', margin: 0 }}>
                 {feat.desc}
               </p>
             </div>

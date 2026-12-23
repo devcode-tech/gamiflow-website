@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 
 const About = () => {
@@ -54,42 +55,42 @@ const About = () => {
             <svg width="22" height="22" viewBox="0 0 24 24" fill="#EFF6FF">
               <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2L18.8 8 12 11.8 5.2 8 12 4.2zM5 9.8l6 3.4v6.8l-6-3.4V9.8zm8 10.2v-6.8l6-3.4v6.8l-6 3.4z"/>
             </svg>
-            <span style={{ fontFamily: 'Arial, sans-serif', fontWeight: 700, fontSize: '20px', color: '#EFF6FF', letterSpacing: '-0.5px' }}>Shopify</span>
+            <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '20px', color: '#EFF6FF', letterSpacing: '-0.5px' }}>Shopify</span>
           </div>
 
           {/* Stripe */}
           <div style={{ display: 'flex', alignItems: 'center' }}>
-            <span style={{ fontFamily: 'Arial, sans-serif', fontWeight: 800, fontSize: '24px', color: '#EFF6FF', letterSpacing: '-1px' }}>stripe</span>
+            <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: '24px', color: '#EFF6FF', letterSpacing: '-1px' }}>stripe</span>
           </div>
 
           {/* Toast */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <div style={{ width: '22px', height: '22px', border: '2px solid #EFF6FF', borderRadius: '4px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-              <span style={{ fontFamily: 'Arial, sans-serif', fontWeight: 700, fontSize: '14px', color: '#EFF6FF' }}>T</span>
+              <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '14px', color: '#EFF6FF' }}>T</span>
             </div>
-            <span style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 700, fontSize: '20px', color: '#EFF6FF', letterSpacing: '-0.5px' }}>toast</span>
+            <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '20px', color: '#EFF6FF', letterSpacing: '-0.5px' }}>toast</span>
           </div>
 
           {/* Square */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <div style={{ width: '18px', height: '18px', border: '3px solid #EFF6FF', borderRadius: '4px' }}></div>
-            <span style={{ fontFamily: '"Segoe UI", Arial, sans-serif', fontWeight: 600, fontSize: '20px', color: '#EFF6FF', letterSpacing: '-0.5px' }}>Square</span>
+            <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 600, fontSize: '20px', color: '#EFF6FF', letterSpacing: '-0.5px' }}>Square</span>
           </div>
 
           {/* Klaviyo */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="#EFF6FF"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="#2563EB"/></svg>
-            <span style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 700, fontSize: '18px', color: '#EFF6FF', letterSpacing: '1px' }}>KLAVIYO</span>
+            <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#EFF6FF', letterSpacing: '1px' }}>KLAVIYO</span>
           </div>
 
           {/* WooCommerce */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <span style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 700, fontSize: '20px', color: '#EFF6FF', letterSpacing: '-0.5px' }}>WooCommerce</span>
+            <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '20px', color: '#EFF6FF', letterSpacing: '-0.5px' }}>WooCommerce</span>
           </div>
 
           {/* Eventbrite */}
           <div style={{ display: 'flex', alignItems: 'center' }}>
-            <span style={{ fontFamily: 'Arial, sans-serif', fontWeight: 800, fontSize: '20px', color: '#EFF6FF', letterSpacing: '0px' }}>eventbrite</span>
+            <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: '20px', color: '#EFF6FF', letterSpacing: '0px' }}>eventbrite</span>
           </div>
         </div>
 
@@ -124,13 +125,13 @@ const About = () => {
               >
                 Traditional marketing asks people to watch, click, subscribe, or buy. Gamiflow gives them something more interesting to do.
               </motion.p>
-              <img src="https://cdn.jiro.build/SMM/images/a1.png" alt="Gamiflow Experience" style={isMobile ? { ...styles.teamImage, width: '100%', height: 'auto', aspectRatio: '1/1' } : styles.teamImage} />
+              <Image src="https://cdn.jiro.build/SMM/images/a1.png" alt="Gamiflow Experience" width={162} height={162} style={isMobile ? { ...styles.teamImage, width: '100%', height: 'auto', aspectRatio: '1/1' } : styles.teamImage} />
             </div>
 
             <h2 style={isMobile ? { ...styles.aboutUsHeading, width: 'auto' } : styles.aboutUsHeading}>Create. Play. Reward.</h2>
 
             <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', alignItems: 'center', gap: '30px', width: '100%' }}>
-              <img src="https://cdn.jiro.build/SMM/images/a2.png" alt="Customer Loyalty" style={isMobile ? { ...styles.teamImage, width: '100%', height: 'auto', aspectRatio: '1/1' } : styles.teamImage} />
+              <Image src="https://cdn.jiro.build/SMM/images/a2.png" alt="Customer Loyalty" width={162} height={162} style={isMobile ? { ...styles.teamImage, width: '100%', height: 'auto', aspectRatio: '1/1' } : styles.teamImage} />
               <motion.p style={isMobile ? { ...styles.infoTextRight, width: '100%', textAlign: 'center' } : styles.infoTextRight}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -262,7 +263,7 @@ const styles = {
   },
   infoTextLeft: {
     width: '360px',
-    fontFamily: '"Inter", sans-serif',
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 500,
     fontSize: '16px',
     lineHeight: '140%',
@@ -273,7 +274,7 @@ const styles = {
   },
   infoTextRight: {
     width: '360px',
-    fontFamily: '"Inter", sans-serif',
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 500,
     fontSize: '16px',
     lineHeight: '140%',
@@ -289,7 +290,7 @@ const styles = {
     objectFit: 'cover'
   },
   aboutUsHeading: {
-    fontFamily: "'Orbitron', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 700,
     fontSize: '36px',
     lineHeight: '40px',
@@ -307,7 +308,7 @@ const styles = {
     marginTop: '60px',
   },
   mainStatement: {
-    fontFamily: "'Orbitron', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 700,
     fontSize: '78px',
     lineHeight: '84px',
@@ -348,7 +349,7 @@ const styles = {
     justifyContent: 'center'
   },
   ctaText: {
-    fontFamily: "'Orbitron', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 700,
     fontSize: '16px',
     color: '#1D4ED8',

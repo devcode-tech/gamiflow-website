@@ -89,15 +89,15 @@ const CaseStudy = () => {
 
   const renderLogos = () => (
     <>
-      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>RETAIL STORES</span>
-      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>RESTAURANTS & CAFES</span>
-      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>ECOMMERCE</span>
-      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>CONTENT CREATORS</span>
-      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>LIVE STREAMERS</span>
-      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>NEWSLETTERS</span>
-      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>AGENCIES</span>
-      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>EVENTS & EXPOS</span>
-      <span style={{ fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>SAAS & DIGITAL</span>
+      <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>RETAIL STORES</span>
+      <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>RESTAURANTS & CAFES</span>
+      <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>ECOMMERCE</span>
+      <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>CONTENT CREATORS</span>
+      <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>LIVE STREAMERS</span>
+      <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>NEWSLETTERS</span>
+      <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>AGENCIES</span>
+      <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>EVENTS & EXPOS</span>
+      <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>SAAS & DIGITAL</span>
     </>
   );
 
@@ -166,7 +166,7 @@ const CaseStudy = () => {
           ) : (
             <div style={{ width: '100%', padding: '24px', borderRadius: '16px', background: 'linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #2563EB 100%)', color: '#FFFFFF', boxSizing: 'border-box' }}>
               <div style={{ fontSize: '11px', fontWeight: 700, color: '#93C5FD', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{activeData.tag}</div>
-              <div style={{ fontFamily: "'Orbitron', sans-serif", fontSize: '20px', fontWeight: 700, marginTop: '8px' }}>{activeData.logo}</div>
+              <div style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '20px', fontWeight: 700, marginTop: '8px' }}>{activeData.logo}</div>
             </div>
           )}
           <div>
@@ -353,7 +353,7 @@ const CaseStudy = () => {
               <span style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#93C5FD' }}>
                 How Assignments Flow
               </span>
-              <h3 style={{ fontFamily: "'Orbitron', sans-serif", fontSize: '36px', lineHeight: '42px', fontWeight: 700, margin: '10px 0 0 0' }}>
+              <h3 style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '36px', lineHeight: '42px', fontWeight: 700, margin: '10px 0 0 0' }}>
                 One Experience → Many Locations → Inherited Touchpoints
               </h3>
             </div>
@@ -367,7 +367,7 @@ const CaseStudy = () => {
               ].map((col) => (
                 <div key={col.label} style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: '18px', padding: '22px' }}>
                   <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#93C5FD' }}>{col.label}</div>
-                  <div style={{ fontFamily: "'Orbitron', sans-serif", fontSize: '20px', fontWeight: 700, marginTop: '8px' }}>{col.title}</div>
+                  <div style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '20px', fontWeight: 700, marginTop: '8px' }}>{col.title}</div>
                   <p style={{ fontSize: '14px', lineHeight: '21px', color: '#DBEAFE', margin: '8px 0 0 0' }}>{col.desc}</p>
                 </div>
               ))}
@@ -424,7 +424,7 @@ const styles = {
     borderRadius: '2px',
   },
   pillText: {
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 600,
     fontSize: '15px',
     lineHeight: '24px',
@@ -442,7 +442,7 @@ const styles = {
     width: '900px',
   },
   mainTitle: {
-    fontFamily: "'Orbitron', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 700,
     fontSize: '64px',
     lineHeight: '70px',
@@ -453,7 +453,7 @@ const styles = {
     width: '860px',
   },
   subTitle: {
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 400,
     fontSize: '16px',
     lineHeight: '26px',
@@ -494,7 +494,7 @@ const styles = {
     padding: '10px 14px',
     border: 'none',
     borderRadius: '999px',
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 600,
     fontSize: '15px',
     lineHeight: '22px',
@@ -531,7 +531,7 @@ const styles = {
     gap: '16px',
   },
   cardStepBadge: {
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontSize: '12px',
     fontWeight: 700,
     color: '#1D4ED8',
@@ -542,7 +542,7 @@ const styles = {
     letterSpacing: '0.06em',
   },
   cardLogoText: {
-    fontFamily: "'Orbitron', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 700,
     fontSize: '36px',
     lineHeight: '42px',
@@ -551,7 +551,7 @@ const styles = {
     textAlign: 'left',
   },
   cardDescription: {
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 400,
     fontSize: '17px',
     lineHeight: '27px',
@@ -576,7 +576,7 @@ const styles = {
     padding: '7px 16px',
     backgroundColor: '#EFF6FF',
     borderRadius: '999px',
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 600,
     fontSize: '14px',
     lineHeight: '20px',

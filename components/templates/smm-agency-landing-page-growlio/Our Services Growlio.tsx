@@ -443,10 +443,10 @@ const Services = () => {
                 {card.icon}
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                <h3 style={{ fontFamily: "'Orbitron', sans-serif", fontWeight: 700, fontSize: '28px', margin: 0, lineHeight: '34px', color: card.titleColor }}>
+                <h3 style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '28px', margin: 0, lineHeight: '34px', color: card.titleColor }}>
                   {card.title}
                 </h3>
-                <p style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 400, fontSize: '15px', lineHeight: '150%', margin: 0, color: card.descColor }}>
+                <p style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 400, fontSize: '15px', lineHeight: '150%', margin: 0, color: card.descColor }}>
                   {card.desc}
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
@@ -653,7 +653,7 @@ const styles = {
     borderRadius: '2px',
   },
   pillText: {
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 600,
     fontSize: '15px',
     lineHeight: '24px',
@@ -671,7 +671,7 @@ const styles = {
     width: '900px',
   },
   mainTitle: {
-    fontFamily: "'Orbitron', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 700,
     fontSize: '66px',
     lineHeight: '72px',
@@ -682,7 +682,7 @@ const styles = {
     width: '880px',
   },
   subTitle: {
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 400,
     fontSize: '16px',
     lineHeight: '26px',
@@ -750,7 +750,7 @@ const styles = {
     width: '100%',
   },
   cardTitle: {
-    fontFamily: "'Orbitron', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 700,
     fontSize: '36px',
     lineHeight: '42px',
@@ -758,7 +758,7 @@ const styles = {
     margin: 0,
   },
   cardDesc: {
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 400,
     fontSize: '16px',
     lineHeight: '25px',
@@ -781,7 +781,7 @@ const styles = {
     alignItems: 'center',
     padding: '6px 14px',
     borderRadius: '999px',
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 600,
     fontSize: '13px',
     lineHeight: '18px',

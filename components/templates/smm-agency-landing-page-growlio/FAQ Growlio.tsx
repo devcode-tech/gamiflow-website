@@ -78,7 +78,7 @@ const FAQ = () => {
           display: flex;
           justify-content: center;
           align-items: center;
-          font-family: 'Inter Tight', sans-serif;
+          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
           position: relative;
           padding: 80px 0;
           box-sizing: border-box;
@@ -126,7 +126,7 @@ const FAQ = () => {
         }
 
         .faq-title {
-          font-family: 'Orbitron', sans-serif;
+          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
           font-weight: 700;
           font-size: 56px;
           line-height: 62px;
@@ -180,7 +180,7 @@ const FAQ = () => {
         }
 
         .faq-question {
-          font-family: 'Inter Tight', sans-serif;
+          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
           font-weight: 600;
           font-size: 19px;
           color: #0F172A;
@@ -213,7 +213,7 @@ const FAQ = () => {
 
         .faq-answer {
           margin-top: 14px;
-          font-family: 'Inter Tight', sans-serif;
+          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
           font-size: 15px;
           line-height: 24px;
           color: #475569;
@@ -251,7 +251,7 @@ const FAQ = () => {
             <span className="faq-tag-text">FAQ</span>
           </div>
           <h2 style={{
-            fontFamily: "'Orbitron', sans-serif",
+            fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
             fontWeight: 700,
             fontSize: '34px',
             lineHeight: '40px',
