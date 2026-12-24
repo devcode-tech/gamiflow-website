@@ -215,8 +215,7 @@ const Header = () => {
                 { label: 'Use Cases', target: 'use-cases' },
                 { label: 'Features', target: 'bento-features' },
                 { label: 'How It Works', target: 'how-it-works' },
-                { label: 'Pricing', target: 'pricing' },
-                { label: 'FAQ', target: 'faq' }
+                { label: 'Pricing', target: 'pricing' }
               ].map((item, idx) => (
                 <a
                   key={idx}
@@ -249,7 +248,7 @@ const Header = () => {
             <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
               <a
                 href="https://app.gamiflow.com/auth/login"
-                style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 600, fontSize: '15px', color: '#1D4ED8', cursor: 'pointer', textDecoration: 'none' }}
+                style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 600, fontSize: '14px', color: '#1D4ED8', cursor: 'pointer', textDecoration: 'none', whiteSpace: 'nowrap' }}
               >
                 Log in
               </a>
@@ -287,8 +286,7 @@ const Header = () => {
                 { label: 'Use Cases', target: 'use-cases' },
                 { label: 'Features', target: 'bento-features' },
                 { label: 'How It Works', target: 'how-it-works' },
-                { label: 'Pricing', target: 'pricing' },
-                { label: 'FAQ', target: 'faq' }
+                { label: 'Pricing', target: 'pricing' }
               ].map((item, idx) => (
                 <a
                   key={idx}
@@ -297,7 +295,7 @@ const Header = () => {
                   onClick={() => setIsMenuOpen(false)}
                 >
                   <div style={{ width: '6px', height: '6px', backgroundColor: '#2563EB', borderRadius: '50%' }} aria-hidden="true"></div>
-                  <span style={{ fontFamily: 'Inter Tight', fontSize: '17px', fontWeight: 500, color: '#1D4ED8' }}>{item.label}</span>
+                  <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '17px', fontWeight: 500, color: '#1D4ED8' }}>{item.label}</span>
                 </a>
               ))}
               <a
@@ -306,7 +304,7 @@ const Header = () => {
                 style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none' }}
               >
                 <div style={{ width: '6px', height: '6px', backgroundColor: '#2563EB', borderRadius: '50%' }} aria-hidden="true"></div>
-                <span style={{ fontFamily: 'Inter Tight', fontSize: '17px', fontWeight: 500, color: '#1D4ED8' }}>Log in</span>
+                <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '17px', fontWeight: 500, color: '#1D4ED8' }}>Log in</span>
               </a>
               <a
                 href="#pricing"
@@ -343,7 +341,7 @@ const Header = () => {
           }}>
             <div style={{ width: '6px', height: '6px', backgroundColor: '#2563EB', borderRadius: '50%' }}></div>
             <span style={{
-              fontFamily: "'Inter Tight', sans-serif",
+              fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
               fontWeight: 600,
               fontSize: '12px',
               letterSpacing: '0.08em',
@@ -356,7 +354,7 @@ const Header = () => {
 
           <h1
             style={isMobile ? {
-              fontFamily: "'Orbitron', sans-serif",
+              fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
               fontWeight: 700,
               fontSize: '42px',
               lineHeight: '1.1',
@@ -369,7 +367,7 @@ const Header = () => {
 
           <p
             style={isMobile ? {
-              fontFamily: "'Inter Tight', sans-serif",
+              fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
               fontWeight: 500,
               fontSize: '15px',
               lineHeight: '1.5',
@@ -414,7 +412,7 @@ const Header = () => {
               }}
             >
               <span style={{
-                fontFamily: "'Inter Tight', sans-serif",
+                fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
                 fontWeight: 600,
                 fontSize: '16px',
                 color: '#1D4ED8'
@@ -430,7 +428,7 @@ const Header = () => {
               <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
               <polyline points="22 4 12 14.01 9 11.01" />
             </svg>
-            <span style={{ fontFamily: "'Inter Tight', sans-serif", fontSize: '13px', fontWeight: 500, color: '#1E3A8A' }}>
+            <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '13px', fontWeight: 500, color: '#1E3A8A' }}>
               No complicated development. No complex integrations. Just create, publish, and play.
             </span>
           </div>
@@ -593,13 +591,13 @@ const Header = () => {
                 <svg width="16" height="14" viewBox="0 0 24 22" fill="none">
                   <path d="M12 0L23.5 11L12 22L0.5 11L12 0Z" fill="#2563EB"/>
                 </svg>
-                <span style={{ fontFamily: 'Inter Tight', fontSize: '13px', fontWeight: 700, color: '#1E3A8A' }}>Gamiflow Brand</span>
+                <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '13px', fontWeight: 700, color: '#1E3A8A' }}>Gamiflow Brand</span>
               </div>
 
-              <h4 style={{ fontFamily: "'Orbitron', sans-serif", fontSize: '20px', color: '#1E3A8A', margin: '0 0 4px 0', textAlign: 'center' }}>
+              <h4 style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '20px', color: '#1E3A8A', margin: '0 0 4px 0', textAlign: 'center' }}>
                 Spin the Wheel!
               </h4>
-              <p style={{ fontFamily: 'Inter Tight', fontSize: '10px', color: '#1E3A8A', opacity: 0.8, margin: '0 0 16px 0', textAlign: 'center' }}>
+              <p style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '10px', color: '#1E3A8A', opacity: 0.8, margin: '0 0 16px 0', textAlign: 'center' }}>
                 Tap Spin below to reveal your prize
               </p>
 
@@ -660,7 +658,7 @@ const Header = () => {
                 boxShadow: '0 6px 16px rgba(37, 99, 235, 0.3)',
                 cursor: 'pointer'
               }}>
-                <span style={{ fontFamily: 'Inter Tight', fontSize: '13px', fontWeight: 700, color: '#FFFFFF' }}>
+                <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '13px', fontWeight: 700, color: '#FFFFFF' }}>
                   Spin Now 🎯
                 </span>
               </div>
@@ -700,8 +698,8 @@ const Header = () => {
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{ fontFamily: 'Inter Tight', fontSize: '14px', fontWeight: 800, color: '#1D4ED8' }}>10% OFF UNLOCKED</span>
-                <span style={{ fontFamily: 'Inter Tight', fontSize: '11px', color: '#475569', fontWeight: 600 }}>Code: REWARD-10</span>
+                <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '14px', fontWeight: 800, color: '#1D4ED8' }}>10% OFF UNLOCKED</span>
+                <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '11px', color: '#475569', fontWeight: 600 }}>Code: REWARD-10</span>
               </div>
             </motion.div>
           )}
@@ -736,7 +734,7 @@ const Header = () => {
                   <rect x="18" y="18" width="4" height="4" />
                 </svg>
               </div>
-              <span style={{ fontFamily: 'Inter Tight', fontSize: '10px', fontWeight: 700, color: '#1D4ED8' }}>Scan & Play</span>
+              <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '10px', fontWeight: 700, color: '#1D4ED8' }}>Scan & Play</span>
             </motion.div>
           )}
 
@@ -773,8 +771,8 @@ const Header = () => {
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{ fontFamily: 'Inter Tight', fontSize: '12px', fontWeight: 700, color: '#1E283B' }}>Your reward is ready!</span>
-                <span style={{ fontFamily: 'Inter Tight', fontSize: '10px', color: '#1D4ED8', fontWeight: 600 }}>Sent to customer inbox</span>
+                <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '12px', fontWeight: 700, color: '#1E283B' }}>Your reward is ready!</span>
+                <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '10px', color: '#1D4ED8', fontWeight: 600 }}>Sent to customer inbox</span>
               </div>
             </motion.div>
           )}
@@ -823,7 +821,7 @@ const styles = {
     cursor: 'pointer'
   },
   logoText: {
-    fontFamily: "'Orbitron', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 700,
     fontSize: '21px',
     letterSpacing: '-0.02em',
@@ -833,7 +831,7 @@ const styles = {
     display: 'flex',
     flexDirection: 'row',
     alignItems: 'center',
-    gap: '32px',
+    gap: '24px',
     position: 'absolute',
     left: '50%',
     transform: 'translateX(-50%)'
@@ -844,19 +842,22 @@ const styles = {
     alignItems: 'center',
     gap: '8px',
     cursor: 'pointer',
-    transition: 'opacity 0.2s'
+    transition: 'opacity 0.2s',
+    whiteSpace: 'nowrap'
   },
   menuDot: {
     width: '6px',
     height: '6px',
     backgroundColor: '#2563EB',
     borderRadius: '1px',
+    flexShrink: 0,
   },
   menuText: {
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 500,
-    fontSize: '16px',
+    fontSize: '14px',
     color: '#1E3A8A',
+    whiteSpace: 'nowrap',
   },
   startProject: {
     display: 'flex',
@@ -864,13 +865,15 @@ const styles = {
     alignItems: 'center',
     gap: '8px',
     cursor: 'pointer',
-    transition: 'opacity 0.2s'
+    transition: 'opacity 0.2s',
+    whiteSpace: 'nowrap',
   },
   startProjectText: {
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 600,
-    fontSize: '16px',
+    fontSize: '14px',
     color: '#1D4ED8',
+    whiteSpace: 'nowrap',
   },
   heroContent: {
     display: 'flex',
@@ -885,7 +888,7 @@ const styles = {
   },
   heroTitle: {
     width: '660px',
-    fontFamily: "'Orbitron', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontStyle: 'normal',
     fontWeight: 700,
     fontSize: '52px',
@@ -895,7 +898,7 @@ const styles = {
     margin: 0,
   },
   heroSubtitle: {
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 400,
     fontSize: '16.5px',
     lineHeight: '1.55',
@@ -934,7 +937,7 @@ const styles = {
     justifyContent: 'center'
   },
   ctaText: {
-    fontFamily: "'Orbitron', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 700,
     fontSize: '20px',
     color: '#FEFFFE',
@@ -977,7 +980,7 @@ const styles = {
     boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
   },
   viewsText: {
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 600,
     fontSize: '13px',
     color: '#1D4ED8',

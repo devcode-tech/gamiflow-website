@@ -23,7 +23,7 @@ export function LegalPageShell({
   children,
 }: LegalPageShellProps) {
   return (
-    <div className="min-h-screen bg-[#ddebfb] text-[#0F172A] font-['Inter_Tight',_sans-serif] flex flex-col">
+    <div className="min-h-screen bg-[#ddebfb] text-[#0F172A] flex flex-col">
       <header className="w-full border-b border-[#BFDBFE] bg-white/80 backdrop-blur-md sticky top-0 z-30">
         <div className="max-w-4xl mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-4">
           <Link
@@ -35,7 +35,7 @@ export function LegalPageShell({
               <path d="M12 5L18 11L12 17L6 11L12 5Z" fill="#ddebfb" />
               <circle cx="12" cy="11" r="2.5" fill="#2563EB" />
             </svg>
-            <span style={{ fontFamily: "'Orbitron', sans-serif" }}>Gamiflow</span>
+            <span>Gamiflow</span>
           </Link>
 
           <nav aria-label="Policy navigation" className="flex items-center gap-2">
@@ -74,10 +74,7 @@ export function LegalPageShell({
             </span>
           </div>
 
-          <h1
-            className="text-3xl sm:text-4xl font-bold text-[#0F172A] tracking-tight m-0"
-            style={{ fontFamily: "'Orbitron', sans-serif" }}
-          >
+          <h1 className="text-3xl sm:text-4xl font-bold text-[#0F172A] tracking-tight m-0">
             {title}
           </h1>
           <p className="mt-4 text-base text-[#475569] leading-relaxed m-0 max-w-2xl">

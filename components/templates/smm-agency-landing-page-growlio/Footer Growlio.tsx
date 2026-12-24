@@ -77,7 +77,7 @@ const Footer = () => {
           justify-content: center;
           align-items: flex-start;
           overflow: hidden;
-          font-family: 'Inter Tight', sans-serif;
+          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
           position: relative;
         }
 
@@ -113,7 +113,7 @@ const Footer = () => {
         }
 
         .footer-title {
-          font-family: 'Orbitron', sans-serif;
+          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
           font-weight: 700;
           font-size: 66px;
           line-height: 72px;
@@ -124,7 +124,7 @@ const Footer = () => {
         }
 
         .footer-subtitle {
-          font-family: 'Inter Tight', sans-serif;
+          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
           font-weight: 400;
           font-size: 18px;
           line-height: 28px;
@@ -161,7 +161,7 @@ const Footer = () => {
         }
 
         .btn-text {
-          font-family: 'Orbitron', sans-serif;
+          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
           font-weight: 700;
           font-size: 22px;
           color: #1D4ED8;
@@ -239,7 +239,7 @@ const Footer = () => {
         }
 
         .col-title {
-          font-family: 'Inter Tight', sans-serif;
+          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
           font-weight: 700;
           font-size: 16px;
           line-height: 24px;
@@ -272,7 +272,7 @@ const Footer = () => {
         }
 
         .link-text {
-          font-family: 'Inter Tight', sans-serif;
+          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
           font-weight: 500;
           font-size: 15px;
           color: #EFF6FF;
@@ -286,7 +286,7 @@ const Footer = () => {
         }
 
         .copyright-text {
-          font-family: 'Inter Tight', sans-serif;
+          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
           font-size: 13px;
           color: #DBEAFE;
           opacity: 0.75;
@@ -309,7 +309,7 @@ const Footer = () => {
       {isMobile ? (
         <div id="contact" className="mobile-footer-wrapper">
           <h2 style={{
-            fontFamily: "'Orbitron', sans-serif",
+            fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
             fontWeight: 700,
             fontSize: '36px',
             lineHeight: '42px',
@@ -319,7 +319,7 @@ const Footer = () => {
             More than a game. A new way to engage.
           </h2>
           <p style={{
-            fontFamily: "'Inter Tight', sans-serif",
+            fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
             fontSize: '15px',
             lineHeight: '24px',
             color: '#EFF6FF',

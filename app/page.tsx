@@ -7,7 +7,6 @@ import WhyChooseUsGrowlio from '@/components/templates/smm-agency-landing-page-g
 import OurProcessGrowlio from '@/components/templates/smm-agency-landing-page-growlio/Our Process Growlio';
 import UseCasesGrowlio from '@/components/templates/smm-agency-landing-page-growlio/UseCases Growlio';
 import PricingGrowlio from '@/components/templates/smm-agency-landing-page-growlio/Pricing Growlio';
-import TestimonialsGrowlio from '@/components/templates/smm-agency-landing-page-growlio/Testimonials Growlio';
 import FAQGrowlio from '@/components/templates/smm-agency-landing-page-growlio/FAQ Growlio';
 import FooterGrowlio from '@/components/templates/smm-agency-landing-page-growlio/Footer Growlio';
 
@@ -23,7 +22,6 @@ export default function Home() {
       <OurProcessGrowlio />
       <UseCasesGrowlio />
       <PricingGrowlio />
-      <TestimonialsGrowlio />
       <FAQGrowlio />
       <FooterGrowlio />
     </main>

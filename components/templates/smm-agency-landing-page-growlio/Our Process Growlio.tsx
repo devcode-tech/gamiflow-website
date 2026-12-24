@@ -8,7 +8,7 @@ const ProcessCreateDesign = () => (
   <div style={{ width: '100%', height: '100%', padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px', boxSizing: 'border-box' }}>
     <div style={{ flex: 1, backgroundColor: '#F8FAFC', borderRadius: '16px', padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: '14px', justifyContent: 'center' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <h4 style={{ margin: 0, fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#0F172A' }}>Game Library & Brand Themes</h4>
+        <h4 style={{ margin: 0, fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#0F172A' }}>Game Library & Brand Themes</h4>
         <span style={{ fontSize: '11px', fontWeight: 700, color: '#1D4ED8', backgroundColor: '#EFF6FF', padding: '4px 10px', borderRadius: '999px' }}>Step 01</span>
       </div>
       
@@ -17,8 +17,8 @@ const ProcessCreateDesign = () => (
           🎯
         </div>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '4px' }}>
-          <span style={{ fontFamily: 'Inter Tight', fontSize: '14px', fontWeight: 700, color: '#0F172A' }}>Spin & Win Experience</span>
-          <span style={{ fontFamily: 'Inter Tight', fontSize: '11px', color: '#64748B' }}>Brand colors: Primary Blue (#2563EB), Soft Blue (#ddebfb)</span>
+          <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '14px', fontWeight: 700, color: '#0F172A' }}>Spin & Win Experience</span>
+          <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '11px', color: '#64748B' }}>Brand colors: Primary Blue (#2563EB), Soft Blue (#ddebfb)</span>
         </div>
       </div>
 
@@ -42,12 +42,12 @@ const ProcessCreateDesign = () => (
 
     <div style={{ display: 'flex', flexDirection: 'row', gap: '16px', height: '140px' }}>
       <div style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: '16px', border: '1px solid #E2E8F0', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-        <h5 style={{ margin: 0, fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '14px', color: '#0F172A' }}>Brand Identity</h5>
+        <h5 style={{ margin: 0, fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '14px', color: '#0F172A' }}>Brand Identity</h5>
         <p style={{ margin: 0, fontSize: '11px', color: '#64748B' }}>Custom logos, fonts, colors & background assets</p>
         <span style={{ fontSize: '10px', color: '#1D4ED8', fontWeight: 700 }}>✓ Matches your brand</span>
       </div>
       <div style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: '16px', border: '1px solid #E2E8F0', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-        <h5 style={{ margin: 0, fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '14px', color: '#0F172A' }}>No Code Setup</h5>
+        <h5 style={{ margin: 0, fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '14px', color: '#0F172A' }}>No Code Setup</h5>
         <p style={{ margin: 0, fontSize: '11px', color: '#64748B' }}>Start with a proven game, not a blank canvas</p>
         <span style={{ fontSize: '10px', color: '#1D4ED8', fontWeight: 700 }}>✓ Ready in minutes</span>
       </div>
@@ -60,7 +60,7 @@ const ProcessRewardsDesign = () => (
   <div style={{ width: '100%', height: '100%', padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px', boxSizing: 'border-box' }}>
     <div style={{ flex: 1, backgroundColor: '#F8FAFC', borderRadius: '16px', padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: '14px', justifyContent: 'center' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <h4 style={{ margin: 0, fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#0F172A' }}>Flexible Reward Management</h4>
+        <h4 style={{ margin: 0, fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#0F172A' }}>Flexible Reward Management</h4>
         <span style={{ fontSize: '11px', fontWeight: 700, color: '#1D4ED8', backgroundColor: '#EFF6FF', padding: '4px 10px', borderRadius: '999px' }}>Step 02</span>
       </div>
 
@@ -72,11 +72,11 @@ const ProcessRewardsDesign = () => (
           { label: 'Mystery Gift Prize', pct: 10, color: '#93C5FD' }
         ].map(item => (
           <div key={item.label} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span style={{ width: '140px', fontFamily: 'Inter Tight', fontSize: '12px', color: '#0F172A', fontWeight: 600 }}>{item.label}</span>
+            <span style={{ width: '140px', fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '12px', color: '#0F172A', fontWeight: 600 }}>{item.label}</span>
             <div style={{ flex: 1, height: '8px', backgroundColor: '#E2E8F0', borderRadius: '999px', overflow: 'hidden' }}>
               <div style={{ width: `${item.pct}%`, height: '100%', backgroundColor: item.color, borderRadius: '999px' }} />
             </div>
-            <span style={{ width: '32px', textAlign: 'right', fontFamily: 'Inter Tight', fontSize: '12px', color: '#0F172A', fontWeight: 700 }}>{item.pct}%</span>
+            <span style={{ width: '32px', textAlign: 'right', fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '12px', color: '#0F172A', fontWeight: 700 }}>{item.pct}%</span>
           </div>
         ))}
       </div>
@@ -102,7 +102,7 @@ const ProcessActivationDesign = () => (
   <div style={{ width: '100%', height: '100%', padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px', boxSizing: 'border-box' }}>
     <div style={{ flex: 1, backgroundColor: '#F8FAFC', borderRadius: '16px', padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: '14px', justifyContent: 'center' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <h4 style={{ margin: 0, fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '18px', color: '#0F172A' }}>Activations & Touchpoints</h4>
+        <h4 style={{ margin: 0, fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#0F172A' }}>Activations & Touchpoints</h4>
         <span style={{ fontSize: '11px', fontWeight: 700, color: '#1D4ED8', backgroundColor: '#EFF6FF', padding: '4px 10px', borderRadius: '999px' }}>Step 03</span>
       </div>
 
@@ -152,7 +152,7 @@ const ProcessShareDesign = () => (
 
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '10px' }}>
         <span style={{ fontSize: '11px', fontWeight: 700, color: '#1D4ED8', textTransform: 'uppercase' }}>Step 04 • Publish Anywhere</span>
-        <h4 style={{ margin: 0, fontFamily: 'Inter Tight', fontWeight: 800, fontSize: '18px', color: '#0F172A' }}>QR, Link or Embed Code</h4>
+        <h4 style={{ margin: 0, fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: '18px', color: '#0F172A' }}>QR, Link or Embed Code</h4>
         <div style={{ padding: '8px 12px', backgroundColor: '#FFFFFF', borderRadius: '8px', border: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <span style={{ fontSize: '11px', color: '#334154', fontFamily: 'monospace' }}>play.gamiflow.io/brand</span>
           <span style={{ fontSize: '10px', fontWeight: 700, color: '#1D4ED8', cursor: 'pointer' }}>Copy Link</span>
@@ -197,7 +197,7 @@ const ProcessDeliverDesign = () => (
 
     <div style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: '16px', border: '1px solid #E2E8F0', padding: '16px', display: 'flex', flexDirection: 'column' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-        <h5 style={{ margin: 0, fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '14px', color: '#0F172A' }}>Activation Performance</h5>
+        <h5 style={{ margin: 0, fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '14px', color: '#0F172A' }}>Activation Performance</h5>
         <span style={{ fontSize: '10px', color: '#1D4ED8', fontWeight: 600, backgroundColor: '#EFF6FF', padding: '2px 8px', borderRadius: '999px' }}>Step 05 • Real-time</span>
       </div>
 
@@ -346,7 +346,7 @@ const Process = () => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '40px', marginBottom: '50px' }}>
           {steps.map((step, idx) => (
             <div key={idx} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              <span style={{ color: '#93C5FD', fontFamily: 'Inter Tight', fontWeight: 700, fontSize: '15px' }}>
+              <span style={{ color: '#93C5FD', fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '15px' }}>
                 {step.name}
               </span>
               <h3 style={{ ...styles.rightTitle, fontSize: '24px', lineHeight: '30px' }}>
@@ -586,7 +586,7 @@ const styles = {
     borderRadius: '2px',
   },
   pillText: {
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 500,
     fontSize: '18px',
     lineHeight: '24px',
@@ -602,7 +602,7 @@ const styles = {
     width: '844px',
   },
   mainTitle: {
-    fontFamily: "'Orbitron', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 700,
     fontSize: '58px',
     lineHeight: '64px',
@@ -613,7 +613,7 @@ const styles = {
     width: '820px',
   },
   subTitle: {
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 400,
     fontSize: '16px',
     lineHeight: '26px',
@@ -657,7 +657,7 @@ const styles = {
     gap: '26px',
   },
   navItem: {
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 600,
     fontSize: '20px',
     lineHeight: '28px',
@@ -683,7 +683,7 @@ const styles = {
     paddingTop: '20px',
   },
   rightTitle: {
-    fontFamily: "'Orbitron', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 700,
     fontSize: '36px',
     lineHeight: '42px',
@@ -691,7 +691,7 @@ const styles = {
     margin: 0,
   },
   rightDesc: {
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 400,
     fontSize: '16px',
     lineHeight: '26px',
@@ -737,13 +737,13 @@ const styles = {
     gap: '6px',
   },
   metricValue: {
-    fontFamily: "'Orbitron', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 700,
     fontSize: '36px',
     color: '#1D4ED8',
   },
   metricLabel: {
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 500,
     fontSize: '16px',
     color: '#1D4ED8',

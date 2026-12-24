@@ -194,8 +194,8 @@ const Whychooseus = () => {
             ].map((card) => (
               <div key={card.step} style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '24px', padding: '44px 36px', color: '#FFFFFF', display: 'flex', flexDirection: 'column', gap: '16px', justifyContent: 'center' }}>
                 <span style={{ fontSize: '13px', fontWeight: 700, letterSpacing: '0.08em', color: '#93C5FD' }}>{card.step}</span>
-                <h3 style={{ fontFamily: "'Orbitron', sans-serif", fontSize: '28px', lineHeight: '34px', fontWeight: 700, margin: 0 }}>{card.title}</h3>
-                <p style={{ fontFamily: "'Inter Tight', sans-serif", fontSize: '17px', lineHeight: '26px', color: '#DBEAFE', margin: 0 }}>{card.body}</p>
+                <h3 style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '28px', lineHeight: '34px', fontWeight: 700, margin: 0 }}>{card.title}</h3>
+                <p style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '17px', lineHeight: '26px', color: '#DBEAFE', margin: 0 }}>{card.body}</p>
               </div>
             ))}
           </div>
@@ -362,7 +362,7 @@ const styles = {
     borderRadius: '2px',
   },
   pillText: {
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 500,
     fontSize: '18px',
     lineHeight: '24px',
@@ -378,7 +378,7 @@ const styles = {
     width: '657px',
   },
   mainTitle: {
-    fontFamily: "'Orbitron', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 700,
     fontSize: '60px',
     lineHeight: '66px',
@@ -388,7 +388,7 @@ const styles = {
     width: '657px',
   },
   subTitle: {
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 400,
     fontSize: '16px',
     lineHeight: '26px',
@@ -435,7 +435,7 @@ const styles = {
     justifyContent: 'center',
   },
   ctaText: {
-    fontFamily: "'Orbitron', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 700,
     fontSize: '16px',
     lineHeight: '26px',
@@ -480,7 +480,7 @@ const styles = {
     flexShrink: 0,
   },
   approachItemText: {
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 500,
     fontSize: '18px',
     lineHeight: '22px',
@@ -492,7 +492,7 @@ const styles = {
     height: '104px',
     left: '1091px',
     top: '1064px',
-    fontFamily: "'Inter Tight', sans-serif",
+    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
     fontWeight: 400,
     fontSize: '16px',
     lineHeight: '26px',

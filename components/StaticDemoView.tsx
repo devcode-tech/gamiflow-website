@@ -59,7 +59,7 @@ export function StaticDemoView({
 
   return (
     <div
-      className="min-h-screen w-full flex flex-col font-['Inter_Tight',_sans-serif]"
+      className="min-h-screen w-full flex flex-col"
       style={{ backgroundColor: theme.pageBg, color: theme.pageText }}
     >
       <header

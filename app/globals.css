@@ -7,6 +7,7 @@ body {
   box-sizing: border-box;
   background-color: #ddebfb;
   overflow-x: clip;
+  font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
 }
 
 *,
