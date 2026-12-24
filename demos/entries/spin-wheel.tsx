@@ -1,32 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import {
-  DEFAULT_SPIN_WHEEL_CONFIG,
-  buildDefaultSpinWheelSectors,
-  type LuckRendererViewPhase,
-  type LuckVisualOutcome,
-  type SpinWheelConfig,
-} from '@gamiflow/engage-core/games/luck';
+import type { LuckRendererViewPhase, LuckVisualOutcome } from '@gamiflow/engage-core/games/luck';
 import { SpinWheelRenderer } from '@/features/engage/games/luck/SpinWheelRenderer';
+import {
+  SPIN_WHEEL_MORNING_ATELIER_PRESET,
+  buildSpinWheelPresetConfig,
+} from '@/features/engage/games/luck/spin-wheel-presets';
 
-const CAFE_NAME = 'Roast & Bloom Café';
-// Short label fits every wheel sector cleanly with zero ellipsis truncation
-const WHEEL_PRIZE_LABEL = '15% Off';
+const PRESET = SPIN_WHEEL_MORNING_ATELIER_PRESET;
+const CAFE_NAME = PRESET.locationName;
+const WHEEL_PRIZE_LABEL = PRESET.defaultWinLabel;
 const SAMPLE_REWARD_DESC = '15% off any handcrafted latte at Roast & Bloom Café.';
 
-const DEMO_CONFIG: SpinWheelConfig = {
-  ...DEFAULT_SPIN_WHEEL_CONFIG,
-  spinButtonLabel: 'SPIN',
-  sectors: buildDefaultSpinWheelSectors(WHEEL_PRIZE_LABEL, 4),
-};
-
-const CAFE_PALETTE = {
-  primaryColor: '#B45309',
-  accentColor: '#D97706',
-  backgroundColor: '#FBF6F0',
-  cardColor: '#FFFFFF',
-  textColor: '#2C1A12',
-};
+const DEMO_CONFIG = buildSpinWheelPresetConfig(PRESET);
 
 function useAutoFrameHeight(demoId: string, dep: unknown) {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -111,57 +97,77 @@ function SpinWheelStaticDemo() {
       ref={containerRef}
       className="w-full bg-[#FBF6F0] text-[#2C1A12] flex flex-col items-center justify-center px-3 py-5 sm:px-5 sm:py-6 font-sans"
     >
-      <div className="w-full max-w-[400px] flex flex-col gap-3">
+      <div className="w-full max-w-[420px] flex flex-col gap-3">
         {showResult ? (
           <div
             role="status"
+            aria-live="polite"
             data-result-kind={isWin ? 'win' : 'no_win'}
-            className="rounded-2xl border-2 border-dashed border-[#C8A682] bg-white px-6 py-9 text-center flex flex-col items-center gap-4 shadow-xs"
+            className="rounded-[22px] border border-[#E5D3BE] bg-white overflow-hidden shadow-[0_18px_40px_-18px_rgba(44,26,18,0.22)] text-center flex flex-col"
           >
-            <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#92400E]">
-              {CAFE_NAME}
+            <div className="bg-gradient-to-r from-[#B45309] via-[#D97706] to-[#B45309] px-5 py-2.5 flex items-center justify-between text-white">
+              <span className="text-[10px] font-bold uppercase tracking-[0.16em]">
+                {CAFE_NAME}
+              </span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full">
+                Simulated Pass
+              </span>
             </div>
-            {isWin ? (
-              <>
-                <div className="space-y-1.5">
-                  <div className="text-[38px] font-black text-[#2C1A12] leading-none tracking-tight">
-                    {WHEEL_PRIZE_LABEL}
+
+            <div className="px-6 py-8 flex flex-col items-center gap-4">
+              {isWin ? (
+                <>
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF3C7] border border-[#F59E0B]/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#92400E]">
+                    <span className="size-1.5 rounded-full bg-[#D97706]" aria-hidden="true" />
+                    Simulated Prize Unlocked
                   </div>
-                  <div className="text-sm font-semibold text-[#6B4F3B]">
-                    Any handcrafted latte
+                  <div className="space-y-1.5">
+                    <div className="text-[40px] font-black text-[#2C1A12] leading-none tracking-tight">
+                      {WHEEL_PRIZE_LABEL}
+                    </div>
+                    <div className="text-sm font-semibold text-[#6B4F3B]">
+                      Any handcrafted latte
+                    </div>
+                  </div>
+                  <div className="w-full max-w-[264px] rounded-xl border-2 border-dashed border-[#D6B896] bg-[#FBF6F0] px-4 py-3.5 my-1">
+                    <div className="text-[10px] font-semibold uppercase tracking-widest text-[#9A7B63]">
+                      Sample Coupon Code
+                    </div>
+                    <div className="font-mono text-[20px] font-extrabold tracking-[0.14em] text-[#2C1A12] mt-1">
+                      BLOOM-15
+                    </div>
+                    <div className="text-[10px] text-[#8C6D53] mt-1">
+                      Browser simulation · No real coupon issued
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div className="space-y-2 py-3">
+                  <div className="inline-flex items-center rounded-full bg-[#F5EFE8] border border-[#E5D3BE] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#6B4F3B]">
+                    Round Complete
+                  </div>
+                  <div className="text-[28px] font-black text-[#2C1A12] leading-tight tracking-tight">
+                    Try again next time
+                  </div>
+                  <div className="text-sm font-medium text-[#6B4F3B] max-w-[260px] mx-auto leading-relaxed">
+                    The wheel landed on Try Again — no simulated coupon this round.
                   </div>
                 </div>
-                <div className="w-full max-w-[250px] rounded-xl bg-[#FBF6F0] border border-[#E8D8C8] px-4 py-3.5 my-1">
-                  <div className="text-[10px] font-semibold uppercase tracking-widest text-[#9A7B63]">
-                    Demo coupon
-                  </div>
-                  <div className="font-mono text-[19px] font-extrabold tracking-[0.14em] text-[#2C1A12] mt-1">
-                    BLOOM-15
-                  </div>
-                </div>
-              </>
-            ) : (
-              <div className="space-y-2 py-2">
-                <div className="text-[28px] font-black text-[#2C1A12] leading-tight tracking-tight">
-                  Try again next time
-                </div>
-                <div className="text-sm font-medium text-[#6B4F3B] max-w-[260px] mx-auto leading-relaxed">
-                  The wheel landed on Try Again — no coupon this round.
-                </div>
-              </div>
-            )}
-            <button
-              type="button"
-              onClick={handleReplay}
-              className="mt-1 px-9 py-3 rounded-full bg-[#B45309] hover:bg-[#92400E] text-white text-sm font-bold cursor-pointer transition-colors"
-            >
-              Play again
-            </button>
+              )}
+
+              <button
+                type="button"
+                onClick={handleReplay}
+                className="mt-1 min-h-[44px] px-9 py-2.5 rounded-full bg-[#B45309] hover:bg-[#92400E] text-white text-sm font-bold cursor-pointer transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] focus-visible:ring-offset-2"
+              >
+                Play again
+              </button>
+            </div>
           </div>
         ) : (
           <SpinWheelRenderer
             key={roundKey}
-            presentationVariant="premium"
+            presentationVariant={PRESET.presentationVariant}
             config={DEMO_CONFIG}
             viewPhase={viewPhase}
             outcome={outcome}
@@ -172,9 +178,9 @@ function SpinWheelStaticDemo() {
             }}
             claimLifecycleState={isWin ? 'issued' : 'none'}
             reducedMotion={false}
-            colorMode="light"
-            palette={CAFE_PALETTE}
-            experienceName="Morning Spin"
+            colorMode={PRESET.colorMode}
+            palette={PRESET.palette}
+            experienceName={PRESET.experienceName}
             locationName={CAFE_NAME}
             onCommitPlay={handleCommitPlay}
             onPresentationSettled={handlePresentationSettled}

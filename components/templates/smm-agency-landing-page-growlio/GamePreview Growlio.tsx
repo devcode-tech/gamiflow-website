@@ -7,7 +7,9 @@ import { GAME_CARD_FOCUS_KEY } from '@/components/StaticDemoView';
 interface CampaignCard {
   id: 'play-spin-wheel' | 'play-tap-reaction';
   campaignTitle: string;
+  presetName: string;
   formatLabel: string;
+  badgeLabel: string;
   actionLabel: string;
   href: string;
   artworkSrc: string;
@@ -19,11 +21,22 @@ interface CampaignCard {
   borderColor: string;
 }
 
+const PLATFORM_STRENGTHS = [
+  'Reusable games, themes & forms',
+  'Permanent QR codes',
+  'Multi-location rewards',
+  'Branch inventory controls',
+  'Staff redemption locking',
+  'Website embeds & analytics',
+];
+
 const CAMPAIGN_CARDS: CampaignCard[] = [
   {
     id: 'play-spin-wheel',
     campaignTitle: 'Morning Spin',
-    formatLabel: 'Spin Wheel',
+    presetName: 'Atelier Café Preset',
+    formatLabel: 'Spin Wheel · Instant Luck',
+    badgeLabel: 'Browser Simulation',
     actionLabel: 'Play Spin Wheel',
     href: '/play/spin-wheel',
     artworkSrc: '/demos/art/morning-spin.webp',
@@ -37,16 +50,18 @@ const CAMPAIGN_CARDS: CampaignCard[] = [
   {
     id: 'play-tap-reaction',
     campaignTitle: 'Coffee Rush',
-    formatLabel: 'Tap Reaction',
+    presetName: 'Espresso Café Preset',
+    formatLabel: 'Tap Reaction · Timed Skill',
+    badgeLabel: 'Browser Simulation',
     actionLabel: 'Play Tap Reaction',
     href: '/play/tap-reaction',
     artworkSrc: '/demos/art/coffee-rush.webp',
     artworkSrcSet: '/demos/art/coffee-rush-640.webp 640w, /demos/art/coffee-rush.webp 1216w',
     artworkWidth: 1216,
     artworkHeight: 912,
-    artworkAlt: 'Roast & Bloom Café Coffee Rush Tap Reaction round in progress with active targets, timer, and score',
-    cardBg: '#1E102B',
-    borderColor: '#3B2352',
+    artworkAlt: 'Roast & Bloom Café Coffee Rush Tap Reaction round in progress with espresso targets, timer, and score',
+    cardBg: '#1C1410',
+    borderColor: '#3E2B20',
   },
 ];
 
@@ -89,6 +104,12 @@ const GamePreviewSection = () => {
 
         {/* Section Heading */}
         <div className="w-full flex flex-col items-center justify-center self-stretch z-10">
+          <div className="inline-flex items-center gap-2 mb-3">
+            <span className="w-2 h-2 rounded-[2px] bg-[#2563EB]" aria-hidden="true" />
+            <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#1D4ED8]">
+              Interactive Presets · Zero Live Data
+            </span>
+          </div>
           <h2
             id="game-preview-heading"
             className="text-center tracking-normal text-[#0F172A] text-[34px] sm:text-[48px] md:text-[60px] lg:text-[70px] leading-[40px] sm:leading-[54px] md:leading-[66px] lg:leading-[74px]"
@@ -100,6 +121,9 @@ const GamePreviewSection = () => {
           >
             Play a <span className="text-[#2563EB]">campaign</span>
           </h2>
+          <p className="mt-4 max-w-[640px] text-center text-[15px] sm:text-[16px] leading-relaxed text-[#475569]">
+            Preview our actual game renderers in an isolated browser simulation. No sign-up, no real coupon inventory, and gameplay bundles load only when you play.
+          </p>
         </div>
 
         {/* Two Artwork-Led Campaign Cards */}
@@ -131,13 +155,22 @@ const GamePreviewSection = () => {
 
               <div className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 mb-1">
+                    <span className="inline-block text-[11px] font-bold uppercase tracking-[0.08em] text-[#1D4ED8]">
+                      {card.presetName}
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-0.5 text-[10px] font-semibold text-[#1E3A8A]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
+                      {card.badgeLabel}
+                    </span>
+                  </div>
                   <h3
                     className="text-[22px] sm:text-[24px] font-bold text-[#0F172A] leading-tight m-0"
                     style={{ fontFamily: "'Orbitron', sans-serif" }}
                   >
                     {card.campaignTitle}
                   </h3>
-                  <p className="mt-1 text-[15px] font-medium text-[#475569] m-0">
+                  <p className="mt-1 text-[14.5px] font-medium text-[#475569] m-0">
                     {card.formatLabel}
                   </p>
                 </div>
@@ -153,6 +186,30 @@ const GamePreviewSection = () => {
             </article>
           ))}
         </div>
+
+        {/* Concise Platform Strength Strip */}
+        <ul
+          aria-label="Included platform capabilities"
+          className="w-full max-w-[1040px] mt-8 flex flex-wrap items-center justify-center gap-2.5 z-10 list-none p-0 m-0"
+        >
+          {PLATFORM_STRENGTHS.map((label) => (
+            <li
+              key={label}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#DBEAFE] bg-[#F8FAFC] px-3.5 py-1.5 text-[12.5px] font-semibold text-[#1E3A8A]"
+            >
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                  stroke="#2563EB"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span>{label}</span>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );

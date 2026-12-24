@@ -1,7 +1,7 @@
 "use strict";
-(globalThis["webpackChunkgami_web"] = globalThis["webpackChunkgami_web"] || []).push([[695],{
+(globalThis["webpackChunkgami_web"] = globalThis["webpackChunkgami_web"] || []).push([[967],{
 
-/***/ 695:
+/***/ 967:
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 __webpack_require__.r(__webpack_exports__);
@@ -9,8 +9,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   createCanvas2DRendererAdapter: () => (/* binding */ createCanvas2DRendererAdapter),
 /* harmony export */   getCanvas2DTexturePoolStats: () => (/* binding */ getCanvas2DTexturePoolStats)
 /* harmony export */ });
-/* harmony import */ var _runtime_effects_sim__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(831);
-/* harmony import */ var _asset_lease__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(145);
+/* harmony import */ var _runtime_effects_sim__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(639);
+/* harmony import */ var _asset_lease__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(342);
 
 
 const canvasImagePool = new _asset_lease__WEBPACK_IMPORTED_MODULE_0__/* .SharedTexturePool */ .h8();

@@ -1,6 +1,6 @@
 {
-  "appCommit": "dafaa4ed",
-  "builtAt": "2026-12-20T11:37:18.272Z",
+  "appCommit": "d77181af",
+  "builtAt": "2026-12-21T04:38:11.310Z",
   "csp": "default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; base-uri 'none'; form-action 'none'",
   "demos": {
     "spin-wheel": {
@@ -12,20 +12,20 @@
           "brotliBytes": 237
         },
         "demo.js": {
-          "rawBytes": 326932,
-          "gzipBytes": 95220,
-          "brotliBytes": 81851
+          "rawBytes": 300854,
+          "gzipBytes": 87160,
+          "brotliBytes": 75325
         },
         "demo.css": {
-          "rawBytes": 30579,
-          "gzipBytes": 6668,
-          "brotliBytes": 5707
+          "rawBytes": 33169,
+          "gzipBytes": 6987,
+          "brotliBytes": 6015
         }
       },
       "totals": {
-        "rawBytes": 358135,
-        "gzipBytes": 102258,
-        "brotliBytes": 87795
+        "rawBytes": 334647,
+        "gzipBytes": 94517,
+        "brotliBytes": 81577
       },
       "staticSafetyCheck": {
         "passed": true,
@@ -46,20 +46,20 @@
           "brotliBytes": 243
         },
         "demo.js": {
-          "rawBytes": 422469,
-          "gzipBytes": 122743,
-          "brotliBytes": 104482
+          "rawBytes": 396789,
+          "gzipBytes": 114902,
+          "brotliBytes": 97942
         },
         "demo.css": {
-          "rawBytes": 32704,
-          "gzipBytes": 6615,
-          "brotliBytes": 5709
+          "rawBytes": 35091,
+          "gzipBytes": 6978,
+          "brotliBytes": 6029
         }
       },
       "totals": {
-        "rawBytes": 455798,
-        "gzipBytes": 129728,
-        "brotliBytes": 110434
+        "rawBytes": 432505,
+        "gzipBytes": 122250,
+        "brotliBytes": 104214
       },
       "staticSafetyCheck": {
         "passed": true,

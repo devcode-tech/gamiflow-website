@@ -68,8 +68,8 @@ const DEMOS = [
   {
     id: 'tap-reaction',
     title: 'Coffee Rush — Tap Reaction | Gamiflow',
-    background: '#1E102B',
-    foreground: '#FBF6F0',
+    background: '#1C1410',
+    foreground: '#FEF3C7',
     entry: path.join(SITE_ROOT, 'demos/entries/tap-reaction.tsx'),
     cssSources: [
       path.join(SITE_ROOT, 'demos/entries/tap-reaction.tsx'),
