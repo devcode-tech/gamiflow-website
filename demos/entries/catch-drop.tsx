@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { EngagePalette } from '@gamiflow/engage-core';
-import { PastelDropCatchGame } from '@/features/engage/games/arcade/PastelDropCatchGame';
+import { ArcadeGame } from '@/features/engage/games/arcade/ArcadeGame';
 
 const DEMO_PALETTE: EngagePalette = {
   primaryColor: '#2563EB',
@@ -54,7 +54,7 @@ function CatchDropStaticDemo() {
               Roast &amp; Bloom Café
             </div>
             <h2 className="m-0 text-[18px] font-extrabold text-[#0F172A] leading-tight">
-              Catch Drop — Starlight Basket
+              Catch Drop — Orchard Harvest
             </h2>
           </div>
           <span className="rounded-full bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-0.5 text-[10px] font-bold text-[#1D4ED8] uppercase tracking-wider shrink-0">
@@ -62,13 +62,19 @@ function CatchDropStaticDemo() {
           </span>
         </div>
 
-        <PastelDropCatchGame
+        <ArcadeGame
           key={roundKey}
-          preview={true}
+          game="catch"
+          config={{ seconds: 20, speed: 1, mode: null }}
+          text={{
+            title: 'Catch Drop',
+            tagline: 'Roast & Bloom Café',
+            instructions: 'Slide or use arrow keys to catch falling fruit and dodge bombs.',
+          }}
           palette={DEMO_PALETTE}
           colorMode="light"
-          reducedMotion={false}
-          offerText="Catch stars & coins — avoid dark storm clouds."
+          embedded={true}
+          offerText="Catch oranges & berries before time runs out."
           onPhaseChange={setPhase}
         />
 

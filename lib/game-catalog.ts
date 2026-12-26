@@ -182,7 +182,7 @@ export const PLAYABLE_DEMOS: Record<PlayableDemoId, PlayableDemoConfig> = {
   'catch-drop': {
     demoId: 'catch-drop',
     shortLabel: 'Catch Drop',
-    campaignTitle: 'Starlight Basket',
+    campaignTitle: 'Orchard Harvest',
     presetLabel: 'Roast & Bloom Café',
     iframeSrc: '/demos/catch-drop/index.html',
     sharePath: '/play/catch-drop',
@@ -195,10 +195,10 @@ export const PLAYABLE_DEMOS: Record<PlayableDemoId, PlayableDemoConfig> = {
     accentColor: '#2563EB',
     spinnerTrack: '#CBD5E1',
     summary:
-      'Canvas 2D Drop & Catch skill round compiled directly from the Gamiflow Engage action engine.',
+      'Canvas 2D Drop & Catch skill round rendered directly from the Gamiflow Engage Modern Arcade stage.',
     details: [
       ['Merchant demo', 'Roast & Bloom Café'],
-      ['Format', 'Catch Drop · Arcade'],
+      ['Format', 'Catch Drop · Modern Arcade'],
       ['Reward rules', 'Everyone who completes'],
       ['Forms flow', 'Before-play only (optional)'],
       ['Shareable link', '/play/catch-drop'],
@@ -909,3 +909,19 @@ export const GAME_CATALOG: ReadonlyArray<GameCatalogItem> = [
     artworkKind: 'studio_v1',
   },
 ];
+
+export interface HeroReelItem {
+  readonly id: string;
+  readonly label: string;
+  readonly artworkSrc: string;
+}
+
+/**
+ * Authoritative 38-format hero reel inventory derived directly from GAME_CATALOG
+ * so every selectable format rotates once per cycle without duplicating assets.
+ */
+export const HERO_REEL_ITEMS: ReadonlyArray<HeroReelItem> = GAME_CATALOG.map((item) => ({
+  id: item.id,
+  label: item.title,
+  artworkSrc: item.artworkSrc.replace('/catalog/v1/catalog/', '/catalog/v1/reel/'),
+}));

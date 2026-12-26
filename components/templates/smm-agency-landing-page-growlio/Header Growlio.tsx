@@ -12,36 +12,19 @@ const NAV_ITEMS = [
   { label: 'Pricing', target: 'pricing' },
 ] as const;
 
-interface HeroReelItem {
-  readonly id: string;
-  readonly label: string;
-  readonly artworkSrc: string;
-}
-
-const HERO_REEL_ITEMS: ReadonlyArray<HeroReelItem> = [
-  { id: 'spin_wheel', label: 'Spin Wheel', artworkSrc: '/catalog/v1/reel/spin_wheel.webp' },
-  { id: 'scratch_card', label: 'Scratch Card', artworkSrc: '/catalog/v1/reel/scratch_card.webp' },
-  { id: 'tap_reaction', label: 'Tap Reaction', artworkSrc: '/catalog/v1/reel/tap_reaction.webp' },
-  { id: 'match_matrix', label: 'Match Matrix', artworkSrc: '/catalog/v1/reel/match_matrix.webp' },
-  { id: 'arcade:catch', label: 'Catch Drop', artworkSrc: '/catalog/v1/reel/arcade-catch.webp' },
-  { id: 'brand_quiz', label: 'Brand Quiz', artworkSrc: '/catalog/v1/reel/brand_quiz.webp' },
-  { id: 'arcade:dash', label: 'Lane Dash', artworkSrc: '/catalog/v1/reel/arcade-dash.webp' },
-  { id: 'product_finder', label: 'Product Finder', artworkSrc: '/catalog/v1/reel/product_finder.webp' },
-  { id: 'advent_calendar', label: 'Advent Calendar', artworkSrc: '/catalog/v1/reel/advent_calendar.webp' },
-];
+import { HERO_REEL_ITEMS } from '@/lib/game-catalog';
 
 // Continuous sweeping S-curve path across the hero (1440×640 stage).
-// Extended offscreen (-360 → 1800, arc length ~2332px) so wraparound is always invisible.
-// 27 tiles = exactly 3 × 9 approved icons → zero duplicate neighbors at the seam,
-// uniform ~86.4px center-to-center pitch (~32.4px edge-to-edge gap for 54px tiles).
+// Extended offscreen (-1050 → 2480, arc length ~3620px) so the visible S-curve stays
+// identical while all 38 unique format tiles rotate once before repeating (~95px pitch).
 const HERO_RIBBON_PATH =
-  'M -360 476 C -40 568 290 612 520 562 C 705 522 830 374 965 236 C 1095 104 1290 126 1800 308';
+  'M -1050 280 C -720 370 -540 426 -360 476 C -40 568 290 612 520 562 C 705 522 830 374 965 236 C 1095 104 1290 126 1800 308 C 2020 385 2240 440 2480 490';
 
-const HERO_REEL_DURATION_SEC = 48;
-const HERO_REEL_SLOT_COUNT = 27;
-const HERO_REEL_SLOTS = Array.from({ length: HERO_REEL_SLOT_COUNT }, (_, idx) => ({
+const HERO_REEL_DURATION_SEC = 68;
+const HERO_REEL_SLOT_COUNT = HERO_REEL_ITEMS.length;
+const HERO_REEL_SLOTS = HERO_REEL_ITEMS.map((item, idx) => ({
   slotIndex: idx,
-  item: HERO_REEL_ITEMS[idx % HERO_REEL_ITEMS.length],
+  item,
 }));
 
 const Header = () => {
@@ -275,7 +258,7 @@ const Header = () => {
                 data-testid="hero-reel-tile"
                 data-slot-index={slotIndex}
                 data-game-id={item.id}
-                className={`gf-reel-tile w-[54px] h-[54px] rounded-[16px] bg-white border border-[#2563EB]/18 shadow-[0_10px_24px_-6px_rgba(37,99,235,0.22)] flex items-center justify-center overflow-hidden ${
+                className={`gf-reel-tile w-[56px] h-[56px] rounded-[16px] shadow-[0_6px_14px_-6px_rgba(37,99,235,0.16)] flex items-center justify-center overflow-hidden ${
                   prefersReducedMotion ? '' : 'gf-reel-tile--moving'
                 }`}
                 style={{

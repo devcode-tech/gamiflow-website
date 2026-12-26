@@ -21,70 +21,70 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     name: '1. Game Studio',
     title: 'Customize games, visuals & audio without coding',
     description:
-      'Start from 38 selectable formats across 6 collections. Customize mechanics, custom object sprites, layered backdrops, particle bursts, interactive audio cues, and 8 participant screen states inside Game Studio.',
-    metrics: ['38 Formats', '6 Collections', 'Saved Game Configs'],
-    tag: 'Game Studio · Demonstration Fixture',
+      'Build and save reusable branded games from 18 Game Studio formats (alongside 20 additional formats configured directly inside Experience Builder, 38 total). Customize mechanics, object sprites, layered backdrops, particle bursts, audio cues, and all 8 participant screens.',
+    metrics: ['18 Studio Formats', '38 Total Formats', 'Saved Game Presets'],
+    tag: 'Game Studio · Sample Workspace',
     screenshotSrc: '/walkthrough/game-studio.webp',
     screenshotAlt:
       'Gamiflow Game Studio showing Tap Reaction customization tabs, sample brand pack, difficulty controls, and live mobile preview',
     screenshotCaption:
-      'Demonstration fixture (release a6badda6): Game Studio editing Coffee Rush with live mobile preview.',
+      'Sample workspace: Game Studio customizing Coffee Rush with a live mobile participant preview.',
   },
   {
     id: 'forms',
     name: '2. Form Builder',
     title: 'Reusable forms, conditional rules & pinned versions',
     description:
-      'Build reusable lead and preference forms with multi-column CSS grid sections, 10-operator show/hide conditional logic, field validation, and explicit service or marketing consent. Supported input types include text, email, phone, URL, number, postal, dropdown, radio, checkbox, multi-select, date/time, terms, signature, and color (file uploads, rating, and range inputs are excluded in Engage).',
-    metrics: ['CSS Grid Layouts', 'Show / Hide Logic', 'Before & Compatible After Flows'],
-    tag: 'Form Builder · Demonstration Fixture',
+      'Build reusable lead and preference forms with multi-column sections, 10-operator show/hide rules, field validation, and separate service or marketing consent. Supported fields include text, email, phone, URL, number, postal, dropdown, radio, checkbox, multi-select, date/time, terms, signature, and color (file uploads, rating, and range sliders are excluded in Engage).',
+    metrics: ['Multi-Column Grids', 'Show / Hide Rules', 'Before & Compatible After Flows'],
+    tag: 'Form Builder · Sample Workspace',
     screenshotSrc: '/walkthrough/form-builder.webp',
     screenshotAlt:
       'Gamiflow Form Builder showing two-column First Name and Email section, conditional field rule, and theme customizer',
     screenshotCaption:
-      'Demonstration fixture: Reusable Form Builder with 2-column grid layout, conditional field visibility, and immutable version publishing.',
+      'Sample workspace: Reusable Form Builder with two-column layout, conditional field visibility, and versioned publishing.',
   },
   {
     id: 'brand',
     name: '3. Brand Kits & Themes',
-    title: 'Consistent light/dark palettes across every campaign',
+    title: 'Consistent light & dark styling across every campaign',
     description:
-      'Set one Workspace Brand Kit (logo, light & dark palettes, typography, button geometry, and surface style) plus Reusable Themes so games and forms stay visually consistent while published campaigns remain safely pinned.',
+      'Set one Workspace Brand Kit (logo, light & dark palettes, typography, button geometry, and surface style) plus Reusable Themes so games and forms stay visually consistent while published campaigns remain safely locked.',
     metrics: ['Workspace Brand Kit', 'Light & Dark Palettes', 'Reusable Themes'],
-    tag: 'Brand & Themes · Demonstration Fixture',
+    tag: 'Brand & Themes · Sample Workspace',
     screenshotSrc: '/walkthrough/brand-kits.webp',
     screenshotAlt:
       'Gamiflow Brand Kits and Reusable Themes screen showing Workspace Brand Kit swatches and saved Espresso Atelier Café theme',
     screenshotCaption:
-      'Demonstration fixture: Workspace Brand Kit paired with reusable light/dark theme presets.',
+      'Sample workspace: Workspace Brand Kit paired with reusable light and dark theme presets.',
   },
   {
     id: 'experience',
     name: '4. Experience Builder',
     title: 'Compose game, forms, rewards & player surface',
     description:
-      'Step through Game, Appearance, Flow & Rewards, Activations & Touchpoints, and Review & Publish. Pair optional before-play forms with any format, or add after-play forms on supported formats (Tap Reaction, Brand Quiz, Personality Test, Product Finder, Swipe It, Poll & Battle, Advent Calendar, and Social & Contest Hub).',
-    metrics: ['Modern & Classic Player', '4 Surface Modes', 'Immutable Releases'],
-    tag: 'Experience Builder · Demonstration Fixture',
+      'Step through Game, Appearance, Flow & Rewards, Activations & Touchpoints, and Review & Publish across all 38 selectable formats. Pair optional before-play forms with any format, or add after-play forms on supported formats (Tap Reaction, Brand Quiz, Personality Test, Product Finder, Swipe It, Poll & Battle, Advent Calendar, and Social & Contest Hub).',
+    metrics: ['Modern & Classic Player', '4 Surface Modes', 'Locked Releases'],
+    tag: 'Experience Builder · Sample Workspace',
     screenshotSrc: '/walkthrough/experience-builder.webp',
     screenshotAlt:
       'Gamiflow Experience Builder Appearance step showing player style, backdrop scrim, display surface modes, and live phone preview',
     screenshotCaption:
-      'Demonstration fixture: Experience Builder configuring Display Surface, Backdrop Scrim, and live participant frame.',
+      'Sample workspace: Experience Builder configuring Display Surface, Backdrop Scrim, and live participant frame.',
   },
   {
     id: 'activations',
     name: '5. QR, Links & Embeds',
     title: 'One live Experience per location — permanent touchpoints',
     description:
-      'Assign each branch or digital channel its live Experience. QR codes, shareable direct links, custom player domains, and origin-locked website embeds (<gamiflow-player>) automatically inherit updates without reprinting signage.',
+      'Assign each branch or digital channel its live Experience. Permanent QR codes, shareable direct links, custom player domains, and origin-locked website embeds automatically reflect updates without reprinting signage.',
     metrics: ['Permanent QR Codes', 'Custom Player Domains', 'Origin-Locked Embeds'],
-    tag: 'Activations & Touchpoints · Demonstration Fixture',
+    tag: 'Activations & Touchpoints · Sample Workspace',
     screenshotSrc: '/walkthrough/activations-touchpoints.webp',
     screenshotAlt:
       'Gamiflow Activation detail for Downtown Store showing QR touchpoint, download controls, and approved website embed origins',
     screenshotCaption:
-      'Demonstration fixture: Downtown Store location managing permanent QR touchpoints and origin-locked website embeds.',
+      'Sample workspace: Downtown Store location managing permanent QR touchpoints and origin-locked website embeds.',
   },
   {
     id: 'rewards',
@@ -93,26 +93,26 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     description:
       'Run Gamiflow-managed single-use vouchers alongside your imported POS coupon CSV batches per branch. Cap issuance limits, pause supply on an individual location, and inspect branch readiness without affecting other stores.',
     metrics: ['Imported POS CSVs', 'Managed Vouchers', 'Per-Branch Caps'],
-    tag: 'Per-Location Rewards · Demonstration Fixture',
+    tag: 'Per-Location Rewards · Sample Workspace',
     screenshotSrc: '/walkthrough/per-location-rewards.webp',
     screenshotAlt:
       'Gamiflow Rewards workspace catalog showing imported POS code stock alongside Gamiflow-managed single-use vouchers across locations',
     screenshotCaption:
-      'Demonstration fixture: Rewards catalog separating imported POS inventory from Gamiflow-managed vouchers across 2 locations.',
+      'Sample workspace: Rewards catalog separating imported POS inventory from Gamiflow-managed vouchers across 2 locations.',
   },
   {
     id: 'redemption',
     name: '7. Staff Redemption',
-    title: 'SHA-256 single-use lookup & wrong-branch protection',
+    title: 'Single-use claim verification & wrong-branch protection',
     description:
-      'Counter staff look up claim codes via normalized SHA-256 hashes with transactional single-use locking and branch checks that reject vouchers issued for another store — paired with recent workspace redemption logs.',
-    metrics: ['SHA-256 Claim Hash', 'Single-Use Lock', 'Branch Validation'],
-    tag: 'Counter Redemption · Demonstration Fixture',
+      'Counter staff verify claim codes in seconds with hashed single-use locking and automatic branch checks that reject vouchers issued for another store — paired with live workspace redemption logs.',
+    metrics: ['Hashed Claim Lookup', 'Single-Use Lock', 'Branch Validation'],
+    tag: 'Counter Redemption · Sample Workspace',
     screenshotSrc: '/walkthrough/staff-redemption.webp',
     screenshotAlt:
       'Gamiflow Counter Redemption screen showing validated claim code GF-7K9M-2P4X for Downtown Store with single-use confirmation',
     screenshotCaption:
-      'Demonstration fixture: Counter Redemption validating a location-bound voucher before single-use confirmation.',
+      'Sample workspace: Counter Redemption validating a location-bound voucher before single-use confirmation.',
   },
 ];
 
@@ -127,7 +127,7 @@ const INTEGRITY_CONTROLS = [
   },
   {
     title: 'Single-use reward locking',
-    body: 'Claim and visit codes use SHA-256 hashing, transactional single-use locking, and branch validation.',
+    body: 'Claim and visit codes use hashed single-use locking and automatic branch validation.',
   },
   {
     title: 'Consent & retention controls',

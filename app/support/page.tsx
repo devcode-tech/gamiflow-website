@@ -48,18 +48,18 @@ export default function SupportPage() {
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-[#0F172A] m-0">2. Core Authoring Workflow</h2>
         <ol className="list-decimal pl-5 space-y-1.5 m-0">
-          <li><strong>Choose or customize a format:</strong> Pick from 38 selectable game and interactive formats across 6 collections inside the Game Studio or Experience Builder.</li>
+          <li><strong>Choose or customize a format:</strong> Pick from 38 selectable formats across 6 collections — 18 customizable as reusable presets inside Game Studio plus 20 additional formats configured directly in Experience Builder.</li>
           <li><strong>Apply Brand Kit &amp; Themes:</strong> Configure light/dark palettes, typography, button styles, and reusable visual themes without breaking published campaigns.</li>
           <li><strong>Attach optional participant forms:</strong> Add published, version-pinned forms before play on any format, or after play on supported formats (Tap Reaction, Brand Quiz, Personality Test, Product Finder, Swipe It, Poll &amp; Battle, Advent Calendar, and Social &amp; Contest Hub).</li>
-          <li><strong>Assign locations &amp; touchpoints:</strong> Map each branch or channel to one active Experience so permanent QR codes, direct links, and origin-locked <code>&lt;gamiflow-player&gt;</code> embeds update automatically.</li>
-          <li><strong>Configure rewards &amp; verify at counter:</strong> Pair imported POS coupon CSV batches or Gamiflow-managed vouchers per branch and redeem single-use claim codes via SHA-256 lookup.</li>
+          <li><strong>Assign locations &amp; touchpoints:</strong> Map each branch or channel to one active Experience so permanent QR codes, direct links, and origin-locked website embeds update automatically.</li>
+          <li><strong>Configure rewards &amp; verify at counter:</strong> Pair imported POS coupon CSV batches or Gamiflow-managed vouchers per branch and redeem single-use claim codes with branch validation.</li>
         </ol>
       </section>
 
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-[#0F172A] m-0">3. Form Builder Supported Fields &amp; Logic</h2>
         <p className="m-0">
-          Gamiflow&apos;s reusable Form Builder supports multi-column CSS grid containers, client and server validation, immutable published snapshots, and 10-operator show/hide conditional rules (<code>equals</code>, <code>not_equals</code>, <code>contains</code>, <code>not_contains</code>, <code>checked</code>, <code>not_checked</code>, <code>greater_than</code>, <code>less_than</code>, <code>is_empty</code>, and <code>is_not_empty</code>).
+          Gamiflow&apos;s reusable Form Builder supports multi-column layouts, client and server validation, immutable published snapshots, and 10-operator show/hide conditional rules (<code>equals</code>, <code>not_equals</code>, <code>contains</code>, <code>not_contains</code>, <code>checked</code>, <code>not_checked</code>, <code>greater_than</code>, <code>less_than</code>, <code>is_empty</code>, and <code>is_not_empty</code>).
         </p>
         <p className="m-0">
           Supported field types include text, email, phone, URL, number, postal, long text, rich text, dropdown, radio, checkbox, multi-select, date/time, terms, signature, color, and separators. File upload, star rating, and range slider inputs are intentionally disabled in Engage forms.

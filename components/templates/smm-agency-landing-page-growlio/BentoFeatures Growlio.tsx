@@ -384,7 +384,7 @@ const BentoFeaturesSection = () => {
                     </div>
                     <div>
                       <div className="text-[14px] font-semibold text-[#0F172A]">Sample Claim Lookup</div>
-                      <div className="text-[11px] text-[#64748B]">SHA-256 hashed verification</div>
+                      <div className="text-[11px] text-[#64748B]">Hashed single-use lookup</div>
                     </div>
                   </div>
 
@@ -447,8 +447,8 @@ const BentoFeaturesSection = () => {
                 >
                   38
                 </div>
-                <p className="text-white text-[15px] font-normal opacity-90 max-w-[280px] m-0 leading-snug">
-                  Selectable game and interactive formats across 6 collections — ready in Game Studio and Experience Builder.
+                <p className="text-white text-[15px] font-normal opacity-90 max-w-[290px] m-0 leading-snug">
+                  Selectable formats across 6 collections — 18 customizable in Game Studio plus 20 Experience-configured formats.
                 </p>
               </div>
             </div>
