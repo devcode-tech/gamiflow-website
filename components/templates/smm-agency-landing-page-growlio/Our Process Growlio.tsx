@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
-import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 
 // Design 1: Create Your Experience
 const ProcessCreateDesign = () => (
@@ -222,81 +222,40 @@ const ProcessDeliverDesign = () => (
 );
 
 const Process = () => {
-  const [scale, setScale] = useState(1);
-  const [viewportWidth, setViewportWidth] = useState(1600);
   const [activeStepIndex, setActiveStepIndex] = useState(0);
-  const targetRef = useRef<HTMLDivElement>(null);
-  const [isMobile, setIsMobile] = useState(false);
-
-  const { scrollYProgress } = useScroll({
-    target: targetRef,
-    offset: ["start start", "end end"]
-  });
-
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (latest < 0.2) setActiveStepIndex(0);
-    else if (latest < 0.4) setActiveStepIndex(1);
-    else if (latest < 0.6) setActiveStepIndex(2);
-    else if (latest < 0.8) setActiveStepIndex(3);
-    else setActiveStepIndex(4);
-  });
-
-  useEffect(() => {
-    const handleResize = () => {
-      const mobile = window.innerWidth <= 768;
-      setIsMobile(mobile);
-      if (mobile) {
-        setScale(1);
-        setViewportWidth(window.innerWidth);
-      } else {
-        const screenWidth = window.innerWidth;
-        const screenHeight = window.innerHeight;
-        const clientW = document.documentElement.clientWidth;
-        setViewportWidth(clientW);
-        let scaleX = screenWidth / 1600;
-        let scaleY = screenHeight / 906;
-        let newScale = Math.min(scaleX, scaleY);
-        if (newScale > 1.2) newScale = 1.2;
-        setScale(newScale);
-      }
-    };
-
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  const prefersReducedMotion = useReducedMotion();
 
   const steps = [
-    { 
-      name: '01 — Games & Experience Builder', 
-      title: 'Games & Experience Builder', 
+    {
+      name: '01 — Games & Experience Builder',
+      title: 'Games & Experience Builder',
       desc: 'Pick from 40 formats across 6 collections. Customize themes, Brand Kit, and optional before/after forms with consent fields.',
-      design: <ProcessCreateDesign />
+      design: <ProcessCreateDesign />,
     },
-    { 
-      name: '02 — Activations & Touchpoints', 
-      title: 'Activations & Touchpoints', 
+    {
+      name: '02 — Activations & Touchpoints',
+      title: 'Activations & Touchpoints',
       desc: 'One Experience can run at multiple locations; each location has one live Experience. QR codes, direct links, and embeds inherit that assignment.',
-      design: <ProcessActivationDesign />
+      design: <ProcessActivationDesign />,
     },
-    { 
-      name: '03 — Per-Location Rewards', 
-      title: 'Per-Location Rewards', 
+    {
+      name: '03 — Per-Location Rewards',
+      title: 'Per-Location Rewards',
       desc: 'Import CSV coupon batches per location, set issuance limits, and pause supply by branch without affecting other locations.',
-      design: <ProcessRewardsDesign />
+      design: <ProcessRewardsDesign />,
     },
-    { 
-      name: '04 — Publish & Share', 
-      title: 'Publish & Share', 
+    {
+      name: '04 — Publish & Share',
+      title: 'Publish & Share',
       desc: 'Publish an immutable Experience version and deploy permanent QR codes, direct links, or origin-locked website embeds.',
-      design: <ProcessShareDesign />
+      design: <ProcessShareDesign />,
     },
-    { 
-      name: '05 — Staff Redemption & Reports', 
-      title: 'Staff Redemption & Reports', 
+    {
+      name: '05 — Staff Redemption & Reports',
+      title: 'Staff Redemption & Reports',
       desc: 'Staff redeem codes with SHA-256 lookup, single-use locking, and branch checks. Filter funnel and reward reports by Activation or Touchpoint.',
-      design: <ProcessDeliverDesign />
-    }
+      design: <ProcessDeliverDesign />,
+    },
   ];
 
   const metrics = [
@@ -305,226 +264,115 @@ const Process = () => {
     { value: '0', label: 'App Installs Needed' },
     { value: '1 Live', label: 'Experience Per Location' },
     { value: 'Permanent', label: 'QR Code Links' },
-    { value: 'SHA-256', label: 'Staff Redemption' }
+    { value: 'SHA-256', label: 'Staff Redemption' },
   ];
 
-  const renderMetrics = () => (
-    <>
-      {metrics.map((metric, idx) => (
-        <div key={idx} style={styles.metricGroup}>
-          <span style={styles.metricValue}>{metric.value}</span>
-          <span style={styles.metricLabel}>/ {metric.label}</span>
-        </div>
-      ))}
-    </>
-  );
+  const activeStep = steps[activeStepIndex];
 
-  if (isMobile) {
-    return (
-      <div id="how-it-works" style={{ width: '100%', backgroundColor: '#2563EB', padding: '60px 20px', boxSizing: 'border-box' }}>
-        <style>
-          {`
-            @keyframes processMarquee {
-              0% { transform: translateX(0); }
-              100% { transform: translateX(-50%); }
-            }
-          `}
-        </style>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px', marginBottom: '40px' }}>
-          <div style={styles.pillRow}>
-            <div style={styles.pillSquare}></div>
-            <span style={styles.pillText}>How Gamiflow works</span>
+  return (
+    <section id="how-it-works" className="w-full bg-[#2563EB] text-white overflow-x-clip">
+      <style>{`
+        @keyframes gfProcessMarquee {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .gf-process-track {
+          display: flex;
+          align-items: center;
+          width: max-content;
+          animation: gfProcessMarquee 26s linear infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .gf-process-track {
+            animation: none;
+          }
+        }
+      `}</style>
+
+      <div className="gf-container gf-section">
+        {/* Header */}
+        <div className="flex flex-col items-center text-center max-w-[720px] mx-auto mb-10 md:mb-14">
+          <div className="inline-flex items-center gap-2 mb-3">
+            <span className="w-2 h-2 rounded-[2px] bg-[#93C5FD]" aria-hidden="true" />
+            <span className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.08em] text-[#DBEAFE]">
+              How Gamiflow works
+            </span>
           </div>
-          <h2 style={{ ...styles.mainTitle, width: '100%', fontSize: '34px', lineHeight: '40px' }}>
+          <h2 className="m-0 font-bold text-white tracking-[-0.025em] leading-[1.1] text-[clamp(30px,4vw,50px)]">
             How Gamiflow works
           </h2>
-          <p style={{ ...styles.subTitle, width: '100%' }}>
-            Getting started doesn't require a development team or a complicated setup.
+          <p className="mt-4 mb-0 text-[16px] sm:text-[17.5px] leading-[1.6] text-[#EFF6FF]/90">
+            Getting started doesn&apos;t require a development team or a complicated setup.
           </p>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '40px', marginBottom: '50px' }}>
-          {steps.map((step, idx) => (
-            <div key={idx} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              <span style={{ color: '#93C5FD', fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '15px' }}>
-                {step.name}
-              </span>
-              <h3 style={{ ...styles.rightTitle, fontSize: '24px', lineHeight: '30px' }}>
-                {step.title}
-              </h3>
-              <p style={{ ...styles.rightDesc, fontSize: '15px' }}>
-                {step.desc}
-              </p>
-              <div style={{ width: '100%', height: '330px', backgroundColor: '#FEFFFF', borderRadius: '20px', overflow: 'hidden' }}>
-                {step.design}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div style={{ width: '100%', overflow: 'hidden' }}>
-          <div style={styles.metricsMarqueeScroller}>
-            <div style={styles.metricsTrack}>
-              {renderMetrics()}
-            </div>
-            <div style={styles.metricsTrack}>
-              {renderMetrics()}
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div id="how-it-works" ref={targetRef} style={styles.fullWidthWrapper}>
-      <style>
-        {`
-          @keyframes processMarquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-          }
-        `}
-      </style>
-      <div style={{
-        ...(styles.stickyWindow as React.CSSProperties),
-        height: `${1077 * scale}px`
-      }}>
-        <div style={{ 
-          ...styles.container, 
-          transform: `scale(${scale})`
-        }}>
-        
-        <div style={{
-          ...styles.topGreenArea,
-          width: `${viewportWidth / scale}px`,
-          left: '50%',
-          transform: 'translateX(-50%)'
-        }}></div>
-
-        <div style={styles.headerFrame}>
-          <div style={styles.pillRow}>
-            <div style={styles.pillSquare}></div>
-            <span style={styles.pillText}>How Gamiflow works</span>
-          </div>
-
-          <div style={styles.titleGroup}>
-            <motion.h2 
-              style={styles.mainTitle}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: false, amount: 0.5 }}
-              variants={{
-                visible: { transition: { staggerChildren: 0.05 } },
-                hidden: {}
-              }}
-            >
-              {"How Gamiflow works".split(" ").map((word, i, arr) => (
-                <React.Fragment key={i}>
-                  <span style={{ overflow: 'hidden', display: 'inline-flex', verticalAlign: 'bottom' }}>
-                    <motion.span
-                      variants={{
-                        hidden: { y: '100%', opacity: 0 },
-                        visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
-                      }}
-                    >
-                      {word}
-                    </motion.span>
-                  </span>
-                  {i < arr.length - 1 && ' '}
-                </React.Fragment>
-              ))}
-            </motion.h2>
-            <motion.p style={styles.subTitle}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.5 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              Getting started doesn't require a development team or a complicated setup.
-            </motion.p>
-          </div>
-        </div>
-
-        {/* Left Navigation */}
-        <div style={styles.leftNavContainer}>
-          <div style={styles.navTrack}>
-            <div style={{ 
-              ...styles.navIndicator, 
-              top: `${activeStepIndex * 54}px` 
-            }}></div>
-          </div>
-          
-          <div style={styles.navTextList}>
+        {/* Fluid Interactive 2-Column Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] gap-6 lg:gap-10 items-start">
+          {/* Step Selector List */}
+          <div role="tablist" aria-label="How Gamiflow works steps" className="flex flex-col gap-2.5">
             {steps.map((step, index) => {
               const isActive = index === activeStepIndex;
               return (
-                <div 
-                  key={index}
+                <button
+                  key={step.name}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
                   onClick={() => setActiveStepIndex(index)}
-                  style={{
-                    ...styles.navItem,
-                    color: isActive ? '#FFFFFF' : 'rgba(255, 255, 255, 0.88)',
-                    cursor: 'pointer',
-                    transition: 'color 0.3s ease'
-                  }}
+                  className={`w-full text-left rounded-2xl px-5 py-4 min-h-[54px] border transition-colors cursor-pointer ${
+                    isActive
+                      ? 'bg-white text-[#1D4ED8] border-white shadow-lg'
+                      : 'bg-white/10 text-white border-white/15 hover:bg-white/15'
+                  }`}
                 >
-                  {step.name}
-                </div>
+                  <div className={`text-[14px] sm:text-[15px] font-bold ${isActive ? 'text-[#1D4ED8]' : 'text-white'}`}>
+                    {step.name}
+                  </div>
+                  {isActive && (
+                    <p className="mt-1.5 mb-0 text-[13.5px] leading-[1.5] text-[#334155]">
+                      {step.desc}
+                    </p>
+                  )}
+                </button>
               );
             })}
           </div>
-        </div>
 
-        {/* Right Step Presentation */}
-        <div style={styles.rightContentArea}>
-          <div style={styles.rightTextGroup}>
-            <motion.h3 
-              key={`title-${activeStepIndex}`}
-              style={styles.rightTitle}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-            >
-              {steps[activeStepIndex].title}
-            </motion.h3>
-
-            <motion.p 
-              key={`desc-${activeStepIndex}`}
-              style={styles.rightDesc}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.1 }}
-            >
-              {steps[activeStepIndex].desc}
-            </motion.p>
-          </div>
-
-          <div style={styles.screenPreviewWrapper}>
-            {steps[activeStepIndex].design}
-          </div>
-        </div>
-
-        {/* Bottom Metrics Bar */}
-        <div style={{
-          ...styles.bottomMetricsBar,
-          width: `${viewportWidth / scale}px`,
-          left: '50%',
-          transform: 'translateX(-50%)'
-        }}>
-          <div style={styles.metricsMarqueeScroller}>
-            <div style={styles.metricsTrack}>
-              {renderMetrics()}
+          {/* Active Step Visual Panel */}
+          <motion.div
+            key={activeStepIndex}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.28 }}
+            className="rounded-[24px] bg-white text-[#0F172A] shadow-[0_24px_56px_-18px_rgba(15,23,42,0.35)] overflow-hidden border border-white/30"
+          >
+            <div className="px-6 pt-6 pb-2">
+              <h3 className="m-0 text-[22px] sm:text-[26px] font-bold tracking-[-0.02em] text-[#0F172A]">
+                {activeStep.title}
+              </h3>
+              <p className="mt-1.5 mb-0 text-[14.5px] text-[#475569] leading-[1.55] lg:hidden">
+                {activeStep.desc}
+              </p>
             </div>
-            <div style={styles.metricsTrack}>
-              {renderMetrics()}
+            <div className="w-full min-h-[340px] sm:min-h-[390px] overflow-x-auto">
+              {activeStep.design}
             </div>
-          </div>
-        </div>
-
+          </motion.div>
         </div>
       </div>
-    </div>
+
+      {/* Bottom Metrics Strip */}
+      <div className="w-full bg-[#1D4ED8] border-t border-white/15 py-5 overflow-hidden">
+        <div className="gf-process-track gap-10 px-6">
+          {[...metrics, ...metrics].map((metric, idx) => (
+            <div key={`${metric.label}-${idx}`} className="flex items-baseline gap-2.5 whitespace-nowrap">
+              <span className="text-[20px] sm:text-[22px] font-extrabold text-white">{metric.value}</span>
+              <span className="text-[13px] font-medium text-[#DBEAFE]">/ {metric.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 };
 

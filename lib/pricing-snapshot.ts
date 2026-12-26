@@ -1,7 +1,7 @@
 /**
  * Public website pricing feed v1 contract & strict runtime validator.
  *
- * Reference: C:/gamiflow/app/docs/development/website-pricing-publication.md (commit 444a7a4a)
+ * Reference: C:/gamiflow/app/docs/development/website-pricing-publication.md
  * Feed URL: https://<store-id>.public.blob.vercel-storage.com/pricing-snapshot.json
  *
  * Strictly read-only, display-only, credential-free GET.
@@ -16,6 +16,29 @@ export const APPROVED_CATALOG_COLLECTIONS = [
   'scheduled',
   'community',
 ] as const;
+
+export const WEBSITE_OFFER_GROUPS = ['recurring', 'appsumo_ltd'] as const;
+export type WebsiteOfferGroup = (typeof WEBSITE_OFFER_GROUPS)[number];
+
+export const WEBSITE_HIGHLIGHTABLE_CAPABILITY_KEYS = [
+  'monthlyViews',
+  'monthlyPlays',
+  'activeCampaigns',
+  'teamSeats',
+  'activeWebhooks',
+  'analyticsCadence',
+  'removeBranding',
+  'customRewardEmail',
+  'customSender',
+  'customMediaEnabled',
+  'storageBytesLimit',
+  'websiteEmbedEnabled',
+  'websiteOriginsLimit',
+  'catalogCollections',
+] as const;
+
+export type WebsiteHighlightableCapability =
+  (typeof WEBSITE_HIGHLIGHTABLE_CAPABILITY_KEYS)[number];
 
 export type CatalogCollection = (typeof APPROVED_CATALOG_COLLECTIONS)[number];
 export type Unavailable = 'unavailable';
@@ -48,6 +71,14 @@ export interface ApprovedPlanSnapshotItem {
   websiteOriginsLimit: FinitePlanLimitValue;
   catalogCollections: CatalogCollection[] | null;
   featured?: boolean;
+  recommended?: boolean;
+  displayOrder?: number;
+  offerGroup?: WebsiteOfferGroup;
+  badgeText?: string | null;
+  marketingSummary?: string | null;
+  highlightedCapabilities?: WebsiteHighlightableCapability[];
+  ctaLabel?: string | null;
+  ctaHref?: string | null;
 }
 
 export interface PricingSnapshot {
@@ -58,6 +89,7 @@ export interface PricingSnapshot {
 }
 
 export const APPROVED_PRICING_SNAPSHOT: PricingSnapshot | null = null;
+export const MAX_PRICING_SNAPSHOT_BYTES = 128 * 1024;
 
 const TOP_LEVEL_KEYS = new Set([
   'schemaVersion',
@@ -90,11 +122,53 @@ const REQUIRED_PLAN_KEYS = [
   'catalogCollections',
 ] as const;
 
-const ALLOWED_PLAN_KEYS = new Set<string>([...REQUIRED_PLAN_KEYS, 'featured']);
+const OPTIONAL_PLAN_KEYS = [
+  'featured',
+  'recommended',
+  'displayOrder',
+  'offerGroup',
+  'badgeText',
+  'marketingSummary',
+  'highlightedCapabilities',
+  'ctaLabel',
+  'ctaHref',
+] as const;
+
+const ALLOWED_PLAN_KEYS = new Set<string>([...REQUIRED_PLAN_KEYS, ...OPTIONAL_PLAN_KEYS]);
 const COLLECTION_SET = new Set<string>(APPROVED_CATALOG_COLLECTIONS);
+const OFFER_GROUP_SET = new Set<string>(WEBSITE_OFFER_GROUPS);
+const HIGHLIGHTABLE_CAP_SET = new Set<string>(WEBSITE_HIGHLIGHTABLE_CAPABILITY_KEYS);
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const UTC_ISO_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/;
 const CURRENCY_RE = /^[A-Z]{3}$/;
+const CONTROL_OR_HTML_RE = /[\u0000-\u001F\u007F<>]/;
+const HASH_HREF_RE = /^#[a-z][a-z0-9-]{0,40}$/i;
+const MAILTO_HREF_RE = /^mailto:[a-z0-9._+-]+@gamiflow\.com(?:\?subject=[a-z0-9%._+ -]{1,80})?$/i;
+
+const APPROVED_CTA_HOSTS = new Set([
+  'app.gamiflow.com',
+  'gamiflow.com',
+  'www.gamiflow.com',
+  'dev.gamiflow.com',
+]);
+
+export function isValidWebsiteCtaHref(value: string): boolean {
+  const trimmed = value.trim();
+  if (trimmed.length === 0 || trimmed.length > 300 || CONTROL_OR_HTML_RE.test(trimmed)) return false;
+  if (/\s/.test(trimmed) && !trimmed.startsWith('mailto:')) return false;
+  if (HASH_HREF_RE.test(trimmed)) return true;
+  if (MAILTO_HREF_RE.test(trimmed)) return true;
+  if (trimmed.startsWith('//')) return false;
+  if (trimmed.includes('..') || trimmed.includes('\\')) return false;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:') return false;
+    if (parsed.username || parsed.password) return false;
+    return APPROVED_CTA_HOSTS.has(parsed.hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -138,14 +212,33 @@ function isCatalogCollections(value: unknown): value is CatalogCollection[] | nu
   return value.every((item) => typeof item === 'string' && COLLECTION_SET.has(item));
 }
 
+function isNullableSafeText(value: unknown, maxLen: number): value is string | null {
+  if (value === null) return true;
+  if (typeof value !== 'string') return false;
+  const trimmed = value.trim();
+  return trimmed.length >= 1 && trimmed.length <= maxLen && !CONTROL_OR_HTML_RE.test(trimmed);
+}
+
+function isHighlightedCapabilities(value: unknown): value is WebsiteHighlightableCapability[] {
+  if (!Array.isArray(value) || value.length > 8) return false;
+  const seen = new Set<string>();
+  for (const item of value) {
+    if (typeof item !== 'string' || !HIGHLIGHTABLE_CAP_SET.has(item) || seen.has(item)) {
+      return false;
+    }
+    seen.add(item);
+  }
+  return true;
+}
+
 export type ValidationResult =
   | { ok: true; snapshot: PricingSnapshot }
   | { ok: false; reason: string };
 
 /**
  * Validates a parsed JSON payload strictly against the v1 website pricing contract.
- * Rejects extra keys, missing required keys, bad types, duplicate planKeys,
- * unapproved collection IDs, invalid currencies, and plans with no priced cadence.
+ * Backward-compatible with legacy snapshots while enforcing strict allowlists,
+ * safe CTA destinations, and max 1 recommended plan per offer group.
  */
 export function validatePricingSnapshot(input: unknown): ValidationResult {
   if (!isPlainObject(input)) {
@@ -181,7 +274,8 @@ export function validatePricingSnapshot(input: unknown): ValidationResult {
   }
 
   const seenKeys = new Set<string>();
-  const plans: ApprovedPlanSnapshotItem[] = [];
+  const recommendedByGroup = new Set<WebsiteOfferGroup>();
+  const plansWithIndex: Array<{ plan: ApprovedPlanSnapshotItem; index: number }> = [];
 
   for (let i = 0; i < input.plans.length; i++) {
     const raw = input.plans[i];
@@ -273,6 +367,72 @@ export function validatePricingSnapshot(input: unknown): ValidationResult {
     if (Object.prototype.hasOwnProperty.call(raw, 'featured') && typeof raw.featured !== 'boolean') {
       return { ok: false, reason: `plans[${i}].featured must be a boolean if present.` };
     }
+    if (Object.prototype.hasOwnProperty.call(raw, 'recommended') && typeof raw.recommended !== 'boolean') {
+      return { ok: false, reason: `plans[${i}].recommended must be a boolean if present.` };
+    }
+    if (
+      typeof raw.featured === 'boolean' &&
+      typeof raw.recommended === 'boolean' &&
+      raw.featured !== raw.recommended
+    ) {
+      return { ok: false, reason: `plans[${i}].featured and recommended must agree when both are present.` };
+    }
+    if (
+      Object.prototype.hasOwnProperty.call(raw, 'displayOrder') &&
+      (!isNonNegativeInt(raw.displayOrder) || raw.displayOrder > 999)
+    ) {
+      return { ok: false, reason: `plans[${i}].displayOrder must be an integer between 0 and 999.` };
+    }
+    if (
+      Object.prototype.hasOwnProperty.call(raw, 'offerGroup') &&
+      (typeof raw.offerGroup !== 'string' || !OFFER_GROUP_SET.has(raw.offerGroup))
+    ) {
+      return { ok: false, reason: `plans[${i}].offerGroup is invalid.` };
+    }
+    if (
+      Object.prototype.hasOwnProperty.call(raw, 'badgeText') &&
+      !isNullableSafeText(raw.badgeText, 32)
+    ) {
+      return { ok: false, reason: `plans[${i}].badgeText must be 1-32 safe characters or null.` };
+    }
+    if (
+      Object.prototype.hasOwnProperty.call(raw, 'marketingSummary') &&
+      !isNullableSafeText(raw.marketingSummary, 180)
+    ) {
+      return { ok: false, reason: `plans[${i}].marketingSummary must be 1-180 safe characters or null.` };
+    }
+    if (
+      Object.prototype.hasOwnProperty.call(raw, 'highlightedCapabilities') &&
+      !isHighlightedCapabilities(raw.highlightedCapabilities)
+    ) {
+      return { ok: false, reason: `plans[${i}].highlightedCapabilities contains invalid or duplicate capability keys.` };
+    }
+    if (
+      Object.prototype.hasOwnProperty.call(raw, 'ctaLabel') &&
+      !isNullableSafeText(raw.ctaLabel, 32)
+    ) {
+      return { ok: false, reason: `plans[${i}].ctaLabel must be 1-32 safe characters or null.` };
+    }
+    if (Object.prototype.hasOwnProperty.call(raw, 'ctaHref')) {
+      if (raw.ctaHref !== null && (typeof raw.ctaHref !== 'string' || !isValidWebsiteCtaHref(raw.ctaHref))) {
+        return { ok: false, reason: `plans[${i}].ctaHref is not an approved CTA destination.` };
+      }
+    }
+
+    const offerGroup: WebsiteOfferGroup =
+      typeof raw.offerGroup === 'string' && OFFER_GROUP_SET.has(raw.offerGroup)
+        ? (raw.offerGroup as WebsiteOfferGroup)
+        : 'recurring';
+    const isRecommended = raw.recommended === true || raw.featured === true;
+    if (isRecommended) {
+      if (recommendedByGroup.has(offerGroup)) {
+        return {
+          ok: false,
+          reason: `Multiple recommended plans are not allowed in offer group "${offerGroup}".`,
+        };
+      }
+      recommendedByGroup.add(offerGroup);
+    }
 
     const plan: ApprovedPlanSnapshotItem = {
       planKey: raw.planKey as string,
@@ -297,9 +457,31 @@ export function validatePricingSnapshot(input: unknown): ValidationResult {
       websiteOriginsLimit: raw.websiteOriginsLimit as FinitePlanLimitValue,
       catalogCollections: raw.catalogCollections as CatalogCollection[] | null,
       ...(typeof raw.featured === 'boolean' ? { featured: raw.featured } : {}),
+      ...(typeof raw.recommended === 'boolean' ? { recommended: raw.recommended } : {}),
+      ...(typeof raw.displayOrder === 'number' ? { displayOrder: raw.displayOrder } : {}),
+      ...(typeof raw.offerGroup === 'string' ? { offerGroup: raw.offerGroup as WebsiteOfferGroup } : {}),
+      ...(Object.prototype.hasOwnProperty.call(raw, 'badgeText')
+        ? { badgeText: typeof raw.badgeText === 'string' ? raw.badgeText.trim() : null }
+        : {}),
+      ...(Object.prototype.hasOwnProperty.call(raw, 'marketingSummary')
+        ? { marketingSummary: typeof raw.marketingSummary === 'string' ? raw.marketingSummary.trim() : null }
+        : {}),
+      ...(Array.isArray(raw.highlightedCapabilities)
+        ? { highlightedCapabilities: raw.highlightedCapabilities as WebsiteHighlightableCapability[] }
+        : {}),
+      ...(Object.prototype.hasOwnProperty.call(raw, 'ctaLabel')
+        ? { ctaLabel: typeof raw.ctaLabel === 'string' ? raw.ctaLabel.trim() : null }
+        : {}),
+      ...(Object.prototype.hasOwnProperty.call(raw, 'ctaHref')
+        ? { ctaHref: typeof raw.ctaHref === 'string' ? raw.ctaHref.trim() : null }
+        : {}),
     };
-    plans.push(plan);
+    plansWithIndex.push({ plan, index: i });
   }
+
+  plansWithIndex.sort(
+    (a, b) => (a.plan.displayOrder ?? a.index) - (b.plan.displayOrder ?? b.index) || a.index - b.index
+  );
 
   return {
     ok: true,
@@ -307,7 +489,7 @@ export function validatePricingSnapshot(input: unknown): ValidationResult {
       schemaVersion: 1,
       snapshotVersion: input.snapshotVersion,
       publishedAt: input.publishedAt,
-      plans,
+      plans: plansWithIndex.map((entry) => entry.plan),
     },
   };
 }
@@ -322,7 +504,8 @@ export function getConfiguredPricingFeedUrl(): string {
 
 /**
  * Performs a plain credential-free GET against the static JSON feed URL
- * and validates the payload strictly before returning it.
+ * honoring HTTP/CDN cache headers (max-age=60 on Vercel Blob) and validates
+ * the payload strictly before returning it.
  */
 export async function fetchPricingSnapshot(
   feedUrl: string,
@@ -336,13 +519,17 @@ export async function fetchPricingSnapshot(
     const res = await fetch(url, {
       method: 'GET',
       credentials: 'omit',
-      cache: 'no-store',
+      cache: 'default',
       signal,
     });
     if (!res.ok) {
       return { ok: false, reason: `Pricing feed returned HTTP ${res.status}.` };
     }
-    const json: unknown = await res.json();
+    const text = await res.text();
+    if (text.length > MAX_PRICING_SNAPSHOT_BYTES) {
+      return { ok: false, reason: 'Pricing feed exceeds maximum allowed size.' };
+    }
+    const json: unknown = JSON.parse(text);
     return validatePricingSnapshot(json);
   } catch (err) {
     return {
@@ -350,6 +537,10 @@ export async function fetchPricingSnapshot(
       reason: err instanceof Error ? err.message : 'Unable to load pricing feed.',
     };
   }
+}
+
+export function isPlanRecommended(plan: Pick<ApprovedPlanSnapshotItem, 'recommended' | 'featured'>): boolean {
+  return plan.recommended === true || plan.featured === true;
 }
 
 export function formatMinorAmount(
@@ -406,6 +597,86 @@ export function formatAnalyticsCadence(cadence: PlanAnalyticsCadence | null | un
   if (cadence === 'real_time') return 'Real-time';
   if (cadence === 'daily') return 'Daily';
   return 'Unavailable';
+}
+
+export function formatHighlightedCapability(
+  plan: ApprovedPlanSnapshotItem,
+  key: WebsiteHighlightableCapability
+): string | null {
+  switch (key) {
+    case 'monthlyViews':
+      return typeof plan.monthlyViews === 'number' && plan.monthlyViews > 0
+        ? `${formatPlanLimit(plan.monthlyViews)} monthly views`
+        : null;
+    case 'monthlyPlays':
+      return typeof plan.monthlyPlays === 'number' && plan.monthlyPlays > 0
+        ? `${formatPlanLimit(plan.monthlyPlays)} monthly plays`
+        : null;
+    case 'activeCampaigns':
+      if (plan.activeCampaigns === 'unlimited') return 'Unlimited active campaigns';
+      return typeof plan.activeCampaigns === 'number' && plan.activeCampaigns > 0
+        ? `${formatPlanLimit(plan.activeCampaigns)} active ${plan.activeCampaigns === 1 ? 'campaign' : 'campaigns'}`
+        : null;
+    case 'teamSeats':
+      return typeof plan.teamSeats === 'number' && plan.teamSeats > 0
+        ? `${formatPlanLimit(plan.teamSeats)} team ${plan.teamSeats === 1 ? 'seat' : 'seats'}`
+        : null;
+    case 'activeWebhooks':
+      return typeof plan.activeWebhooks === 'number' && plan.activeWebhooks > 0
+        ? `${formatPlanLimit(plan.activeWebhooks)} active ${plan.activeWebhooks === 1 ? 'webhook' : 'webhooks'}`
+        : null;
+    case 'analyticsCadence':
+      if (plan.analyticsCadence === 'real_time') return 'Real-time analytics';
+      if (plan.analyticsCadence === 'daily') return 'Daily analytics';
+      return null;
+    case 'removeBranding':
+      return plan.removeBranding === true ? 'Remove Gamiflow branding' : null;
+    case 'customRewardEmail':
+      return plan.customRewardEmail === true ? 'Custom reward emails' : null;
+    case 'customSender':
+      return plan.customSender === true ? 'Custom email sender domain' : null;
+    case 'customMediaEnabled':
+      return plan.customMediaEnabled === true ? 'Custom media & brand assets' : null;
+    case 'storageBytesLimit':
+      return typeof plan.storageBytesLimit === 'number' && plan.storageBytesLimit > 0
+        ? `${formatStorageLimit(plan.storageBytesLimit)} asset storage`
+        : null;
+    case 'websiteEmbedEnabled':
+      return plan.websiteEmbedEnabled === true ? 'Website embeds included' : null;
+    case 'websiteOriginsLimit':
+      return plan.websiteEmbedEnabled === true &&
+        typeof plan.websiteOriginsLimit === 'number' &&
+        plan.websiteOriginsLimit > 0
+        ? `Up to ${formatPlanLimit(plan.websiteOriginsLimit)} embed ${plan.websiteOriginsLimit === 1 ? 'origin' : 'origins'}`
+        : null;
+    case 'catalogCollections':
+      return plan.catalogCollections && plan.catalogCollections.length > 0
+        ? `${plan.catalogCollections.length} game ${plan.catalogCollections.length === 1 ? 'collection' : 'collections'}`
+        : null;
+  }
+}
+
+export function getPlanHighlightBullets(plan: ApprovedPlanSnapshotItem): string[] {
+  const keys: WebsiteHighlightableCapability[] =
+    plan.highlightedCapabilities && plan.highlightedCapabilities.length > 0
+      ? plan.highlightedCapabilities
+      : [
+          'monthlyViews',
+          'activeCampaigns',
+          'teamSeats',
+          'analyticsCadence',
+          'websiteEmbedEnabled',
+          'removeBranding',
+          'customRewardEmail',
+          'customMediaEnabled',
+        ];
+  const bullets: string[] = [];
+  for (const key of keys) {
+    const formatted = formatHighlightedCapability(plan, key);
+    if (formatted) bullets.push(formatted);
+    if (bullets.length >= 6) break;
+  }
+  return bullets;
 }
 
 /**

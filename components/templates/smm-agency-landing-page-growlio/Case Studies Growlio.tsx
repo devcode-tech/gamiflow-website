@@ -1,624 +1,246 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { motion, useMotionValue, useTransform, animate } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 
-const AnimatedMetric = ({ metric }: { metric: string; index: number; studyIndex: number }) => {
-  // Keep operational labels such as "1 Live Per Location" static (no 0 -> 1 count-up flash).
-  return <span style={{ whiteSpace: 'nowrap' }}>{metric}</span>;
-};
+const CUSTOMER_JOURNEY_DATA = [
+  {
+    name: '1. Games',
+    logo: '40 Formats · 6 Collections',
+    description:
+      'Start from Core Classics & Arcade, Pastel Skill, Pastel Luck, Interactive Discovery, Advent Calendar, or Social & Contest Hub — no game coding required.',
+    metrics: ['40 Formats', '6 Collections', 'Reusable Presets'],
+    tag: 'Step 01 • Games',
+  },
+  {
+    name: '2. Experience Builder',
+    logo: 'Customize & Reuse',
+    description:
+      'Configure gameplay, Brand Kit themes, optional before/after forms with consent fields, and immutable published versions in the Experience Builder.',
+    metrics: ['Saved Game Configs', 'Reusable Themes', 'Versioned Forms'],
+    tag: 'Step 02 • Experience Builder',
+    screenshotSrc: '/walkthrough/experience-builder.png',
+    screenshotAlt: 'Gamiflow Experience Builder showing Tap Reaction selected with visual treatments and live preview',
+    screenshotCaption: 'Experience Builder with game format selection, visual treatment options, and live draft preview.',
+  },
+  {
+    name: '3. Activations',
+    logo: 'Locations & Touchpoints',
+    description:
+      'One Experience can run at multiple locations, and each location has one live Experience. QR codes, direct links, and website embeds inherit that assignment automatically.',
+    metrics: ['1 Live Per Location', 'Inherited Touchpoints', 'Permanent QR'],
+    tag: 'Step 03 • Activations',
+    screenshotSrc: '/walkthrough/activations-touchpoints.png',
+    screenshotAlt: 'Two locations (Downtown Store and North Mall Store) assigned to one Experience with active QR placements',
+    screenshotCaption: 'One Experience assigned across two locations (Downtown Store and North Mall Store) with permanent QR placements.',
+  },
+  {
+    name: '4. Rewards',
+    logo: 'Per-Location Stock',
+    description:
+      'Import coupon CSV batches per location, set issuance limits, pause supply by branch, and publish updates without breaking printed QR materials.',
+    metrics: ['Branch CSV Batches', 'Issuance Limits', 'Pause By Branch'],
+    tag: 'Step 04 • Per-Location Rewards',
+    screenshotSrc: '/walkthrough/per-location-rewards.png',
+    screenshotAlt: 'Rewards overview showing separate imported POS and managed voucher stock per location',
+    screenshotCaption: 'Rewards overview separating imported POS stock and managed vouchers per branch.',
+  },
+  {
+    name: '5. Redemption',
+    logo: 'Staff Verification & Reports',
+    description:
+      'Verify claim codes in-store with SHA-256 lookup and single-use locking (wrong branch rejected), then filter funnel and reward reports by Activation or Touchpoint.',
+    metrics: ['Single-Use Locking', 'Wrong Branch Check', 'CSV Export'],
+    tag: 'Step 05 • Staff Redemption',
+  },
+];
+
+const AUDIENCE_LABELS = [
+  'RETAIL STORES',
+  'RESTAURANTS & CAFES',
+  'ECOMMERCE',
+  'CONTENT CREATORS',
+  'LIVE STREAMERS',
+  'NEWSLETTERS',
+  'AGENCIES',
+  'EVENTS & EXPOS',
+  'SAAS & DIGITAL',
+];
+
+const WORKFLOW_ROWS = [
+  'Games & Library',
+  'Experience Builder',
+  'Activations (1 Live / Location)',
+  'Inherited Touchpoints (QR · Link · Embed)',
+  'Per-Location Rewards & Staff Redemption',
+];
 
 const CaseStudy = () => {
-  const [scale, setScale] = useState(1);
   const [activeStudyIndex, setActiveStudyIndex] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const activeData = CUSTOMER_JOURNEY_DATA[activeStudyIndex];
 
-  useEffect(() => {
-    const handleResize = () => {
-      const mobile = window.innerWidth <= 768;
-      setIsMobile(mobile);
-      if (mobile) {
-        setScale(1);
-      } else {
-        const screenWidth = window.innerWidth;
-        const baseWidth = 1600;
-        let newScale = screenWidth / baseWidth;
-        if (newScale > 1.1) newScale = 1.1;
-        setScale(newScale);
-      }
-    };
-
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  const customerJourneyData = [
-    {
-      name: '1. Games',
-      logo: '40 Formats · 6 Collections',
-      description:
-        'Start from Core Classics & Arcade, Pastel Skill, Pastel Luck, Interactive Discovery, Advent Calendar, or Social & Contest Hub — no game coding required.',
-      metrics: ['40 Formats', '6 Collections', 'Reusable Presets'],
-      tag: 'Step 01 • Games'
-    },
-    {
-      name: '2. Experience Builder',
-      logo: 'Customize & Reuse',
-      description:
-        'Configure gameplay, Brand Kit themes, optional before/after forms with consent fields, and immutable published versions in the Experience Builder.',
-      metrics: ['Saved Game Configs', 'Reusable Themes', 'Versioned Forms'],
-      tag: 'Step 02 • Experience Builder',
-      screenshotSrc: '/walkthrough/experience-builder.png',
-      screenshotAlt: 'Gamiflow Experience Builder showing Tap Reaction selected with visual treatments and live preview',
-      screenshotCaption: 'Experience Builder with game format selection, visual treatment options, and live draft preview.'
-    },
-    {
-      name: '3. Activations',
-      logo: 'Locations & Touchpoints',
-      description:
-        'One Experience can run at multiple locations, and each location has one live Experience. QR codes, direct links, and website embeds inherit that assignment automatically.',
-      metrics: ['1 Live Per Location', 'Inherited Touchpoints', 'Permanent QR'],
-      tag: 'Step 03 • Activations',
-      screenshotSrc: '/walkthrough/activations-touchpoints.png',
-      screenshotAlt: 'Two locations (Downtown Store and North Mall Store) assigned to one Experience with active QR placements',
-      screenshotCaption: 'One Experience assigned across two locations (Downtown Store and North Mall Store) with permanent QR placements.'
-    },
-    {
-      name: '4. Rewards',
-      logo: 'Per-Location Stock',
-      description:
-        'Import coupon CSV batches per location, set issuance limits, pause supply by branch, and publish updates without breaking printed QR materials.',
-      metrics: ['Branch CSV Batches', 'Issuance Limits', 'Pause By Branch'],
-      tag: 'Step 04 • Per-Location Rewards',
-      screenshotSrc: '/walkthrough/per-location-rewards.png',
-      screenshotAlt: 'Rewards overview showing separate imported POS and managed voucher stock per location',
-      screenshotCaption: 'Rewards overview separating imported POS stock and managed vouchers per branch.'
-    },
-    {
-      name: '5. Redemption',
-      logo: 'Staff Verification & Reports',
-      description:
-        'Verify claim codes in-store with SHA-256 lookup and single-use locking (wrong branch rejected), then filter funnel and reward reports by Activation or Touchpoint.',
-      metrics: ['Single-Use Locking', 'Wrong Branch Check', 'CSV Export'],
-      tag: 'Step 05 • Staff Redemption'
-    }
-  ];
-
-  const activeData = customerJourneyData[activeStudyIndex];
-
-  const renderLogos = () => (
-    <>
-      <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>RETAIL STORES</span>
-      <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>RESTAURANTS & CAFES</span>
-      <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>ECOMMERCE</span>
-      <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>CONTENT CREATORS</span>
-      <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>LIVE STREAMERS</span>
-      <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>NEWSLETTERS</span>
-      <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>AGENCIES</span>
-      <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>EVENTS & EXPOS</span>
-      <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#1D4ED8' }}>SAAS & DIGITAL</span>
-    </>
-  );
-
-  if (isMobile) {
-    return (
-      <div style={{ width: '100%', backgroundColor: '#ddebfb', padding: '60px 20px', boxSizing: 'border-box' }}>
-        <style>{`
-          @keyframes scrollMarquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+  return (
+    <section className="w-full bg-[#ddebfb] gf-section overflow-x-clip">
+      <style>{`
+        @keyframes gfMarquee {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .gf-marquee-track {
+          display: flex;
+          align-items: center;
+          width: max-content;
+          animation: gfMarquee 28s linear infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .gf-marquee-track {
+            animation: none;
           }
-        `}</style>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', marginBottom: '36px' }}>
-          <div style={styles.pillRow}>
-            <div style={styles.pillSquare}></div>
-            <span style={styles.pillText}>From Passive to Playable</span>
+        }
+      `}</style>
+
+      <div className="gf-container">
+        {/* Header */}
+        <div className="flex flex-col items-center text-center max-w-[740px] mx-auto mb-10 md:mb-12">
+          <div className="inline-flex items-center gap-2 mb-3">
+            <span className="w-2 h-2 rounded-[2px] bg-[#2563EB]" aria-hidden="true" />
+            <span className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.08em] text-[#1D4ED8]">
+              From Passive to Playable
+            </span>
           </div>
-          <h2 style={{ ...styles.mainTitle, width: '100%', fontSize: '34px', lineHeight: '40px' }}>
+          <h2 className="m-0 font-bold text-[#0F172A] tracking-[-0.025em] leading-[1.1] text-[clamp(30px,4vw,48px)]">
             One experience, multiple touchpoints.
           </h2>
-          <p style={{ ...styles.subTitle, width: '100%', textAlign: 'center' }}>
+          <p className="mt-4 mb-0 text-[15.5px] sm:text-[16.5px] leading-[1.6] text-[#334155]">
             Turn QR codes at retail counters, embedded checkout games, and creator links into rewarding experiences.
           </p>
         </div>
 
-        {/* Clean wrapping tab grid on mobile */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center', marginBottom: '20px' }}>
-          {customerJourneyData.map((pill, index) => {
+        {/* Interactive Step Tabs */}
+        <div
+          role="tablist"
+          aria-label="Product workflow steps"
+          className="flex flex-wrap justify-center gap-2 mb-7"
+        >
+          {CUSTOMER_JOURNEY_DATA.map((item, index) => {
             const isActive = index === activeStudyIndex;
             return (
               <button
-                key={index}
+                key={item.name}
                 type="button"
+                role="tab"
+                aria-selected={isActive}
                 onClick={() => setActiveStudyIndex(index)}
-                style={{
-                  border: 'none',
-                  borderRadius: '999px',
-                  backgroundColor: isActive ? '#2563EB' : '#FFFFFF',
-                  color: isActive ? '#FFFFFF' : '#1E293B',
-                  fontSize: '13px',
-                  fontWeight: 600,
-                  padding: '8px 14px',
-                  cursor: 'pointer'
-                }}
+                className={`rounded-full px-4 min-h-[42px] text-[13.5px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                  isActive
+                    ? 'bg-[#2563EB] text-white border-[#2563EB] shadow-sm'
+                    : 'bg-white text-[#1E293B] border-[#BFDBFE] hover:bg-[#EFF6FF] hover:text-[#1D4ED8]'
+                }`}
               >
-                {pill.name}
+                {item.name}
               </button>
             );
           })}
         </div>
 
-        <div style={{ backgroundColor: '#FFFFFF', borderRadius: '24px', padding: '20px', display: 'flex', flexDirection: 'column', gap: '20px', marginBottom: '16px' }}>
+        {/* Responsive 2-Column Active Card */}
+        <motion.div
+          key={activeStudyIndex}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+          className="bg-white rounded-[24px] border border-[#BFDBFE]/80 shadow-[0_14px_40px_rgba(37,99,235,0.08)] p-5 sm:p-7 lg:p-8 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-6 lg:gap-10 items-center"
+        >
+          {/* Visual / Real Walkthrough Screenshot */}
           {activeData.screenshotSrc ? (
-            <figure style={{ margin: 0, width: '100%' }}>
-              <div style={{ width: '100%', borderRadius: '14px', overflow: 'hidden', border: '1px solid #E2E8F0', backgroundColor: '#F8FAFC' }}>
+            <figure className="m-0 w-full">
+              <div className="rounded-2xl overflow-hidden border border-[#E2E8F0] bg-[#F8FAFC]">
                 <img
                   src={activeData.screenshotSrc}
                   alt={activeData.screenshotAlt}
-                  style={{ display: 'block', width: '100%', height: 'auto' }}
+                  className="block w-full h-auto"
                 />
               </div>
-              <figcaption style={{ fontSize: '12px', color: '#64748B', marginTop: '8px', lineHeight: '1.4' }}>
+              <figcaption className="mt-2.5 text-[12.5px] text-[#475569] leading-[1.45]">
                 {activeData.screenshotCaption}
               </figcaption>
             </figure>
           ) : (
-            <div style={{ width: '100%', padding: '24px', borderRadius: '16px', background: 'linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #2563EB 100%)', color: '#FFFFFF', boxSizing: 'border-box' }}>
-              <div style={{ fontSize: '11px', fontWeight: 700, color: '#93C5FD', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{activeData.tag}</div>
-              <div style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '20px', fontWeight: 700, marginTop: '8px' }}>{activeData.logo}</div>
+            <div className="rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#2563EB] p-6 sm:p-8 text-white flex flex-col justify-between gap-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#93C5FD]">
+                  {activeData.tag}
+                </span>
+                <span className="text-[11px] font-semibold bg-white/15 px-3 py-1 rounded-full">
+                  App Workflow
+                </span>
+              </div>
+              <div className="flex flex-col gap-2.5">
+                {WORKFLOW_ROWS.map((row, idx) => {
+                  const isCurrent = idx === activeStudyIndex;
+                  return (
+                    <div
+                      key={row}
+                      className={`px-4 py-3 rounded-xl text-[13.5px] sm:text-[14px] flex items-center justify-between gap-3 ${
+                        isCurrent
+                          ? 'bg-white text-[#0F172A] font-bold'
+                          : 'bg-white/10 text-[#E2E8F0] font-medium'
+                      }`}
+                    >
+                      <span>{row}</span>
+                      {isCurrent && (
+                        <span className="text-[10.5px] font-extrabold tracking-wide text-[#1D4ED8] shrink-0">
+                          ACTIVE
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           )}
-          <div>
-            <span style={{ fontSize: '11px', fontWeight: 700, color: '#1D4ED8', textTransform: 'uppercase' }}>{activeData.tag}</span>
-            <h3 style={{ ...styles.cardLogoText, fontSize: '26px', margin: '6px 0 10px 0', textAlign: 'left' }}>{activeData.logo}</h3>
-            <p style={{ ...styles.cardDescription, fontSize: '15px', lineHeight: '24px', marginBottom: '16px' }}>
+
+          {/* Copy Column */}
+          <div className="flex flex-col items-start">
+            <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#1D4ED8]">
+              {activeData.tag}
+            </span>
+            <h3 className="mt-2 mb-3 text-[26px] sm:text-[32px] font-bold text-[#0F172A] tracking-[-0.02em] leading-[1.15]">
+              {activeData.logo}
+            </h3>
+            <p className="m-0 text-[15.5px] leading-[1.65] text-[#334155]">
               {activeData.description}
             </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-              {activeData.metrics.map((metric, idx) => (
-                <div key={idx} style={{ ...styles.metricPill, fontSize: '13px', padding: '6px 12px' }}>
-                  <AnimatedMetric metric={metric} index={idx} studyIndex={activeStudyIndex} />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div style={{ ...styles.logoBarWrapper, width: '100%' }}>
-          <div style={styles.logoBarScroller}>
-            <div style={styles.marqueeTrack}>{renderLogos()}</div>
-            <div style={styles.marqueeTrack}>{renderLogos()}</div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div style={styles.fullWidthWrapper}>
-      <style>{`
-        @keyframes scrollMarquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-      `}</style>
-      <div
-        style={{
-          ...styles.container,
-          transform: `scale(${scale})`,
-          marginBottom: `${-1340 * (1 - scale)}px`
-        }}
-      >
-        {/* Header Section */}
-        <div style={styles.headerFrame}>
-          <div style={styles.pillRow}>
-            <div style={styles.pillSquare}></div>
-            <span style={styles.pillText}>From Passive to Playable</span>
-          </div>
-
-          <div style={styles.titleGroup}>
-            <motion.h2
-              style={styles.mainTitle}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: false, amount: 0.5 }}
-              variants={{
-                visible: { transition: { staggerChildren: 0.05 } },
-                hidden: {}
-              }}
-            >
-              {'One experience, multiple touchpoints.'.split(' ').map((word, i, arr) => (
-                <React.Fragment key={i}>
-                  <span style={{ overflow: 'hidden', display: 'inline-flex', verticalAlign: 'bottom' }}>
-                    <motion.span
-                      variants={{
-                        hidden: { y: '100%', opacity: 0 },
-                        visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
-                      }}
-                    >
-                      {word}
-                    </motion.span>
-                  </span>
-                  {i < arr.length - 1 && ' '}
-                </React.Fragment>
-              ))}
-            </motion.h2>
-            <motion.p
-              style={styles.subTitle}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.5 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              Turn QR codes at retail counters, embedded checkout games, and creator links into rewarding experiences.
-            </motion.p>
-          </div>
-        </div>
-
-        {/* Centered Vertical Stack (Tabs + Balanced 2-Col Card + Logo Marquee + Video) */}
-        <div style={styles.contentWrapper}>
-          {/* 5 Non-Overflowing Tabs Bar */}
-          <div style={styles.navBar}>
-            {customerJourneyData.map((pill, index) => {
-              const isActive = index === activeStudyIndex;
-              return (
-                <button
-                  key={index}
-                  type="button"
-                  onClick={() => setActiveStudyIndex(index)}
-                  style={{
-                    ...styles.navPill,
-                    backgroundColor: isActive ? '#2563EB' : '#F1F5F9',
-                    color: isActive ? '#FFFFFF' : '#1E293B',
-                    boxShadow: isActive ? '0 4px 12px rgba(37, 99, 235, 0.25)' : 'none'
-                  }}
+            <div className="mt-6 flex flex-wrap gap-2">
+              {activeData.metrics.map((metric) => (
+                <span
+                  key={metric}
+                  className="inline-flex items-center rounded-full bg-[#EFF6FF] border border-[#BFDBFE] px-3.5 py-1.5 text-[13px] font-semibold text-[#1E3A8A] whitespace-nowrap"
                 >
-                  {pill.name}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Balanced Two-Column Card (no crooked absolute elements) */}
-          <motion.div
-            key={activeStudyIndex}
-            style={styles.topCard}
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            {activeData.screenshotSrc ? (
-              <figure style={{ ...styles.cardLeftVisual, margin: 0, backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '12px', boxSizing: 'border-box' }}>
-                <img
-                  src={activeData.screenshotSrc}
-                  alt={activeData.screenshotAlt}
-                  style={{ display: 'block', width: '100%', height: 'calc(100% - 26px)', objectFit: 'contain', borderRadius: '10px' }}
-                />
-                <figcaption style={{ fontSize: '11px', color: '#475569', textAlign: 'center', marginTop: '6px', lineHeight: '1.3' }}>
-                  {activeData.screenshotCaption}
-                </figcaption>
-              </figure>
-            ) : (
-              <div style={{ ...styles.cardLeftVisual, background: 'linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #2563EB 100%)', padding: '32px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', color: '#FFFFFF' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '12px', fontWeight: 700, color: '#93C5FD', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{activeData.tag}</span>
-                  <span style={{ fontSize: '11px', fontWeight: 600, background: 'rgba(255,255,255,0.14)', padding: '4px 12px', borderRadius: '999px' }}>App Workflow</span>
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  {['Games & Library', 'Experience Builder', 'Activations (1 Live / Location)', 'Inherited Touchpoints (QR · Link · Embed)', 'Per-Location Rewards & Staff Redemption'].map((row, idx) => {
-                    const isCurrent = idx === activeStudyIndex;
-                    return (
-                      <div key={row} style={{ padding: '11px 16px', borderRadius: '12px', background: isCurrent ? '#FFFFFF' : 'rgba(255,255,255,0.1)', color: isCurrent ? '#0F172A' : '#E2E8F0', fontWeight: isCurrent ? 700 : 500, fontSize: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <span>{row}</span>
-                        {isCurrent && <span style={{ fontSize: '11px', color: '#1D4ED8', fontWeight: 800 }}>ACTIVE</span>}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            <div style={styles.cardRightDetails}>
-              <span style={styles.cardStepBadge}>{activeData.tag}</span>
-              <h3 style={styles.cardLogoText}>{activeData.logo}</h3>
-              <p style={styles.cardDescription}>{activeData.description}</p>
-              <div style={styles.metricsRow}>
-                {activeData.metrics.map((metric, idx) => (
-                  <div key={idx} style={styles.metricPill}>
-                    <AnimatedMetric metric={metric} index={idx} studyIndex={activeStudyIndex} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Logo Marquee Bar */}
-          <div style={styles.logoBarWrapper}>
-            <div style={styles.logoBarScroller}>
-              <div style={styles.marqueeTrack}>{renderLogos()}</div>
-              <div style={styles.marqueeTrack}>{renderLogos()}</div>
-            </div>
-          </div>
-
-          {/* Bottom Architecture Overview Card (replaces external template video) */}
-          <motion.div
-            style={{ ...styles.bottomCard, background: 'linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #2563EB 100%)', color: '#FFFFFF', padding: '48px 56px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.6 }}
-          >
-            <div>
-              <span style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#93C5FD' }}>
-                How Assignments Flow
-              </span>
-              <h3 style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '36px', lineHeight: '42px', fontWeight: 700, margin: '10px 0 0 0' }}>
-                One Experience → Many Locations → Inherited Touchpoints
-              </h3>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '18px' }}>
-              {[
-                { label: 'EXPERIENCE', title: 'Build Once', desc: 'Reusable game config, theme, forms & rules.' },
-                { label: 'LOCATION', title: '1 Live Per Branch', desc: 'Assign or swap the active Experience per location.' },
-                { label: 'TOUCHPOINTS', title: 'Inherit Assignment', desc: 'QR codes, direct links & embeds update automatically.' },
-                { label: 'REDEMPTION', title: 'Per-Location Stock', desc: 'SHA-256 lookup, single-use lock & branch check.' },
-              ].map((col) => (
-                <div key={col.label} style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: '18px', padding: '22px' }}>
-                  <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#93C5FD' }}>{col.label}</div>
-                  <div style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '20px', fontWeight: 700, marginTop: '8px' }}>{col.title}</div>
-                  <p style={{ fontSize: '14px', lineHeight: '21px', color: '#DBEAFE', margin: '8px 0 0 0' }}>{col.desc}</p>
-                </div>
+                  {metric}
+                </span>
               ))}
             </div>
-          </motion.div>
+          </div>
+        </motion.div>
+
+        {/* Audience Marquee Strip */}
+        <div className="mt-8 rounded-2xl bg-white/80 border border-[#BFDBFE]/80 overflow-hidden py-4">
+          <div className="gf-marquee-track gap-10 px-6">
+            {[...AUDIENCE_LABELS, ...AUDIENCE_LABELS].map((label, idx) => (
+              <span
+                key={`${label}-${idx}`}
+                className="text-[14px] sm:text-[15px] font-bold tracking-[0.04em] text-[#1D4ED8] whitespace-nowrap"
+              >
+                {label}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
-
-const styles = {
-  fullWidthWrapper: {
-    width: '100%',
-    backgroundColor: '#ddebfb',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'flex-start',
-    overflow: 'hidden',
-    padding: '80px 0',
-  },
-  container: {
-    width: '1600px',
-    height: '1340px',
-    position: 'relative',
-    transformOrigin: 'top center',
-    flexShrink: 0,
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-  },
-  headerFrame: {
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: '16px',
-    width: '900px',
-    marginBottom: '40px',
-  },
-  pillRow: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: '6px',
-    width: 'auto',
-    height: '24px',
-  },
-  pillSquare: {
-    width: '8px',
-    height: '8px',
-    backgroundColor: '#2563EB',
-    borderRadius: '2px',
-  },
-  pillText: {
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 600,
-    fontSize: '15px',
-    lineHeight: '24px',
-    textAlign: 'center',
-    textTransform: 'uppercase',
-    letterSpacing: '0.06em',
-    color: '#1D4ED8',
-  },
-  titleGroup: {
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: '14px',
-    width: '900px',
-  },
-  mainTitle: {
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 700,
-    fontSize: '64px',
-    lineHeight: '70px',
-    textAlign: 'center',
-    letterSpacing: '-0.02em',
-    color: '#0F172A',
-    margin: 0,
-    width: '860px',
-  },
-  subTitle: {
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 400,
-    fontSize: '16px',
-    lineHeight: '26px',
-    textAlign: 'center',
-    color: '#334155',
-    margin: 0,
-    width: '660px',
-  },
-  contentWrapper: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: '18px',
-    width: '1120px',
-  },
-  navBar: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: '8px',
-    width: '1120px',
-    height: '72px',
-    backgroundColor: '#FFFFFF',
-    borderRadius: '999px',
-    padding: '0 14px',
-    boxSizing: 'border-box',
-    border: '1px solid rgba(37, 99, 235, 0.12)',
-    boxShadow: '0 4px 16px rgba(37, 99, 235, 0.04)',
-    overflow: 'visible',
-  },
-  navPill: {
-    flex: 1,
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: '10px 14px',
-    border: 'none',
-    borderRadius: '999px',
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 600,
-    fontSize: '15px',
-    lineHeight: '22px',
-    whiteSpace: 'nowrap',
-    cursor: 'pointer',
-    transition: 'all 0.2s ease-in-out',
-  },
-  topCard: {
-    width: '1120px',
-    height: '410px',
-    backgroundColor: '#FFFFFF',
-    borderRadius: '24px',
-    padding: '28px',
-    boxSizing: 'border-box',
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: '40px',
-    border: '1px solid rgba(37, 99, 235, 0.12)',
-    boxShadow: '0 12px 32px rgba(37, 99, 235, 0.06)',
-  },
-  cardLeftVisual: {
-    flex: 1.05,
-    height: '100%',
-    borderRadius: '18px',
-    overflow: 'hidden',
-  },
-  cardRightDetails: {
-    flex: 1,
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'flex-start',
-    justifyContent: 'center',
-    gap: '16px',
-  },
-  cardStepBadge: {
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontSize: '12px',
-    fontWeight: 700,
-    color: '#1D4ED8',
-    backgroundColor: '#EFF6FF',
-    padding: '5px 12px',
-    borderRadius: '999px',
-    textTransform: 'uppercase',
-    letterSpacing: '0.06em',
-  },
-  cardLogoText: {
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 700,
-    fontSize: '36px',
-    lineHeight: '42px',
-    color: '#0F172A',
-    margin: 0,
-    textAlign: 'left',
-  },
-  cardDescription: {
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 400,
-    fontSize: '17px',
-    lineHeight: '27px',
-    color: '#334155',
-    margin: 0,
-    width: '100%',
-  },
-  metricsRow: {
-    display: 'flex',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: '10px',
-    width: '100%',
-    marginTop: '4px',
-  },
-  metricPill: {
-    display: 'inline-flex',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: '7px 16px',
-    backgroundColor: '#EFF6FF',
-    borderRadius: '999px',
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 600,
-    fontSize: '14px',
-    lineHeight: '20px',
-    color: '#1D4ED8',
-    whiteSpace: 'nowrap',
-  },
-  logoBarWrapper: {
-    width: '1120px',
-    height: '72px',
-    backgroundColor: '#FFFFFF',
-    borderRadius: '999px',
-    flexShrink: 0,
-    overflow: 'hidden',
-    display: 'flex',
-    alignItems: 'center',
-    border: '1px solid rgba(37, 99, 235, 0.12)',
-  },
-  logoBarScroller: {
-    display: 'flex',
-    width: 'max-content',
-    animation: 'scrollMarquee 22s linear infinite',
-  },
-  marqueeTrack: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-    gap: '60px',
-    paddingRight: '60px',
-    width: 'max-content',
-    flexShrink: 0,
-  },
-  bottomCard: {
-    width: '1120px',
-    height: '460px',
-    backgroundColor: '#FFFFFF',
-    borderRadius: '24px',
-    position: 'relative',
-    flexShrink: 0,
-    overflow: 'hidden',
-    border: '1px solid rgba(37, 99, 235, 0.12)',
-  }
-} satisfies Record<string, React.CSSProperties>;
 
 export default CaseStudy;

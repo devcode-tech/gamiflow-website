@@ -1,11 +1,30 @@
 @import "tailwindcss";
 
+:root {
+  --gf-container-max: 1240px;
+  --gf-sky: #ddebfb;
+  --gf-surface: #ffffff;
+  --gf-subtle: #f8fafc;
+  --gf-brand: #2563eb;
+  --gf-brand-dark: #1d4ed8;
+  --gf-ink: #0f172a;
+  --gf-ink-secondary: #334155;
+  --gf-ink-muted: #475569;
+  --gf-border: #e2e8f0;
+  --gf-border-blue: #bfdbfe;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  background-color: #ddebfb;
+  background-color: var(--gf-sky);
+  color: var(--gf-ink);
   overflow-x: clip;
   font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
 }
@@ -16,16 +35,56 @@ body {
   box-sizing: inherit;
 }
 
+/* Shared fluid container & section spacing for consistent alignment across sections */
+.gf-container {
+  width: 100%;
+  max-width: var(--gf-container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .gf-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gf-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.gf-section {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+@media (min-width: 768px) {
+  .gf-section {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
 /* Visible keyboard focus across interactive elements */
 a:focus-visible,
 button:focus-visible,
+summary:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid #1D4ED8;
+  outline: 2px solid var(--gf-brand-dark);
   outline-offset: 2px;
 }
 
 /* Respect user reduced-motion preference globally */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {

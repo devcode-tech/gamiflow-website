@@ -1,555 +1,330 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+
+const FLOATING_TILES = [
+  {
+    key: 'target',
+    pos: 'left-[5%] xl:left-[7%] top-[76px] -rotate-6',
+    icon: (
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2.1" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="5" />
+        <circle cx="12" cy="12" r="1.8" fill="#2563EB" />
+      </svg>
+    ),
+  },
+  {
+    key: 'gift',
+    pos: 'left-[14%] xl:left-[18%] top-[210px] rotate-6',
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2.1" aria-hidden="true">
+        <polyline points="20 12 20 22 4 22 4 12" />
+        <rect x="2" y="7" width="20" height="5" />
+        <line x1="12" y1="22" x2="12" y2="7" />
+        <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+        <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+      </svg>
+    ),
+  },
+  {
+    key: 'qr',
+    pos: 'right-[14%] xl:right-[18%] top-[200px] -rotate-6',
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2.1" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <rect x="14" y="14" width="3" height="3" fill="#2563EB" stroke="none" />
+        <rect x="18" y="18" width="3" height="3" fill="#2563EB" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    key: 'star',
+    pos: 'right-[5%] xl:right-[7%] top-[72px] rotate-6',
+    icon: (
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2.1" strokeLinejoin="round" aria-hidden="true">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+      </svg>
+    ),
+  },
+] as const;
 
 const Footer = () => {
-  const [scale, setScale] = useState(1);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [isMobile, setIsMobile] = useState(false);
+  const eyesRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const [pupilOffset, setPupilOffset] = useState({
+    left: { x: 0, y: 0 },
+    right: { x: 0, y: 0 },
+  });
 
   useEffect(() => {
-    const handleResize = () => {
-      const mobile = window.innerWidth <= 768;
-      setIsMobile(mobile);
-      
-      if (!mobile) {
-        const availableWidth = window.innerWidth - 160; 
-        let newScale = availableWidth / 1440;
-        setScale(newScale);
-      } else {
-        setScale(1);
-      }
+    if (prefersReducedMotion) {
+      setPupilOffset({ left: { x: 0, y: 0 }, right: { x: 0, y: 0 } });
+      return;
+    }
+
+    let rafId: number | null = null;
+    const handlePointerMove = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return;
+      const node = eyesRef.current;
+      if (!node) return;
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+
+      const clientX = event.clientX;
+      const clientY = event.clientY;
+      rafId = window.requestAnimationFrame(() => {
+        const rect = node.getBoundingClientRect();
+        // Clamp pupils comfortably inside the tall pill eye shape
+        const maxDistX = Math.min(28, rect.width * 0.055);
+        const maxDistY = Math.min(46, rect.height * 0.16);
+
+        const calcOffset = (centerX: number, centerY: number) => {
+          const dx = clientX - centerX;
+          const dy = clientY - centerY;
+          const dist = Math.hypot(dx, dy) || 1;
+          const strength = Math.min(dist / 280, 1);
+          return {
+            x: (dx / dist) * maxDistX * strength,
+            y: (dy / dist) * maxDistY * strength,
+          };
+        };
+
+        const eyeCenterY = rect.top + rect.height / 2;
+        setPupilOffset({
+          left: calcOffset(rect.left + rect.width * 0.24, eyeCenterY),
+          right: calcOffset(rect.left + rect.width * 0.76, eyeCenterY),
+        });
+      });
     };
 
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / scale;
-      const y = (e.clientY - rect.top) / scale;
-      setMousePos({ x, y });
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    return () => {
+      window.removeEventListener('pointermove', handlePointerMove);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, [scale]);
-
-  const calculatePupilOffset = (eyeCenterX: number, eyeCenterY: number) => {
-    const maxDist = 35;
-    const dx = mousePos.x - eyeCenterX;
-    const dy = mousePos.y - eyeCenterY;
-    const distToMouse = Math.sqrt(dx * dx + dy * dy);
-    const angle = Math.atan2(dy, dx);
-    const dist = Math.min(distToMouse * 0.3, maxDist);
-    
-    return {
-      x: Math.cos(angle) * dist,
-      y: Math.sin(angle) * dist
-    };
-  };
-
-  const leftPupilOffset = calculatePupilOffset(557, 1020);
-  const rightPupilOffset = calculatePupilOffset(883, 1020);
-
-  const floatingGameIcons = [
-    { text: '🎯', left: '87px', top: '197px' },
-    { text: '🎁', left: '369px', top: '104px' },
-    { text: '🎟️', left: '219px', top: '456px' },
-    { text: '📱', left: '14px', top: '614px' },
-    { text: '🎰', left: '1056px', top: '259px' },
-    { text: '⭐', left: '1325px', top: '129px' },
-  ];
+  }, [prefersReducedMotion]);
 
   return (
-    <>
-      <style>{`
-        .footer-section-wrapper {
-          width: 100%;
-          background: #1B1B1B;
-          display: flex;
-          justify-content: center;
-          align-items: flex-start;
-          overflow: hidden;
-          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
-          position: relative;
-        }
-
-        .footer-container {
-          width: 1440px;
-          height: 1793px;
-          position: absolute;
-          top: 0;
-          transform-origin: top center;
-          flex-shrink: 0;
-        }
-
-        .footer-ellipse {
-          position: absolute;
-          width: 1989px;
-          height: 1989px;
-          left: calc(50% - 1989px/2);
-          top: 601px;
-          background: #2563EB;
-          border-radius: 50%;
-        }
-
-        .footer-header {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          padding: 0px;
-          gap: 30px;
-          position: absolute;
-          width: 860px;
-          left: calc(50% - 860px/2);
-          top: 100px;
-        }
-
-        .footer-title {
-          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
-          font-weight: 700;
-          font-size: 66px;
-          line-height: 72px;
-          text-align: center;
-          letter-spacing: -0.02em;
-          color: #FFFFFF;
-          margin: 0;
-        }
-
-        .footer-subtitle {
-          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
-          font-weight: 400;
-          font-size: 18px;
-          line-height: 28px;
-          text-align: center;
-          color: #EFF6FF;
-          opacity: 0.9;
-          margin: 0;
-          max-width: 640px;
-        }
-
-        .get-started-btn {
-          display: flex;
-          flex-direction: row;
-          align-items: center;
-          padding: 6px;
-          gap: 6px;
-          border: 1.5px solid #FFFFFF;
-          border-radius: 999px;
-          cursor: pointer;
-          transition: opacity 0.2s;
-        }
-
-        .get-started-btn:hover {
-          opacity: 0.9;
-        }
-
-        .btn-text-container {
-          display: flex;
-          flex-direction: row;
-          align-items: center;
-          padding: 10px 28px;
-          background: #FFFFFF;
-          border-radius: 999px;
-        }
-
-        .btn-text {
-          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
-          font-weight: 700;
-          font-size: 22px;
-          color: #1D4ED8;
-          margin: 0;
-        }
-
-        .btn-arrow-container {
-          width: 52px;
-          height: 52px;
-          background: #FFFFFF;
-          border-radius: 999px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .floating-icon {
-          position: absolute;
-          width: 64px;
-          height: 64px;
-          background: #EFF6FF;
-          border-radius: 20px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-          font-size: 28px;
-          z-index: 5;
-        }
-
-        .eyes-container {
-          display: flex;
-          flex-direction: row;
-          align-items: center;
-          padding: 0px;
-          gap: 62px;
-          position: absolute;
-          width: 590px;
-          height: 438px;
-          left: calc(50% - 590px/2);
-          top: 801px;
-          z-index: 10;
-        }
-
-        .eye {
-          width: 264px;
-          height: 438px;
-          background: #FFFFFF;
-          border-radius: 132px;
-          position: relative;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          overflow: hidden;
-        }
-
-        .pupil {
-          width: 142px;
-          height: 142px;
-          background: #2563EB;
-          border-radius: 50%;
-          position: absolute;
-          transition: transform 0.1s ease-out;
-        }
-
-        .footer-links-row {
-          position: absolute;
-          width: 1200px;
-          height: 160px;
-          left: calc(50% - 1200px/2);
-          top: 1450px;
-          display: flex;
-          justify-content: space-between;
-          z-index: 20;
-        }
-
-        .col-title {
-          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
-          font-weight: 700;
-          font-size: 16px;
-          line-height: 24px;
-          color: #FFFFFF;
-          margin: 0 0 16px 0;
-          text-transform: uppercase;
-          letter-spacing: 0.05em;
-        }
-
-        .col-links {
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-        }
-
-        .link-item {
-          display: flex;
-          flex-direction: row;
-          align-items: center;
-          gap: 8px;
-          cursor: pointer;
-        }
-
-        .link-dot {
-          width: 5px;
-          height: 5px;
-          background: #DBEAFE;
-          border-radius: 1px;
-          opacity: 0.7;
-        }
-
-        .link-text {
-          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
-          font-weight: 500;
-          font-size: 15px;
-          color: #EFF6FF;
-          margin: 0;
-          opacity: 0.9;
-          transition: opacity 0.2s ease;
-        }
-
-        .link-item:hover .link-text {
-          opacity: 1;
-        }
-
-        .copyright-text {
-          font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
-          font-size: 13px;
-          color: #DBEAFE;
-          opacity: 0.75;
-          margin-top: 20px;
-        }
-
-        /* Mobile Layout */
-        .mobile-footer-wrapper {
-          width: 100%;
-          background: #1B1B1B;
-          padding: 80px 20px 40px 20px;
-          box-sizing: border-box;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          text-align: center;
-        }
-      `}</style>
-
-      {isMobile ? (
-        <div id="contact" className="mobile-footer-wrapper">
-          <h2 style={{
-            fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-            fontWeight: 700,
-            fontSize: '36px',
-            lineHeight: '42px',
-            color: '#FFFFFF',
-            margin: '0 0 16px 0'
-          }}>
-            More than a game. A new way to engage.
-          </h2>
-          <p style={{
-            fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-            fontSize: '15px',
-            lineHeight: '24px',
-            color: '#EFF6FF',
-            opacity: 0.85,
-            margin: '0 0 30px 0'
-          }}>
-            Ready to make engagement more interesting? Give people something to play and start creating your first experience with Gamiflow.
-          </p>
-
-          <a
-            href="#pricing"
-            className="get-started-btn animated-btn"
-            style={{ marginBottom: '50px', textDecoration: 'none' }}
+    <footer id="contact" className="w-full bg-[#1B1B1B] text-[#EFF6FF] relative overflow-hidden">
+      {/* Centered Charcoal CTA Header + Margin Floating Game Elements */}
+      <div className="gf-container relative z-10 pt-16 pb-10 sm:pt-24 sm:pb-14 flex flex-col items-center text-center">
+        {FLOATING_TILES.map((tile, idx) => (
+          <motion.div
+            key={tile.key}
+            aria-hidden="true"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.12 + idx * 0.06 }}
+            className={`hidden lg:flex items-center justify-center w-14 h-14 rounded-[18px] bg-[#EFF6FF] shadow-[0_12px_28px_rgba(0,0,0,0.28)] absolute ${tile.pos}`}
           >
-            <div className="btn-text-container">
-              <span className="btn-text" style={{ fontSize: '18px' }}>Get Started</span>
-            </div>
-            <div className="btn-arrow-container" style={{ width: '44px', height: '44px' }} aria-hidden="true">
-              <svg width="12" height="16" viewBox="0 0 14 19" fill="none">
-                <path d="M1.54 1.54L11.81 9.76L1.54 17.98" stroke="#1D4ED8" strokeWidth="2.5"/>
-              </svg>
-            </div>
-          </a>
+            {tile.icon}
+          </motion.div>
+        ))}
 
-          {/* Mobile Footer Links — confirmed live destinations only */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px', width: '100%', textAlign: 'left' }}>
-            <div>
-              <h4 className="col-title">Product</h4>
-              <div className="col-links">
-                <a href="#game-preview" className="link-text" style={{ textDecoration: 'none' }}>Play a campaign</a>
-                <a href="#how-it-works" className="link-text" style={{ textDecoration: 'none' }}>How It Works</a>
-                <a href="#pricing" className="link-text" style={{ textDecoration: 'none' }}>Pricing</a>
-              </div>
-            </div>
-            <div>
-              <h4 className="col-title">Legal</h4>
-              <div className="col-links">
-                <a href="/privacy" className="link-text" style={{ textDecoration: 'none' }}>Privacy Policy</a>
-                <a href="/terms" className="link-text" style={{ textDecoration: 'none' }}>Terms &amp; Conditions</a>
-                <a href="/security" className="link-text" style={{ textDecoration: 'none' }}>Security</a>
-              </div>
-            </div>
-            <div>
-              <h4 className="col-title">Account &amp; Support</h4>
-              <div className="col-links">
-                <a href="https://app.gamiflow.com/auth/login" className="link-text" style={{ textDecoration: 'none' }}>Log in</a>
-                <a href="mailto:support@gamiflow.com" className="link-text" style={{ textDecoration: 'none' }}>Support</a>
-              </div>
-            </div>
-          </div>
-
-          <div style={{ marginTop: '50px', borderTop: '1px solid rgba(250, 251, 220, 0.1)', paddingTop: '20px', width: '100%' }}>
-            <p className="copyright-text" style={{ margin: 0 }}>
-              © Gamiflow. All rights reserved.
-            </p>
-          </div>
-        </div>
-      ) : (
-        <div 
-          id="contact"
-          className="footer-section-wrapper"
-          style={{ height: `${1793 * scale}px` }}
+        <motion.h2
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="m-0 font-bold text-white tracking-[-0.02em] leading-[1.08] text-[clamp(32px,4.8vw,60px)] max-w-[780px]"
         >
-          <div className="footer-container" ref={containerRef} style={{ transform: `scale(${scale})` }}>
-            <motion.div 
-              className="footer-ellipse"
-              initial={{ y: 800, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: false, amount: 0.1 }}
-              transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-            />
+          More than a game. A new way to engage.
+        </motion.h2>
 
-            {floatingGameIcons.map((icon, idx) => (
-              <div 
-                key={idx} 
-                className="floating-icon"
-                style={{
-                  left: icon.left,
-                  top: icon.top
-                }}
+        <motion.p
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="mt-5 mb-0 text-[15.5px] sm:text-[18px] leading-[1.6] text-[#EFF6FF]/90 max-w-[580px]"
+        >
+          Ready to make engagement more interesting? Give people something to play and start creating your first experience with Gamiflow.
+        </motion.p>
+
+        {/* Original Signature White Pill-in-Ring Get Started CTA */}
+        <motion.a
+          href="#pricing"
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.5, delay: 0.25 }}
+          className="group mt-8 inline-flex items-center gap-2 p-1.5 rounded-full border-[1.5px] border-white hover:border-[#DBEAFE] no-underline transition-colors"
+        >
+          <span className="px-7 min-h-[48px] rounded-full bg-white group-hover:bg-[#EFF6FF] text-[#1D4ED8] text-[17px] sm:text-[19px] font-bold flex items-center justify-center transition-colors">
+            Get Started
+          </span>
+          <span
+            aria-hidden="true"
+            className="w-[48px] h-[48px] rounded-full bg-white group-hover:bg-[#EFF6FF] flex items-center justify-center transition-colors"
+          >
+            <svg width="14" height="19" viewBox="0 0 14 19" fill="none">
+              <path d="M1.8 1.8L11.8 9.5L1.8 17.2" stroke="#1D4ED8" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+        </motion.a>
+      </div>
+
+      {/* Signature Large Animated Royal-Blue Curved Ellipse + Symmetrical Centered Eyes */}
+      <div className="relative w-full pt-14 sm:pt-20 lg:pt-24 pb-10 sm:pb-12">
+        <motion.div
+          aria-hidden="true"
+          data-testid="footer-blue-curve"
+          initial={prefersReducedMotion ? false : { y: 120, opacity: 0.85 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[185%] sm:w-[145%] lg:w-[126%] min-w-[640px] h-[165%] sm:h-[215%] lg:h-[235%] rounded-[50%] bg-[#2563EB]"
+        />
+
+        <div className="relative z-10 gf-container flex flex-col items-center">
+          {/* Original Iconic Centered Tall Pill Eyes */}
+          <div
+            ref={eyesRef}
+            aria-hidden="true"
+            data-testid="interactive-footer-eyes"
+            className="mx-auto mb-12 sm:mb-14 flex items-center justify-center gap-6 sm:gap-10 lg:gap-14 w-fit select-none"
+          >
+            {(['left', 'right'] as const).map((side) => (
+              <div
+                key={side}
+                className="w-[100px] h-[166px] sm:w-[152px] sm:h-[252px] lg:w-[200px] lg:h-[332px] rounded-full bg-white shadow-[0_20px_44px_rgba(15,23,42,0.16)] relative flex items-center justify-center overflow-hidden"
               >
-                <span>{icon.text}</span>
+                <div
+                  data-testid={`footer-eye-pupil-${side}`}
+                  className="w-[54px] h-[54px] sm:w-[82px] sm:h-[82px] lg:w-[108px] lg:h-[108px] rounded-full bg-[#2563EB] relative"
+                  style={{
+                    transform: `translate(${pupilOffset[side].x}px, ${pupilOffset[side].y}px)`,
+                    transition: prefersReducedMotion ? 'none' : 'transform 0.09s ease-out',
+                  }}
+                >
+                  <span className="absolute top-[16%] left-[22%] w-[24%] h-[24%] rounded-full bg-white/80" />
+                </div>
               </div>
             ))}
+          </div>
 
-            <div className="footer-header">
-              <motion.h2 
-                className="footer-title"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: false, amount: 0.5 }}
-                variants={{
-                  visible: { transition: { staggerChildren: 0.05, delayChildren: 0.4 } },
-                  hidden: {}
-                }}
+          {/* Balanced 4-Column Desktop Navigation (R1 Brand Column + 3 Real Link Columns) */}
+          <div
+            data-testid="footer-nav-grid"
+            className="w-full max-w-[1120px] pt-9 border-t border-white/20 grid grid-cols-2 lg:grid-cols-[1.45fr_1fr_1fr_1fr] gap-x-6 gap-y-7 sm:gap-8 text-left"
+          >
+            {/* Brand Column (restored from R1) */}
+            <div className="col-span-2 lg:col-span-1 flex flex-col items-start">
+              <a
+                href="#"
+                aria-label="Gamiflow — back to top"
+                className="inline-flex items-center gap-2.5 no-underline text-white mb-3"
               >
-                {"More than a game. A new way to engage.".split(" ").map((word, i, arr) => (
-                  <React.Fragment key={i}>
-                    <span style={{ overflow: 'hidden', display: 'inline-flex', verticalAlign: 'bottom' }}>
-                      <motion.span
-                        variants={{
-                          hidden: { y: '100%', opacity: 0 },
-                          visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
-                        }}
-                      >
-                        {word}
-                      </motion.span>
-                    </span>
-                    {i < arr.length - 1 && ' '}
-                  </React.Fragment>
-                ))}
-              </motion.h2>
-
-              <motion.p 
-                className="footer-subtitle"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.5 }}
-                transition={{ duration: 0.6, delay: 0.8 }}
-              >
-                Ready to make engagement more interesting? Give people something to play and start creating your first experience with Gamiflow.
-              </motion.p>
-              
-              <motion.a 
-                href="#pricing"
-                className="get-started-btn animated-btn"
-                style={{ textDecoration: 'none' }}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.5 }}
-                transition={{ duration: 0.6, delay: 1 }}
-              >
-                <div className="btn-text-container">
-                  <p className="btn-text">Get Started</p>
-                </div>
-                <div className="btn-arrow-container" aria-hidden="true">
-                  <svg width="14" height="19" viewBox="0 0 14 19" fill="none">
-                    <path d="M1.54 1.54L11.81 9.76L1.54 17.98" stroke="#1D4ED8" strokeWidth="3.08" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="3.08 3.08"/>
-                  </svg>
-                </div>
-              </motion.a>
+                <svg width="24" height="22" viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M12 0L23.5 11L12 22L0.5 11L12 0Z" fill="#FFFFFF" />
+                  <path d="M12 5L18 11L12 17L6 11L12 5Z" fill="#2563EB" />
+                  <circle cx="12" cy="11" r="2.5" fill="#FFFFFF" />
+                </svg>
+                <span className="font-bold text-[20px] tracking-[-0.02em] text-white">Gamiflow</span>
+              </a>
+              <p className="m-0 text-[14px] leading-[1.6] text-[#EFF6FF]/90 max-w-[280px]">
+                Playable mini-games and instant rewards built for brands, venues, and agencies.
+              </p>
             </div>
 
-            {/* Interactive Eye Elements */}
-            <div className="eyes-container">
-              <div className="eye">
-                <div 
-                  className="pupil" 
-                  style={{ transform: `translate(${leftPupilOffset.x}px, ${leftPupilOffset.y}px)` }}
-                />
-              </div>
-              <div className="eye">
-                <div 
-                  className="pupil" 
-                  style={{ transform: `translate(${rightPupilOffset.x}px, ${rightPupilOffset.y}px)` }}
-                />
-              </div>
+            {/* Product */}
+            <div className="flex flex-col items-start">
+              <h3 className="m-0 mb-2.5 text-[12.5px] font-bold uppercase tracking-[0.06em] text-white">
+                Product
+              </h3>
+              <ul className="list-none m-0 p-0 flex flex-col gap-1 items-start">
+                <li>
+                  <a href="#game-preview" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                    <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
+                    <span>Play a campaign</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#use-cases" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                    <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
+                    <span>Use Cases</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#how-it-works" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                    <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
+                    <span>How It Works</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#pricing" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                    <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
+                    <span>Pricing</span>
+                  </a>
+                </li>
+              </ul>
             </div>
 
-            {/* Footer Navigation Columns */}
-            <motion.div 
-              className="footer-links-row"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: false, amount: 0.1 }}
-              variants={{
-                visible: { transition: { staggerChildren: 0.1, delayChildren: 0.5 } },
-                hidden: {}
-              }}
-            >
-              {/* Product Column */}
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <h4 className="col-title">Product</h4>
-                <div className="col-links">
-                  <a href="#game-preview" className="link-item" style={{ textDecoration: 'none' }}>
-                    <div className="link-dot" />
-                    <p className="link-text">Play a campaign</p>
+            {/* Legal */}
+            <div className="flex flex-col items-start">
+              <h3 className="m-0 mb-2.5 text-[12.5px] font-bold uppercase tracking-[0.06em] text-white">
+                Legal
+              </h3>
+              <ul className="list-none m-0 p-0 flex flex-col gap-1 items-start">
+                <li>
+                  <a href="/privacy" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                    <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
+                    <span>Privacy Policy</span>
                   </a>
-                  <a href="#how-it-works" className="link-item" style={{ textDecoration: 'none' }}>
-                    <div className="link-dot" />
-                    <p className="link-text">How It Works</p>
+                </li>
+                <li>
+                  <a href="/terms" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                    <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
+                    <span>Terms &amp; Conditions</span>
                   </a>
-                  <a href="#pricing" className="link-item" style={{ textDecoration: 'none' }}>
-                    <div className="link-dot" />
-                    <p className="link-text">Pricing</p>
+                </li>
+                <li>
+                  <a href="/security" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                    <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
+                    <span>Security</span>
                   </a>
-                </div>
-              </div>
+                </li>
+              </ul>
+            </div>
 
-              {/* Legal Column */}
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <h4 className="col-title">Legal</h4>
-                <div className="col-links">
-                  <a href="/privacy" className="link-item" style={{ textDecoration: 'none' }}>
-                    <div className="link-dot" />
-                    <p className="link-text">Privacy Policy</p>
+            {/* Account & Support */}
+            <div className="col-span-2 lg:col-span-1 flex flex-col items-start pt-3 border-t border-white/15 lg:pt-0 lg:border-t-0">
+              <h3 className="m-0 mb-2.5 text-[12.5px] font-bold uppercase tracking-[0.06em] text-white">
+                Account &amp; Support
+              </h3>
+              <ul className="list-none m-0 p-0 flex flex-row flex-wrap gap-x-5 gap-y-1 lg:flex-col lg:gap-1 items-start">
+                <li>
+                  <a href="https://app.gamiflow.com/auth/login" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                    <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
+                    <span>Log in</span>
                   </a>
-                  <a href="/terms" className="link-item" style={{ textDecoration: 'none' }}>
-                    <div className="link-dot" />
-                    <p className="link-text">Terms &amp; Conditions</p>
+                </li>
+                <li>
+                  <a href="#faq" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                    <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
+                    <span>FAQ</span>
                   </a>
-                  <a href="/security" className="link-item" style={{ textDecoration: 'none' }}>
-                    <div className="link-dot" />
-                    <p className="link-text">Security</p>
+                </li>
+                <li>
+                  <a href="mailto:support@gamiflow.com" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                    <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
+                    <span>support@gamiflow.com</span>
                   </a>
-                </div>
-              </div>
+                </li>
+              </ul>
+            </div>
+          </div>
 
-              {/* Account, Support & Copyright Column */}
-              <div style={{ display: 'flex', flexDirection: 'column', width: '260px' }}>
-                <h4 className="col-title">Account &amp; Support</h4>
-                <div className="col-links">
-                  <a href="https://app.gamiflow.com/auth/login" className="link-item" style={{ textDecoration: 'none' }}>
-                    <div className="link-dot" />
-                    <p className="link-text">Log in</p>
-                  </a>
-                  <a href="mailto:support@gamiflow.com" className="link-item" style={{ textDecoration: 'none' }}>
-                    <div className="link-dot" />
-                    <p className="link-text">support@gamiflow.com</p>
-                  </a>
-                </div>
-                <p className="copyright-text">
-                  © Gamiflow. All rights reserved.
-                </p>
-              </div>
-            </motion.div>
+          <div className="w-full max-w-[1120px] mt-8 pt-5 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-[13px] text-[#DBEAFE]/85">
+            <p className="m-0">© Gamiflow. All rights reserved.</p>
           </div>
         </div>
-      )}
-    </>
+      </div>
+    </footer>
   );
 };
 

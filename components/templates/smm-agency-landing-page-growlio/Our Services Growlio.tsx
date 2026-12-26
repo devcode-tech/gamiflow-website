@@ -258,44 +258,6 @@ const Card4Design = () => (
 );
 
 const Services = () => {
-  const [scale, setScale] = useState(1);
-  const targetRef = useRef<HTMLDivElement>(null);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => {
-      const mobile = window.innerWidth <= 768;
-      setIsMobile(mobile);
-      if (mobile) {
-        setScale(1);
-      } else {
-        const screenWidth = window.innerWidth;
-        const screenHeight = window.innerHeight;
-        let scaleX = screenWidth / 1600;
-        let scaleY = screenHeight / 946; 
-        let newScale = Math.min(scaleX, scaleY);
-        if (newScale > 1.2) newScale = 1.2;
-        setScale(newScale);
-      }
-    };
-
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  const { scrollYProgress } = useScroll({
-    target: targetRef,
-    offset: ["start start", "end end"]
-  });
-
-  const y1 = 0;
-  const y2 = useTransform(scrollYProgress, [0, 0.33], [1200, 20]);
-  const y3 = useTransform(scrollYProgress, [0.33, 0.66], [1200, 40]);
-  const y4 = useTransform(scrollYProgress, [0.66, 0.99], [1200, 60]);
-
-  const cardYs = [y1, y2, y3, y4];
-
   const cards = [
     {
       bgColor: '#EFF6FF',
@@ -308,13 +270,13 @@ const Services = () => {
       desc: 'Explore a collection of hypercasual game formats designed for quick, accessible interactions. Customize the experience to match your brand.',
       badges: ['Hypercasual Formats', 'Brand & Themes', 'Mobile-First', 'Quick Play'],
       icon: (
-        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="1.75">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="1.9" aria-hidden="true">
           <circle cx="12" cy="12" r="10" />
           <path d="M12 2v20M2 12h20" />
           <circle cx="12" cy="12" r="4" fill="#2563EB" />
         </svg>
       ),
-      rightSide: <Card1Design />
+      rightSide: <Card1Design />,
     },
     {
       bgColor: '#F5F3FF',
@@ -327,12 +289,12 @@ const Services = () => {
       desc: 'Upload your own coupon codes or configure rewards through Gamiflow. Give participants an incentive to play without losing control.',
       badges: ['Upload Your Coupons', 'Inventory Control', 'Automated Delivery', 'Custom Odds'],
       icon: (
-        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" strokeWidth="1.75">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" strokeWidth="1.9" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="2" />
           <path d="M7 17l10-10M7 7l10 10" />
         </svg>
       ),
-      rightSide: <Card2Design />
+      rightSide: <Card2Design />,
     },
     {
       bgColor: '#ECFEFF',
@@ -345,13 +307,13 @@ const Services = () => {
       desc: 'Run one Experience across multiple locations. Each location has one live Experience, and its QR codes, links, and website embeds inherit that assignment.',
       badges: ['Activations', 'Inherited Touchpoints', 'Permanent QR', 'Website Embeds'],
       icon: (
-        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#0284C7" strokeWidth="1.75">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0284C7" strokeWidth="1.9" aria-hidden="true">
           <polyline points="20 12 20 22 4 22 4 12" />
           <rect x="2" y="7" width="20" height="5" />
           <line x1="12" y1="22" x2="12" y2="7" />
         </svg>
       ),
-      rightSide: <Card3Design />
+      rightSide: <Card3Design />,
     },
     {
       bgColor: '#EEF2FF',
@@ -364,239 +326,78 @@ const Services = () => {
       desc: 'Collect participant information through configurable forms and understand which experiences attract attention and how activations perform.',
       badges: ['Participant Forms', 'Quiz & Trivia', 'Live Analytics', 'CSV Export'],
       icon: (
-        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#4338CA" strokeWidth="1.75">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4338CA" strokeWidth="1.9" aria-hidden="true">
           <circle cx="12" cy="12" r="10" />
           <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
           <line x1="12" y1="17" x2="12.01" y2="17" />
         </svg>
       ),
-      rightSide: <Card4Design />
-    }
+      rightSide: <Card4Design />,
+    },
   ];
 
-  if (isMobile) {
-    return (
-      <div id="experiences" style={{ width: '100%', backgroundColor: '#FFFFFF', padding: '60px 20px', boxSizing: 'border-box' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px', marginBottom: '60px' }}>
-          <div style={styles.pillRow}>
-            <div style={styles.pillSquare}></div>
-            <span style={styles.pillText}>Create. Play. Reward.</span>
+  return (
+    <section id="experiences" className="w-full bg-white gf-section overflow-x-clip">
+      <div className="gf-container">
+        <div className="flex flex-col items-center text-center max-w-[760px] mx-auto mb-12 md:mb-14">
+          <div className="inline-flex items-center gap-2 mb-3">
+            <span className="w-2 h-2 rounded-[2px] bg-[#2563EB]" aria-hidden="true" />
+            <span className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.08em] text-[#1D4ED8]">
+              Create. Play. Reward.
+            </span>
           </div>
-          <motion.h2 
-            style={{ ...styles.mainTitle, width: '100%', fontSize: '36px', lineHeight: '42px' }}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, amount: 0.5 }}
-            variants={{
-              visible: { transition: { staggerChildren: 0.05 } },
-              hidden: {}
-            }}
-          >
-            {"Create experiences that fit your audience.".split(" ").map((word, i, arr) => (
-              <React.Fragment key={i}>
-                <span style={{ overflow: 'hidden', display: 'inline-flex', verticalAlign: 'bottom' }}>
-                  <motion.span
-                    variants={{
-                      hidden: { y: '100%', opacity: 0 },
-                      visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
-                    }}
-                  >
-                    {word}
-                  </motion.span>
-                </span>
-                {i < arr.length - 1 && ' '}
-              </React.Fragment>
-            ))}
-          </motion.h2>
-          <motion.p style={{ ...styles.subTitle, width: '100%', textAlign: 'center' }}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.5 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
+          <h2 className="m-0 font-bold text-[#0F172A] tracking-[-0.025em] leading-[1.1] text-[clamp(30px,4vw,50px)]">
+            Create experiences that fit your audience.
+          </h2>
+          <p className="mt-4 mb-0 text-[15.5px] sm:text-[17px] leading-[1.6] text-[#475569]">
             Choose from engaging game formats, customize the experience with your branding, connect rewards, and publish anywhere.
-          </motion.p>
+          </p>
         </div>
 
-        {/* Cards Section Stacked */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          {cards.map((card, idx) => (
-            <motion.div 
-              key={idx} 
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
-              transition={{ duration: 0.6 }}
-              style={{ 
-                backgroundColor: card.bgColor,
-                border: `1px solid ${card.borderColor}`,
-                borderRadius: '32px',
-                padding: '24px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '24px',
-                color: card.titleColor,
-                position: 'relative'
-              }}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          {cards.map((card) => (
+            <article
+              key={card.title}
+              style={{ backgroundColor: card.bgColor, borderColor: card.borderColor }}
+              className="rounded-[28px] border p-6 sm:p-8 flex flex-col justify-between gap-6 overflow-hidden"
             >
-              <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', width: '56px', height: '56px', backgroundColor: '#FFFFFF', borderRadius: '16px' }}>
-                {card.icon}
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                <h3 style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '28px', margin: 0, lineHeight: '34px', color: card.titleColor }}>
+              <div className="flex flex-col gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center">
+                  {card.icon}
+                </div>
+                <h3
+                  style={{ color: card.titleColor }}
+                  className="m-0 font-bold text-[24px] sm:text-[28px] leading-[1.2] tracking-[-0.02em]"
+                >
                   {card.title}
                 </h3>
-                <p style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 400, fontSize: '15px', lineHeight: '150%', margin: 0, color: card.descColor }}>
+                <p
+                  style={{ color: card.descColor }}
+                  className="m-0 text-[15px] sm:text-[16px] leading-[1.6]"
+                >
                   {card.desc}
                 </p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                  {card.badges.map(badge => (
-                    <div key={badge} style={{ ...styles.badge, backgroundColor: card.badgeBg, color: card.badgeColor }}>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {card.badges.map((badge) => (
+                    <span
+                      key={badge}
+                      style={{ backgroundColor: card.badgeBg, color: card.badgeColor }}
+                      className="inline-flex items-center rounded-full px-3 py-1 text-[12px] font-semibold whitespace-nowrap"
+                    >
                       {badge}
-                    </div>
+                    </span>
                   ))}
                 </div>
               </div>
-              <div style={{ width: '100%', height: '300px', borderRadius: '16px', overflow: 'hidden' }}>
+
+              <div className="w-full h-[320px] sm:h-[360px] rounded-2xl overflow-hidden border border-white/80 shadow-sm">
                 {card.rightSide}
               </div>
-            </motion.div>
+            </article>
           ))}
         </div>
       </div>
-    );
-  }
-
-  return (
-    <div id="experiences" ref={targetRef} style={styles.scrollTrack}>
-      <div style={styles.stickyWindow}>
-        <div style={{ ...styles.container, transform: `scale(${scale})` }}>
-          
-          {/* Header Section */}
-          <div style={styles.headerFrame}>
-            <div style={styles.pillRow}>
-              <div style={styles.pillSquare}></div>
-              <span style={styles.pillText}>Create. Play. Reward.</span>
-            </div>
-            <div style={styles.titleGroup}>
-              <motion.h2 
-                style={styles.mainTitle}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: false, amount: 0.5 }}
-                variants={{
-                  visible: { transition: { staggerChildren: 0.05 } },
-                  hidden: {}
-                }}
-              >
-                {"Create experiences that fit your audience.".split(" ").map((word, i, arr) => (
-                  <React.Fragment key={i}>
-                    <span style={{ overflow: 'hidden', display: 'inline-flex', verticalAlign: 'bottom' }}>
-                      <motion.span
-                        variants={{
-                          hidden: { y: '100%', opacity: 0 },
-                          visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
-                        }}
-                      >
-                        {word}
-                      </motion.span>
-                    </span>
-                    {i < arr.length - 1 && ' '}
-                  </React.Fragment>
-                ))}
-              </motion.h2>
-              <motion.p style={styles.subTitle}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.5 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-              >
-                Choose from engaging game formats, customize the experience with your branding, connect rewards, and publish anywhere.
-              </motion.p>
-            </div>
-          </div>
-
-          {/* Cards Section */}
-          <div style={styles.cardsContainer}>
-            {cards.map((card, idx) => (
-              <motion.div 
-                key={idx} 
-                style={{ 
-                  ...styles.card, 
-                  backgroundColor: card.bgColor,
-                  border: `1.5px solid ${card.borderColor}`,
-                  y: cardYs[idx],
-                  zIndex: idx + 1
-                }}
-              >
-                {/* Left Column: Icon at top, Text + Pills at bottom with zero overlap */}
-                <div style={styles.cardLeftCol}>
-                  <div style={styles.cardIcon}>
-                    {card.icon}
-                  </div>
-                  <div style={styles.cardContent}>
-                    <div style={styles.cardTextGroup}>
-                      <motion.h3 
-                        style={{ ...styles.cardTitle, color: card.titleColor }}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: false, amount: 0.5 }}
-                        variants={{
-                          visible: { transition: { staggerChildren: 0.05 } },
-                          hidden: {}
-                        }}
-                      >
-                        {card.title.split(" ").map((word, i, arr) => (
-                          <React.Fragment key={i}>
-                            <span style={{ overflow: 'hidden', display: 'inline-flex', verticalAlign: 'bottom' }}>
-                              <motion.span
-                                variants={{
-                                  hidden: { y: '100%', opacity: 0 },
-                                  visible: { y: 0, opacity: 1, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } }
-                                }}
-                              >
-                                {word}
-                              </motion.span>
-                            </span>
-                            {i < arr.length - 1 && ' '}
-                          </React.Fragment>
-                        ))}
-                      </motion.h3>
-                      <motion.p 
-                        style={{ ...styles.cardDesc, color: card.descColor }}
-                        initial={{ opacity: 0, y: 15 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: false, amount: 0.5 }}
-                        transition={{ duration: 0.5, delay: 0.1 }}
-                      >
-                        {card.desc}
-                      </motion.p>
-                    </div>
-                    <motion.div 
-                      style={styles.badgesRow}
-                      initial={{ opacity: 0, y: 15 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: false, amount: 0.5 }}
-                      transition={{ duration: 0.5, delay: 0.2 }}
-                    >
-                      {card.badges.map(badge => (
-                        <div key={badge} style={{ ...styles.badge, backgroundColor: card.badgeBg, color: card.badgeColor }}>
-                          {badge}
-                        </div>
-                      ))}
-                    </motion.div>
-                  </div>
-                </div>
-                <div style={styles.cardImage}>
-                  {card.rightSide}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-        </div>
-      </div>
-    </div>
+    </section>
   );
 };
 

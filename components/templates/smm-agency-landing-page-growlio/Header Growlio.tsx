@@ -1,990 +1,527 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 
-const gameIcons = [
-  // 1: Gift
-  (props: any) => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <polyline points="20 12 20 22 4 22 4 12" />
-      <rect x="2" y="7" width="20" height="5" />
-      <line x1="12" y1="22" x2="12" y2="7" />
-      <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
-      <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
-    </svg>
-  ),
-  // 2: Wheel / Target
-  (props: any) => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <circle cx="12" cy="12" r="10" />
-      <path d="M12 2v20M2 12h20" />
-      <circle cx="12" cy="12" r="4" fill="#2563EB" />
-    </svg>
-  ),
-  // 3: Trophy
-  (props: any) => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
-      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
-      <path d="M4 22h16" />
-      <path d="M10 14.66V17c0 .55-.45 1-1 1H7" />
-      <path d="M14 14.66V17c0 .55.45 1 1 1h2" />
-      <path d="M18 2H6v7a6 6 0 0 0 12 0V2z" />
-    </svg>
-  ),
-  // 4: QR Code
-  (props: any) => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <rect x="3" y="3" width="7" height="7" rx="1" />
-      <rect x="14" y="3" width="7" height="7" rx="1" />
-      <rect x="14" y="14" width="7" height="7" rx="1" />
-      <rect x="3" y="14" width="7" height="7" rx="1" />
-    </svg>
-  ),
-  // 5: Tag / Coupon
-  (props: any) => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
-      <line x1="7" y1="7" x2="7.01" y2="7" />
-    </svg>
-  ),
-  // 6: Sparkle / Star
-  (props: any) => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-    </svg>
-  ),
-  // 7: Dice
-  (props: any) => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <rect x="2" y="2" width="20" height="20" rx="4" />
-      <circle cx="8" cy="8" r="1.5" fill="#2563EB" />
-      <circle cx="16" cy="16" r="1.5" fill="#2563EB" />
-      <circle cx="12" cy="12" r="1.5" fill="#2563EB" />
-    </svg>
-  ),
-  // 8: Smartphone
-  (props: any) => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <rect x="5" y="2" width="14" height="20" rx="3" />
-      <line x1="12" y1="18" x2="12.01" y2="18" />
-    </svg>
-  ),
-  // 9: Zap / Reward
-  (props: any) => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-    </svg>
-  )
+const NAV_ITEMS = [
+  { label: 'Preview', target: 'game-preview' },
+  { label: 'Experiences', target: 'experiences' },
+  { label: 'Use Cases', target: 'use-cases' },
+  { label: 'Features', target: 'bento-features' },
+  { label: 'How It Works', target: 'how-it-works' },
+  { label: 'Pricing', target: 'pricing' },
+] as const;
+
+interface HeroReelItem {
+  readonly id: string;
+  readonly label: string;
+  readonly artworkSrc: string;
+}
+
+const HERO_REEL_ITEMS: ReadonlyArray<HeroReelItem> = [
+  { id: 'spin_wheel', label: 'Spin Wheel', artworkSrc: '/catalog/v1/reel/spin_wheel.webp' },
+  { id: 'scratch_card', label: 'Scratch Card', artworkSrc: '/catalog/v1/reel/scratch_card.webp' },
+  { id: 'tap_reaction', label: 'Tap Reaction', artworkSrc: '/catalog/v1/reel/tap_reaction.webp' },
+  { id: 'match_matrix', label: 'Match Matrix', artworkSrc: '/catalog/v1/reel/match_matrix.webp' },
+  { id: 'mystery_box', label: 'Mystery Box', artworkSrc: '/catalog/v1/reel/mystery_box.webp' },
+  { id: 'brand_quiz', label: 'Brand Quiz', artworkSrc: '/catalog/v1/reel/brand_quiz.webp' },
+  { id: 'arcade:dash', label: 'Lane Dash', artworkSrc: '/catalog/v1/reel/arcade-dash.webp' },
+  { id: 'slot_machine', label: 'Slot Machine', artworkSrc: '/catalog/v1/reel/slot_machine.webp' },
+  { id: 'roll_dice', label: 'Roll Dice', artworkSrc: '/catalog/v1/reel/roll_dice.webp' },
 ];
 
-const curvedPositions = [
-  { rotate: '12.56deg', left: '-285px', top: '551px' },
-  { rotate: '12.56deg', left: '-202px', top: '575px' },
-  { rotate: '12.56deg', left: '-119px', top: '599px' },
-  { rotate: '12.56deg', left: '-36px', top: '623px' },
-  { rotate: '3.6deg', left: '47px', top: '647px' },
-  { rotate: '1.56deg', left: '134px', top: '662px' },
-  { rotate: '0deg', left: '220px', top: '665px' },
-  { rotate: '0.09deg', left: '307px', top: '662px' },
-  { rotate: '-9.48deg', left: '387px', top: '644px' },
-  { rotate: '-14.55deg', left: '470px', top: '619px' },
-  { rotate: '-21.55deg', left: '548px', top: '589px' },
-  { rotate: '-26.7deg', left: '626px', top: '548px' },
-  { rotate: '-35.98deg', left: '694px', top: '502px' },
-  { rotate: '-37.93deg', left: '764px', top: '449px' },
-  { rotate: '-37.93deg', left: '832px', top: '397px' },
-  { rotate: '-37.93deg', left: '900px', top: '345px' },
-  { rotate: '-36.97deg', left: '966px', top: '296px' },
-  { rotate: '-36.43deg', left: '1035px', top: '249px' },
-  { rotate: '-10.98deg', left: '1125px', top: '220px' },
-  { rotate: '2.44deg', left: '1234px', top: '225px' },
-  { rotate: '5.94deg', left: '1313px', top: '228px' },
-  { rotate: '12deg', left: '1396px', top: '236px' },
-  { rotate: '15.54deg', left: '1474px', top: '259px' },
-  { rotate: '15.2deg', left: '1550px', top: '284px' },
-  { rotate: '15.2deg', left: '1626px', top: '309px' },
-  { rotate: '15.2deg', left: '1702px', top: '334px' },
-  { rotate: '15.2deg', left: '1778px', top: '359px' }
-].map((pos, idx) => ({ ...pos, IconComponent: gameIcons[idx % gameIcons.length] }));
+// Continuous sweeping S-curve path across the hero (1440×640 stage).
+// Extended offscreen (-360 → 1800, arc length ~2332px) so wraparound is always invisible.
+// 27 tiles = exactly 3 × 9 approved icons → zero duplicate neighbors at the seam,
+// uniform ~86.4px center-to-center pitch (~32.4px edge-to-edge gap for 54px tiles).
+const HERO_RIBBON_PATH =
+  'M -360 476 C -40 568 290 612 520 562 C 705 522 830 374 965 236 C 1095 104 1290 126 1800 308';
+
+const HERO_REEL_DURATION_SEC = 48;
+const HERO_REEL_SLOT_COUNT = 27;
+const HERO_REEL_SLOTS = Array.from({ length: HERO_REEL_SLOT_COUNT }, (_, idx) => ({
+  slotIndex: idx,
+  item: HERO_REEL_ITEMS[idx % HERO_REEL_ITEMS.length],
+}));
 
 const Header = () => {
-  const [scale, setScale] = useState(1);
-  const [isMobile, setIsMobile] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [wheelBoost, setWheelBoost] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    const handleResize = () => {
-      const mobile = window.innerWidth <= 768;
-      setIsMobile(mobile);
-      
-      if (mobile) {
-        setScale(1);
-      } else {
-        const availableWidth = window.innerWidth - 160; 
-        let newScale = availableWidth / 1440;
-        const availableHeight = window.innerHeight;
-        const heightScale = availableHeight / 805; 
-        newScale = Math.min(newScale, heightScale);
-        setScale(newScale);
-      }
+    if (!isMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMenuOpen(false);
     };
-
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isMenuOpen]);
 
   return (
-    <div style={isMobile ? { ...styles.fullWidthWrapper, height: 'auto', minHeight: '100vh', padding: '20px', boxSizing: 'border-box', position: 'relative' } : styles.fullWidthWrapper}>
+    <div className="w-full bg-[#ddebfb] relative overflow-x-clip">
       <style>{`
-        .cta-btn:hover {
-          opacity: 0.9;
+        @keyframes gfWheelSlow {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
         }
-
-        @keyframes textSlideUp {
-          0% { transform: translateY(0); opacity: 1; }
-          40% { transform: translateY(-10px); opacity: 0; }
-          50% { transform: translateY(10px); opacity: 0; }
-          100% { transform: translateY(0); opacity: 1; }
+        @keyframes gfFloatY {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-7px); }
         }
-
-        .nav-item {
-          cursor: pointer;
+        @keyframes gfFloatYAlt {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(7px); }
         }
-        
-        .nav-item span {
-          display: inline-block;
+        @keyframes gfHeroReelGlide {
+          0% {
+            offset-distance: 0%;
+          }
+          100% {
+            offset-distance: 100%;
+          }
         }
-
-        .nav-item:hover span {
-          animation: textSlideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        .gf-hero-wheel {
+          animation: gfWheelSlow 18s linear infinite;
+          transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
-        @keyframes wheelSpin {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
+        .gf-hero-wheel.boosted {
+          animation-duration: 5s;
         }
-        .spin-wheel-anim {
-          animation: wheelSpin 14s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+        .gf-sat-a { animation: gfFloatY 5.2s ease-in-out infinite; }
+        .gf-sat-b { animation: gfFloatYAlt 5.8s ease-in-out infinite; }
+        .gf-sat-c { animation: gfFloatY 6.4s ease-in-out infinite 0.5s; }
+        .gf-reel-tile {
+          position: absolute;
+          top: 0;
+          left: 0;
+          offset-path: path('${HERO_RIBBON_PATH}');
+          offset-anchor: center;
+          offset-rotate: auto;
+          will-change: offset-distance;
+        }
+        .gf-reel-tile--moving {
+          animation: gfHeroReelGlide ${HERO_REEL_DURATION_SEC}s linear infinite both;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .gf-hero-wheel,
+          .gf-sat-a,
+          .gf-sat-b,
+          .gf-sat-c,
+          .gf-reel-tile--moving {
+            animation: none !important;
+          }
         }
       `}</style>
 
-      <div style={isMobile ? {
-        width: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center'
-      } : { ...styles.container, transform: `scale(${scale})` }}>
-        
-        {/* Navigation Bar */}
-        <div style={isMobile ? {
-          display: 'flex',
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          padding: '20px',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          boxSizing: 'border-box',
-          zIndex: 50,
-          backgroundColor: isMenuOpen ? '#ddebfb' : 'transparent'
-        } : styles.navBar}>
-          {/* Logo Group */}
+      {/* Sticky Fluid Header (preserved from W4A) */}
+      <header className="w-full sticky top-0 z-50 bg-[#ddebfb]/92 backdrop-blur-md border-b border-[#1D4ED8]/10">
+        <div className="gf-container h-[72px] flex items-center justify-between gap-4">
           <button
             type="button"
-            style={{ ...styles.logoGroup, background: 'transparent', border: 'none', padding: 0 }}
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' })}
             aria-label="Gamiflow — back to top"
+            className="inline-flex items-center gap-2.5 bg-transparent border-0 p-1 -ml-1 min-h-[44px] cursor-pointer text-[#1D4ED8]"
           >
             <svg width="24" height="22" viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M12 0L23.5 11L12 22L0.5 11L12 0Z" fill="#1D4ED8"/>
-              <path d="M12 5L18 11L12 17L6 11L12 5Z" fill="#ddebfb"/>
+              <path d="M12 0L23.5 11L12 22L0.5 11L12 0Z" fill="#1D4ED8" />
+              <path d="M12 5L18 11L12 17L6 11L12 5Z" fill="#ddebfb" />
               <circle cx="12" cy="11" r="2.5" fill="#1D4ED8" />
             </svg>
-            <span style={{ ...styles.logoText, color: '#1D4ED8' }}>Gamiflow</span>
+            <span className="font-bold text-[20px] tracking-[-0.02em] text-[#1D4ED8]">Gamiflow</span>
           </button>
 
-          {!isMobile && (
-            <nav aria-label="Primary navigation" style={styles.menuGroup}>
-              {[
-                { label: 'Preview', target: 'game-preview' },
-                { label: 'Experiences', target: 'experiences' },
-                { label: 'Use Cases', target: 'use-cases' },
-                { label: 'Features', target: 'bento-features' },
-                { label: 'How It Works', target: 'how-it-works' },
-                { label: 'Pricing', target: 'pricing' }
-              ].map((item, idx) => (
-                <a
-                  key={idx}
-                  href={`#${item.target}`}
-                  style={{ ...styles.menuItem, textDecoration: 'none' }}
-                  className="nav-item"
-                >
-                  <div style={{ ...styles.menuDot, backgroundColor: '#2563EB' }} aria-hidden="true"></div>
-                  <span style={{ ...styles.menuText, color: '#1D4ED8' }}>{item.label}</span>
-                </a>
-              ))}
-            </nav>
-          )}
+          {/* Desktop Navigation */}
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.target}
+                href={`#${item.target}`}
+                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#1D4ED8] hover:text-[#1E3A8A] no-underline whitespace-nowrap py-2 transition-colors"
+              >
+                <span className="w-1.5 h-1.5 rounded-[2px] bg-[#2563EB]" aria-hidden="true" />
+                <span>{item.label}</span>
+              </a>
+            ))}
+          </nav>
 
-          {isMobile ? (
-            <button
-              type="button"
-              aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={isMenuOpen}
-              style={{ cursor: 'pointer', padding: '8px', background: 'transparent', border: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
+          {/* Desktop Actions */}
+          <div className="hidden lg:flex items-center gap-4">
+            <a
+              href="https://app.gamiflow.com/auth/login"
+              className="text-[14px] font-semibold text-[#1D4ED8] hover:text-[#1E3A8A] no-underline whitespace-nowrap px-2 py-2"
             >
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <line x1="4" y1="12" x2="20" y2="12"></line>
-                <line x1="4" y1="6" x2="20" y2="6"></line>
-                <line x1="4" y1="18" x2="20" y2="18"></line>
-              </svg>
-            </button>
-          ) : (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-              <a
-                href="https://app.gamiflow.com/auth/login"
-                style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 600, fontSize: '14px', color: '#1D4ED8', cursor: 'pointer', textDecoration: 'none', whiteSpace: 'nowrap' }}
-              >
-                Log in
-              </a>
-              <a
-                href="#pricing"
-                style={{ ...styles.startProject, textDecoration: 'none' }}
-                className="nav-item"
-              >
-                <div style={{ ...styles.menuDot, backgroundColor: '#2563EB' }} aria-hidden="true"></div>
-                <span style={{ ...styles.startProjectText, color: '#1D4ED8' }}>Start Creating</span>
-                <div style={{ ...styles.menuDot, backgroundColor: '#2563EB' }} aria-hidden="true"></div>
-              </a>
-            </div>
-          )}
-
-          {/* Mobile Dropdown Menu */}
-          {isMobile && isMenuOpen && (
-            <div style={{
-              position: 'absolute',
-              top: '72px',
-              left: 0,
-              width: '100%',
-              backgroundColor: '#ddebfb',
-              display: 'flex',
-              flexDirection: 'column',
-              padding: '20px',
-              gap: '18px',
-              boxSizing: 'border-box',
-              borderBottom: '1px solid rgba(37, 99, 235, 0.15)',
-              boxShadow: '0 10px 15px -3px rgba(0,0,0,0.05)',
-              zIndex: 100
-            }}>
-              {[
-                { label: 'Experiences', target: 'experiences' },
-                { label: 'Use Cases', target: 'use-cases' },
-                { label: 'Features', target: 'bento-features' },
-                { label: 'How It Works', target: 'how-it-works' },
-                { label: 'Pricing', target: 'pricing' }
-              ].map((item, idx) => (
-                <a
-                  key={idx}
-                  href={`#${item.target}`}
-                  style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer', textDecoration: 'none' }}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  <div style={{ width: '6px', height: '6px', backgroundColor: '#2563EB', borderRadius: '50%' }} aria-hidden="true"></div>
-                  <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '17px', fontWeight: 500, color: '#1D4ED8' }}>{item.label}</span>
-                </a>
-              ))}
-              <a
-                href="https://app.gamiflow.com/auth/login"
-                onClick={() => setIsMenuOpen(false)}
-                style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none' }}
-              >
-                <div style={{ width: '6px', height: '6px', backgroundColor: '#2563EB', borderRadius: '50%' }} aria-hidden="true"></div>
-                <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '17px', fontWeight: 500, color: '#1D4ED8' }}>Log in</span>
-              </a>
-              <a
-                href="#pricing"
-                style={{ ...styles.startProject, alignSelf: 'flex-start', marginTop: '10px', textDecoration: 'none' }}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <span style={{ ...styles.startProjectText, color: '#1D4ED8' }}>Start Creating</span>
-              </a>
-            </div>
-          )}
-        </div>
-
-        {/* Hero Content */}
-        <div style={isMobile ? {
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          textAlign: 'center',
-          gap: '20px',
-          width: '100%',
-          paddingTop: '112px',
-          zIndex: 20
-        } : styles.heroContent}>
-          {/* Eyebrow Pill */}
-          <div style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '8px',
-            padding: '6px 14px',
-            backgroundColor: 'rgba(37, 99, 235, 0.08)',
-            border: '1px solid rgba(37, 99, 235, 0.2)',
-            borderRadius: '999px',
-            marginBottom: '-12px'
-          }}>
-            <div style={{ width: '6px', height: '6px', backgroundColor: '#2563EB', borderRadius: '50%' }}></div>
-            <span style={{
-              fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-              fontWeight: 600,
-              fontSize: '12px',
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
-              color: '#1D4ED8'
-            }}>
-              Playable Experiences Platform
-            </span>
-          </div>
-
-          <h1
-            style={isMobile ? {
-              fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-              fontWeight: 700,
-              fontSize: '42px',
-              lineHeight: '1.1',
-              color: '#1D4ED8',
-              margin: 0
-            } : styles.heroTitle}
-          >
-            Turn everyday interactions into playable experiences.
-          </h1>
-
-          <p
-            style={isMobile ? {
-              fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-              fontWeight: 500,
-              fontSize: '15px',
-              lineHeight: '1.5',
-              color: '#1E3A8A',
-              margin: 0
-            } : styles.heroSubtitle}
-          >
-            Create interactive mini-games that engage your audience, reward participation, and make every interaction more memorable. Whether you&apos;re a business, agency, or creator, Gamiflow turns engagement into play.
-          </p>
-
-          <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', alignItems: isMobile ? 'center' : 'center', gap: '16px' }}>
-            {/* Primary CTA */}
+              Log in
+            </a>
             <a
               href="#pricing"
-              className="animated-btn"
-              style={{ ...(isMobile ? { ...styles.ctaWrapper, marginTop: 0 } : styles.ctaWrapper), textDecoration: 'none' }}
+              className="inline-flex items-center justify-center rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[14px] font-semibold px-5 min-h-[42px] no-underline whitespace-nowrap transition-colors shadow-sm"
             >
-              <div style={styles.ctaIconCircle} aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M6 5L13 12L6 19" stroke="white" strokeWidth="2.5" strokeLinecap="square" strokeDasharray="4 5" />
-                  <path d="M13 5L20 12L13 19" stroke="white" strokeWidth="2.5" strokeLinecap="square" strokeDasharray="4 5" />
-                </svg>
-              </div>
-              <div style={styles.ctaTextPill}>
-                <span style={styles.ctaText}>Start Creating</span>
-              </div>
-            </a>
-
-            {/* Secondary CTA */}
-            <a
-              href="#experiences"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '14px 22px',
-                borderRadius: '100px',
-                border: '1.5px solid rgba(29, 78, 216, 0.35)',
-                cursor: 'pointer',
-                backgroundColor: 'transparent',
-                textDecoration: 'none'
-              }}
-            >
-              <span style={{
-                fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-                fontWeight: 600,
-                fontSize: '16px',
-                color: '#1D4ED8'
-              }}>
-                Explore Experiences →
-              </span>
+              Start Creating
             </a>
           </div>
 
-          {/* Supporting Microcopy */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', opacity: 0.9, marginTop: '-8px' }}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-              <polyline points="22 4 12 14.01 9 11.01" />
-            </svg>
-            <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '13px', fontWeight: 500, color: '#1E3A8A' }}>
-              No complicated development. No complex integrations. Just create, publish, and play.
-            </span>
-          </div>
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-primary-nav"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl bg-transparent border border-[#1D4ED8]/20 text-[#1D4ED8] cursor-pointer"
+          >
+            {isMenuOpen ? (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                <line x1="6" y1="6" x2="18" y2="18" />
+                <line x1="18" y1="6" x2="6" y2="18" />
+              </svg>
+            ) : (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="20" y2="7" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="17" x2="20" y2="17" />
+              </svg>
+            )}
+          </button>
         </div>
 
-        {/* Floating Game Curved Icons */}
-        {!isMobile && (
-          <motion.div style={styles.iconsContainer}
-            initial={{ y: 200, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        {/* Mobile Drawer */}
+        {isMenuOpen && (
+          <nav
+            id="mobile-primary-nav"
+            aria-label="Mobile navigation"
+            className="lg:hidden w-full bg-[#ddebfb] border-t border-[#1D4ED8]/15 shadow-lg"
           >
-            {curvedPositions.map((item, idx) => {
-              const N = curvedPositions.length;
-              const startIdx = idx + 1; 
-
-              const getSequence = (arr: any[], sIdx: number) => {
-                const seq = [];
-                for (let i = 0; i <= arr.length; i++) {
-                  seq.push(arr[(sIdx + i) % arr.length]);
-                }
-                return seq;
-              };
-
-              const xSeq = getSequence(curvedPositions.map(s => parseInt(s.left)), startIdx);
-              const ySeq = getSequence(curvedPositions.map(s => parseInt(s.top)), startIdx);
-              const rotateSeq = getSequence(curvedPositions.map(s => s.rotate), startIdx);
-
-              const segments = curvedPositions.map((p1, i) => {
-                if (i === N - 1) return 0.0001;
-                const p2 = curvedPositions[i + 1];
-                const dx = parseInt(p2.left) - parseInt(p1.left);
-                const dy = parseInt(p2.top) - parseInt(p1.top);
-                return Math.sqrt(dx * dx + dy * dy);
-              });
-              
-              const totalDistance = segments.reduce((sum, val) => sum + val, 0);
-              const segmentTimes = segments.map(d => d / totalDistance);
-
-              const times = [0];
-              let currentTime = 0;
-              for (let i = 0; i < N; i++) {
-                const currentSegmentIdx = (startIdx + i) % N;
-                currentTime += segmentTimes[currentSegmentIdx];
-                if (currentTime > 1) currentTime = 1;
-                times.push(currentTime);
-              }
-              times[times.length - 1] = 1;
-
-              const Icon = item.IconComponent;
-
-              return (
-                <motion.div key={idx} style={{
-                  position: 'absolute',
-                  left: 0,
-                  top: 0,
-                  width: '56px',
-                  height: '56px',
-                  backgroundColor: '#FFFFFF',
-                  borderRadius: '16px',
-                  boxShadow: '0 8px 24px rgba(37, 99, 235, 0.1)',
-                  border: '1px solid rgba(37, 99, 235, 0.15)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  zIndex: 10,
-                  opacity: 1
-                }}
-                animate={{ x: xSeq, y: ySeq, rotate: rotateSeq, opacity: 1 }}
-                transition={{ duration: 42, repeat: Infinity, ease: "linear", times: times }}
+            <div className="gf-container py-4 flex flex-col gap-1">
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.target}
+                  href={`#${item.target}`}
+                  onClick={() => setIsMenuOpen(false)}
+                  className="flex items-center gap-3 min-h-[44px] px-2 rounded-lg text-[16px] font-semibold text-[#1D4ED8] hover:bg-white/60 no-underline"
                 >
-                  <Icon />
-                </motion.div>
-              );
-            })}
-          </motion.div>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
+                  <span>{item.label}</span>
+                </a>
+              ))}
+              <a
+                href="https://app.gamiflow.com/auth/login"
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-center gap-3 min-h-[44px] px-2 rounded-lg text-[16px] font-semibold text-[#1D4ED8] hover:bg-white/60 no-underline"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
+                <span>Log in</span>
+              </a>
+              <div className="pt-2">
+                <a
+                  href="#pricing"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="inline-flex items-center justify-center rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[15px] font-semibold px-6 min-h-[46px] no-underline w-full sm:w-auto"
+                >
+                  Start Creating
+                </a>
+              </div>
+            </div>
+          </nav>
         )}
+      </header>
 
-        {/* Hero Interactive Smartphone Product Visualization */}
-        <motion.div style={isMobile ? {
-          width: '100%',
-          height: '500px',
-          backgroundColor: '#2563EB',
-          borderRadius: '24px',
-          overflow: 'hidden',
-          position: 'relative',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '20px',
-          boxSizing: 'border-box'
-        } : styles.heroImageContainer}
-          initial={{ y: 100, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      {/* Elevated Original Hero Composition (Fluid CSS, Zero Fixed-Canvas Scaling) */}
+      <section className="relative pt-10 pb-0 sm:pt-12 lg:pt-14 overflow-hidden">
+        {/* Restored Original 40747d2 Curved Moving Game-Icon Sequence (Desktop & Tablet) */}
+        <div
+          aria-hidden="true"
+          data-testid="hero-moving-reel"
+          className="pointer-events-none hidden md:block absolute bottom-0 left-1/2 -translate-x-1/2 w-[1440px] h-[640px] z-[5]"
         >
-          {/* Badge */}
-          <div style={isMobile ? {
-            display: 'flex',
-            flexDirection: 'row',
-            justifyContent: 'center',
-            alignItems: 'center',
-            padding: '6px 14px',
-            position: 'absolute',
-            right: '16px',
-            top: '16px',
-            backgroundColor: '#FEFFFE',
-            borderRadius: '999px',
-            zIndex: 30,
-            boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
-          } : styles.viewsBadge}>
-            <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#2563EB', marginRight: '6px' }} />
-            <span style={styles.viewsText}>Spin & Win • Live Game</span>
+          {/* Soft creative ribbon guide echoing the original sweeping S-curve */}
+          <svg
+            viewBox="0 0 1440 640"
+            fill="none"
+            className="absolute inset-0 w-full h-full overflow-visible"
+          >
+            <path
+              d={HERO_RIBBON_PATH}
+              stroke="#93C5FD"
+              strokeOpacity="0.28"
+              strokeWidth="44"
+              strokeLinecap="round"
+            />
+            <path
+              d={HERO_RIBBON_PATH}
+              stroke="#60A5FA"
+              strokeOpacity="0.45"
+              strokeWidth="2"
+              strokeDasharray="8 10"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          {/* Moving game tiles gliding at constant arc-length speed along the curved path */}
+          {HERO_REEL_SLOTS.map(({ slotIndex, item }) => {
+            const staticPercent = ((slotIndex + 0.5) / HERO_REEL_SLOT_COUNT) * 100;
+            const exactNegativeDelay = -((HERO_REEL_DURATION_SEC * slotIndex) / HERO_REEL_SLOT_COUNT);
+            return (
+              <div
+                key={`${item.id}-${slotIndex}`}
+                data-testid="hero-reel-tile"
+                data-slot-index={slotIndex}
+                data-game-id={item.id}
+                className={`gf-reel-tile w-[54px] h-[54px] rounded-[16px] bg-white border border-[#2563EB]/18 shadow-[0_10px_24px_-6px_rgba(37,99,235,0.22)] flex items-center justify-center overflow-hidden ${
+                  prefersReducedMotion ? '' : 'gf-reel-tile--moving'
+                }`}
+                style={{
+                  offsetDistance: `${staticPercent}%`,
+                  opacity: 1,
+                  ...(prefersReducedMotion
+                    ? {}
+                    : { animationDelay: `${exactNegativeDelay}s` }),
+                }}
+              >
+                <img
+                  src={item.artworkSrc}
+                  width={128}
+                  height={128}
+                  alt=""
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="gf-container relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] gap-10 lg:gap-6 items-end">
+          {/* Left Copy Column */}
+          <div className="relative z-20 flex flex-col items-start text-left max-w-[600px] lg:pb-28 xl:pb-32">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/65 border border-[#2563EB]/20 mb-5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
+              <span className="text-[11.5px] sm:text-[12px] font-bold uppercase tracking-[0.08em] text-[#1D4ED8]">
+                Playable Experiences Platform
+              </span>
+            </div>
+
+            <h1 className="m-0 font-extrabold text-[#1D4ED8] tracking-[-0.03em] leading-[1.06] text-[clamp(34px,4.8vw,58px)]">
+              Turn everyday interactions into{' '}
+              <span className="text-[#0F172A]">playable experiences.</span>
+            </h1>
+
+            <p className="mt-5 mb-0 text-[16px] sm:text-[17.5px] leading-[1.6] text-[#1E3A8A] max-w-[540px]">
+              Create interactive mini-games that engage your audience, reward participation, and make every interaction more memorable. Whether you&apos;re a business, agency, or creator, Gamiflow turns engagement into play.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3.5 w-full sm:w-auto">
+              {/* Signature pill-in-ring primary CTA recovered from original hero */}
+              <a
+                href="#pricing"
+                className="group inline-flex items-center gap-2 p-1.5 rounded-full border-[1.5px] border-[#2563EB] hover:border-[#1D4ED8] no-underline transition-colors w-full sm:w-auto justify-center"
+              >
+                <span
+                  aria-hidden="true"
+                  className="w-[46px] h-[46px] rounded-full bg-[#2563EB] group-hover:bg-[#1D4ED8] flex items-center justify-center shrink-0 transition-colors"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 5L13 12L6 19" stroke="white" strokeWidth="2.5" strokeLinecap="square" strokeDasharray="4 4" />
+                    <path d="M13 5L20 12L13 19" stroke="white" strokeWidth="2.5" strokeLinecap="square" strokeDasharray="4 4" />
+                  </svg>
+                </span>
+                <span className="h-[46px] px-7 rounded-full bg-[#2563EB] group-hover:bg-[#1D4ED8] text-white text-[16px] sm:text-[17px] font-bold flex items-center justify-center whitespace-nowrap transition-colors flex-1 sm:flex-initial">
+                  Start Creating
+                </span>
+              </a>
+
+              <a
+                href="#game-preview"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white/80 hover:bg-white border border-[#1D4ED8]/30 text-[#1D4ED8] text-[15.5px] font-semibold px-6 min-h-[54px] no-underline transition-colors w-full sm:w-auto whitespace-nowrap"
+              >
+                <span>Explore Experiences →</span>
+              </a>
+            </div>
+
+            <div className="mt-5 flex items-center gap-2 text-[13px] sm:text-[13.5px] font-medium text-[#1E3A8A] max-w-[490px]">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+              <span>No complicated development. No complex integrations. Just create, publish, and play.</span>
+            </div>
           </div>
 
-          {/* Smartphone Frame */}
-          <div style={{
-            width: isMobile ? '280px' : '320px',
-            height: isMobile ? '440px' : '560px',
-            backgroundColor: '#0F172A',
-            borderRadius: '40px',
-            padding: '12px',
-            boxShadow: '0 25px 60px rgba(0,0,0,0.3)',
-            display: 'flex',
-            flexDirection: 'column',
-            position: 'relative',
-            border: '3px solid #334154',
-            zIndex: 16
-          }}>
-            {/* Phone Notch */}
-            <div style={{
-              position: 'absolute',
-              top: '12px',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              width: '90px',
-              height: '18px',
-              backgroundColor: '#0F172A',
-              borderBottomLeftRadius: '12px',
-              borderBottomRightRadius: '12px',
-              zIndex: 30
-            }} />
-
-            {/* Phone Screen */}
-            <div style={{
-              flex: 1,
-              backgroundColor: '#ddebfb',
-              borderRadius: '28px',
-              overflow: 'hidden',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              padding: '24px 16px 16px 16px',
-              position: 'relative'
-            }}>
-              {/* Header inside phone */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '12px', marginTop: '10px' }}>
-                <svg width="16" height="14" viewBox="0 0 24 22" fill="none">
-                  <path d="M12 0L23.5 11L12 22L0.5 11L12 0Z" fill="#2563EB"/>
-                </svg>
-                <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '13px', fontWeight: 700, color: '#1E3A8A' }}>Gamiflow Brand</span>
-              </div>
-
-              <h4 style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '20px', color: '#1E3A8A', margin: '0 0 4px 0', textAlign: 'center' }}>
-                Spin the Wheel!
-              </h4>
-              <p style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '10px', color: '#1E3A8A', opacity: 0.8, margin: '0 0 16px 0', textAlign: 'center' }}>
-                Tap Spin below to reveal your prize
-              </p>
-
-              {/* Realistic Spinning Wheel */}
-              <div style={{ position: 'relative', width: '180px', height: '180px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <div style={{
-                  position: 'absolute',
-                  top: '-8px',
-                  zIndex: 25,
-                  width: '0',
-                  height: '0',
-                  borderLeft: '9px solid transparent',
-                  borderRight: '9px solid transparent',
-                  borderTop: '16px solid #EF4444'
-                }} />
-
-                <div className="spin-wheel-anim" style={{
-                  width: '170px',
-                  height: '170px',
-                  borderRadius: '50%',
-                  boxShadow: '0 8px 24px rgba(37, 99, 235, 0.25)',
-                  border: '6px solid #FEFEFE',
-                  background: 'conic-gradient(#2563EB 0% 16.6%, #60A5FA 16.6% 33.3%, #38BDF8 33.3% 50%, #818CF8 50% 66.6%, #C084FC 66.6% 83.3%, #1D4ED8 83.3% 100%)',
-                  position: 'relative'
-                }}>
-                  <div style={{
-                    position: 'absolute',
-                    top: '50%',
-                    left: '50%',
-                    transform: 'translate(-50%, -50%)',
-                    width: '42px',
-                    height: '42px',
-                    borderRadius: '50%',
-                    backgroundColor: '#FEFEFE',
-                    boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontWeight: 700,
-                    fontSize: '11px',
-                    color: '#1D4ED8'
-                  }}>
-                    WIN
-                  </div>
+          {/* Right Signature Showcase Stage — Royal-Blue Arch + Phone + Non-Obstructing Floating Cards */}
+          <div className="relative z-10 flex flex-col items-center justify-end w-full pt-4 lg:pt-2">
+            {/* Desktop/Tablet Orbiting Satellite Cards — Positioned strictly OUTSIDE phone screen */}
+            <div className="relative w-full max-w-[580px] flex justify-center">
+              {/* Left Top Floating Card: Reward Unlocked */}
+              <div
+                className="gf-sat-a hidden sm:flex items-center gap-2.5 absolute left-0 lg:-left-12 xl:-left-16 top-[56px] z-20 bg-white rounded-2xl px-3.5 py-2.5 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.18)] border border-[#BFDBFE]/80"
+              >
+                <div className="w-9 h-9 rounded-xl bg-[#2563EB] text-white flex items-center justify-center shrink-0">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" aria-hidden="true">
+                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                    <circle cx="7" cy="7" r="1.5" fill="currentColor" />
+                  </svg>
+                </div>
+                <div className="leading-tight">
+                  <div className="text-[11.5px] font-extrabold text-[#1D4ED8] whitespace-nowrap">10% OFF UNLOCKED</div>
+                  <div className="text-[10.5px] font-semibold text-[#475569] whitespace-nowrap">Instant Reward</div>
                 </div>
               </div>
 
-              {/* Spin Now Button */}
-              <div style={{
-                marginTop: 'auto',
-                width: '100%',
-                padding: '10px 0',
-                backgroundColor: '#1D4ED8',
-                borderRadius: '999px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: '0 6px 16px rgba(37, 99, 235, 0.3)',
-                cursor: 'pointer'
-              }}>
-                <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '13px', fontWeight: 700, color: '#FFFFFF' }}>
-                  Spin Now 🎯
-                </span>
+              {/* Left Bottom Floating Card: Scratch Card Mini Mechanic (Gamiflow Blue System) */}
+              <a
+                href="#game-preview"
+                className="gf-sat-c hidden sm:flex items-center gap-2.5 absolute left-1 lg:-left-12 xl:-left-14 bottom-[36px] z-20 bg-white rounded-2xl p-2.5 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.18)] border border-[#BFDBFE]/80 no-underline transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+              >
+                <div className="w-11 h-9 rounded-lg bg-gradient-to-br from-[#1D4ED8] to-[#3B82F6] relative overflow-hidden flex items-center justify-center shrink-0">
+                  <div className="absolute right-0 top-0 bottom-0 w-5 bg-gradient-to-br from-[#CBD5E1] to-[#E2E8F0] skew-x-[-10deg] translate-x-1 border-l border-white" />
+                  <span className="text-[#FDE68A] text-[13px] relative -left-2" aria-hidden="true">★</span>
+                </div>
+                <div className="leading-tight pr-1">
+                  <div className="text-[11.5px] font-bold text-[#0F172A] whitespace-nowrap">Scratch Card</div>
+                  <div className="text-[10px] font-semibold text-[#475569] whitespace-nowrap">Instant reveal</div>
+                </div>
+              </a>
+
+              {/* Right Top Floating Card: Scan & Play QR */}
+              <div
+                className="gf-sat-b hidden sm:flex flex-col items-center gap-1.5 absolute right-0 lg:-right-2 top-[92px] z-20 bg-white rounded-2xl p-3 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.18)] border border-[#BFDBFE]/80"
+              >
+                <div className="w-12 h-12 rounded-xl bg-[#EFF6FF] flex items-center justify-center">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="1.9" aria-hidden="true">
+                    <rect x="2" y="2" width="8" height="8" rx="1.5" />
+                    <rect x="14" y="2" width="8" height="8" rx="1.5" />
+                    <rect x="2" y="14" width="8" height="8" rx="1.5" />
+                    <rect x="14" y="14" width="3.5" height="3.5" fill="#2563EB" stroke="none" />
+                    <rect x="18.5" y="18.5" width="3.5" height="3.5" fill="#2563EB" stroke="none" />
+                    <rect x="18.5" y="14" width="3.5" height="3.5" fill="#93C5FD" stroke="none" />
+                  </svg>
+                </div>
+                <span className="text-[10.5px] font-bold text-[#1D4ED8] whitespace-nowrap">Scan &amp; Play</span>
               </div>
+
+              {/* Right Bottom Floating Card: Tap Reaction Target Badge */}
+              <a
+                href="#game-preview"
+                className="gf-sat-a hidden sm:flex items-center gap-2.5 absolute right-1 lg:-right-5 bottom-[54px] z-20 bg-white rounded-2xl px-3 py-2.5 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.18)] border border-[#BFDBFE]/80 no-underline transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+              >
+                <div className="w-9 h-9 rounded-full bg-[#EFF6FF] border border-[#93C5FD] flex items-center justify-center shrink-0">
+                  <div className="w-5 h-5 rounded-full bg-[#2563EB] flex items-center justify-center">
+                    <div className="w-2 h-2 rounded-full bg-white" />
+                  </div>
+                </div>
+                <div className="leading-tight">
+                  <div className="text-[11.5px] font-bold text-[#0F172A] whitespace-nowrap">Tap Reaction</div>
+                  <div className="text-[10px] font-semibold text-[#475569] whitespace-nowrap">10s skill game</div>
+                </div>
+              </a>
+
+              {/* Signature Tall Royal-Blue Showcase Backdrop Frame */}
+              <motion.div
+                initial={prefersReducedMotion ? false : { y: 26, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                className="relative w-full max-w-[356px] sm:max-w-[388px] rounded-t-[36px] bg-gradient-to-b from-[#2563EB] to-[#1D4ED8] pt-8 px-6 sm:px-7 pb-0 flex flex-col items-center shadow-[0_-12px_40px_-18px_rgba(37,99,235,0.45)]"
+              >
+                {/* Live preview indicator neatly above the phone bezel (never overlaps notch!) */}
+                <a
+                  href="#game-preview"
+                  className="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[12px] font-bold text-[#1D4ED8] shadow-sm no-underline hover:bg-[#EFF6FF] transition-colors"
+                >
+                  <span className="w-2 h-2 rounded-full bg-[#16A34A]" aria-hidden="true" />
+                  <span>Spin &amp; Win · Preview</span>
+                </a>
+
+                {/* Smartphone Frame — 100% Unobstructed Screen */}
+                <a
+                  href="#game-preview"
+                  onMouseEnter={() => setWheelBoost(true)}
+                  onMouseLeave={() => setWheelBoost(false)}
+                  onFocus={() => setWheelBoost(true)}
+                  onBlur={() => setWheelBoost(false)}
+                  aria-label="Explore interactive Spin Wheel demo below"
+                  className="group block w-full max-w-[286px] rounded-t-[36px] bg-[#0F172A] pt-3 px-3 pb-0 border-x-[3px] border-t-[3px] border-[#334155] shadow-[0_24px_60px_rgba(15,23,42,0.38)] no-underline"
+                >
+                  {/* Speaker notch */}
+                  <div className="mx-auto w-[76px] h-[14px] rounded-b-xl bg-[#0F172A] relative z-10 -mb-2.5 flex items-center justify-center">
+                    <span className="w-8 h-1 rounded-full bg-[#334155]" />
+                  </div>
+
+                  {/* Clean Bright Phone Screen */}
+                  <div className="rounded-t-[26px] bg-gradient-to-b from-[#EFF6FF] to-[#ddebfb] px-5 pt-7 pb-6 flex flex-col items-center">
+                    <div className="inline-flex items-center gap-1.5 mb-2">
+                      <svg width="14" height="12" viewBox="0 0 24 22" fill="none" aria-hidden="true">
+                        <path d="M12 0L23.5 11L12 22L0.5 11L12 0Z" fill="#2563EB" />
+                      </svg>
+                      <span className="text-[11.5px] font-bold text-[#1E3A8A]">Gamiflow Brand</span>
+                    </div>
+
+                    <div className="text-[19px] font-extrabold text-[#0F172A] tracking-[-0.02em] text-center leading-tight">
+                      Spin the Wheel!
+                    </div>
+                    <div className="text-[11px] font-medium text-[#334155] text-center mt-1 mb-5">
+                      Tap below to explore live demos
+                    </div>
+
+                    {/* Crisp CSS/SVG Wheel (Zero Heavy Engine) */}
+                    <div className="relative w-[176px] h-[176px] flex items-center justify-center mb-6">
+                      {/* Pointer pin */}
+                      <div
+                        aria-hidden="true"
+                        className="absolute -top-2 z-20 w-0 h-0 border-l-[9px] border-r-[9px] border-t-[16px] border-l-transparent border-r-transparent border-t-[#1D4ED8] drop-shadow-sm"
+                      />
+                      <div
+                        className={`gf-hero-wheel w-[166px] h-[166px] rounded-full border-[6px] border-white shadow-[0_10px_28px_rgba(37,99,235,0.28)] relative ${
+                          wheelBoost ? 'boosted' : ''
+                        }`}
+                        style={{
+                          background:
+                            'conic-gradient(#1D4ED8 0% 16.66%, #60A5FA 16.66% 33.33%, #2563EB 33.33% 50%, #93C5FD 50% 66.66%, #3B82F6 66.66% 83.33%, #BFDBFE 83.33% 100%)',
+                        }}
+                      >
+                        <div className="absolute inset-0 rounded-full border border-[#1D4ED8]/15" />
+                      </div>
+                      {/* Static center WIN hub */}
+                      <div className="absolute w-[44px] h-[44px] rounded-full bg-white shadow-[0_4px_12px_rgba(15,23,42,0.18)] border-2 border-[#DBEAFE] flex items-center justify-center text-[10.5px] font-extrabold tracking-wide text-[#1D4ED8]">
+                        WIN
+                      </div>
+                    </div>
+
+                    {/* Phone CTA */}
+                    <span className="w-full py-2.5 rounded-full bg-[#1D4ED8] group-hover:bg-[#1E40AF] text-white text-[13px] font-bold text-center shadow-[0_6px_16px_rgba(29,78,216,0.32)] transition-colors">
+                      Try Live Demo →
+                    </span>
+                  </div>
+                </a>
+              </motion.div>
+            </div>
+
+            {/* Mobile-only compact game-icon ribbon (lightweight, zero overflow, artwork-ready) */}
+            <div
+              aria-hidden="true"
+              className="sm:hidden w-full bg-[#1D4ED8] px-4 py-3.5 border-t border-white/15 flex items-center justify-center gap-2.5 flex-wrap"
+            >
+              {HERO_REEL_ITEMS.slice(0, 6).map((item) => (
+                <div
+                  key={item.id}
+                  className="w-10 h-10 rounded-xl bg-white/95 shadow-sm flex items-center justify-center overflow-hidden"
+                >
+                  <img
+                    src={item.artworkSrc}
+                    width={128}
+                    height={128}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              ))}
             </div>
           </div>
-
-          {/* Floating Card 1: 10% OFF Coupon Card */}
-          {!isMobile && (
-            <motion.div 
-              style={{
-                position: 'absolute',
-                left: '-40px',
-                top: '180px',
-                backgroundColor: '#FFFFFF',
-                borderRadius: '16px',
-                padding: '14px 18px',
-                boxShadow: '0 16px 36px rgba(0,0,0,0.15)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '12px',
-                zIndex: 22,
-                border: '1px solid rgba(37, 99, 235, 0.15)'
-              }}
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-            >
-              <div style={{
-                width: '40px',
-                height: '40px',
-                borderRadius: '10px',
-                backgroundColor: '#2563EB',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#FFFFFF'
-              }}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '14px', fontWeight: 800, color: '#1D4ED8' }}>10% OFF UNLOCKED</span>
-                <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '11px', color: '#475569', fontWeight: 600 }}>Code: REWARD-10</span>
-              </div>
-            </motion.div>
-          )}
-
-          {/* Floating Card 2: QR Code Scan Card */}
-          {!isMobile && (
-            <motion.div 
-              style={{
-                position: 'absolute',
-                right: '-30px',
-                top: '320px',
-                backgroundColor: '#FFFFFF',
-                borderRadius: '16px',
-                padding: '12px',
-                boxShadow: '0 16px 36px rgba(0,0,0,0.15)',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: '8px',
-                zIndex: 22,
-                border: '1px solid rgba(37, 99, 235, 0.15)'
-              }}
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-            >
-              <div style={{ width: '64px', height: '64px', backgroundColor: '#EFF6FF', borderRadius: '8px', padding: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="1.8">
-                  <rect x="2" y="2" width="8" height="8" rx="1" />
-                  <rect x="14" y="2" width="8" height="8" rx="1" />
-                  <rect x="2" y="14" width="8" height="8" rx="1" />
-                  <rect x="14" y="14" width="4" height="4" />
-                  <rect x="18" y="18" width="4" height="4" />
-                </svg>
-              </div>
-              <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '10px', fontWeight: 700, color: '#1D4ED8' }}>Scan & Play</span>
-            </motion.div>
-          )}
-
-          {/* Floating Card 3: Email Notification Card */}
-          {!isMobile && (
-            <motion.div 
-              style={{
-                position: 'absolute',
-                left: '-20px',
-                bottom: '40px',
-                backgroundColor: '#FFFFFF',
-                borderRadius: '16px',
-                padding: '10px 16px',
-                boxShadow: '0 16px 36px rgba(0,0,0,0.15)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px',
-                zIndex: 22,
-                border: '1px solid rgba(37, 99, 235, 0.15)'
-              }}
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-            >
-              <div style={{
-                width: '32px',
-                height: '32px',
-                borderRadius: '50%',
-                backgroundColor: '#EFF6FF',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#1D4ED8'
-              }}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '12px', fontWeight: 700, color: '#1E283B' }}>Your reward is ready!</span>
-                <span style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '10px', color: '#1D4ED8', fontWeight: 600 }}>Sent to customer inbox</span>
-              </div>
-            </motion.div>
-          )}
-
-        </motion.div>
-
-      </div>
+        </div>
+      </section>
     </div>
   );
 };
-
-const styles = {
-  fullWidthWrapper: {
-    width: '100%',
-    height: '100vh',
-    backgroundColor: '#ddebfb',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    overflow: 'hidden',
-  },
-  container: {
-    width: '1440px',
-    height: '805px',
-    position: 'relative',
-    transformOrigin: 'center center',
-    flexShrink: 0, 
-  },
-  navBar: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    position: 'absolute',
-    width: '100%',
-    height: '24px',
-    top: '30px',
-    left: '0px',
-    zIndex: 20,
-  },
-  logoGroup: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: '8px',
-    cursor: 'pointer'
-  },
-  logoText: {
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 700,
-    fontSize: '21px',
-    letterSpacing: '-0.02em',
-    color: '#1D4ED8',
-  },
-  menuGroup: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: '24px',
-    position: 'absolute',
-    left: '50%',
-    transform: 'translateX(-50%)'
-  },
-  menuItem: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: '8px',
-    cursor: 'pointer',
-    transition: 'opacity 0.2s',
-    whiteSpace: 'nowrap'
-  },
-  menuDot: {
-    width: '6px',
-    height: '6px',
-    backgroundColor: '#2563EB',
-    borderRadius: '1px',
-    flexShrink: 0,
-  },
-  menuText: {
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 500,
-    fontSize: '14px',
-    color: '#1E3A8A',
-    whiteSpace: 'nowrap',
-  },
-  startProject: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: '8px',
-    cursor: 'pointer',
-    transition: 'opacity 0.2s',
-    whiteSpace: 'nowrap',
-  },
-  startProjectText: {
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 600,
-    fontSize: '14px',
-    color: '#1D4ED8',
-    whiteSpace: 'nowrap',
-  },
-  heroContent: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'flex-start',
-    gap: '22px',
-    position: 'absolute',
-    width: '660px',
-    left: '0px',
-    top: '115px',
-    zIndex: 20
-  },
-  heroTitle: {
-    width: '660px',
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontStyle: 'normal',
-    fontWeight: 700,
-    fontSize: '52px',
-    lineHeight: '60px',
-    letterSpacing: '-0.02em',
-    color: '#1D4ED8',
-    margin: 0,
-  },
-  heroSubtitle: {
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 400,
-    fontSize: '16.5px',
-    lineHeight: '1.55',
-    color: '#1E3A8A',
-    margin: 0,
-    maxWidth: '580px'
-  },
-  ctaWrapper: {
-    boxSizing: 'border-box',
-    display: 'inline-flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: '6px',
-    gap: '8px',
-    border: '1.5px solid #2563EB',
-    borderRadius: '100px',
-    marginTop: '6px',
-    cursor: 'pointer'
-  },
-  ctaIconCircle: {
-    width: '54px',
-    height: '54px',
-    backgroundColor: '#2563EB',
-    borderRadius: '50%',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center'
-  },
-  ctaTextPill: {
-    height: '54px',
-    padding: '0 32px',
-    backgroundColor: '#2563EB',
-    borderRadius: '100px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center'
-  },
-  ctaText: {
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 700,
-    fontSize: '20px',
-    color: '#FEFFFE',
-    letterSpacing: '0.01em',
-    whiteSpace: 'nowrap'
-  },
-  iconsContainer: {
-    position: 'absolute',
-    width: '1600px',
-    height: '805px',
-    left: '-80px',
-    top: '0px',
-    pointerEvents: 'none'
-  },
-  heroImageContainer: {
-    position: 'absolute',
-    width: '480px',
-    height: '660px',
-    right: '0px',
-    bottom: '0px',
-    backgroundColor: '#2563EB',
-    borderRadius: '40px 40px 0px 0px',
-    zIndex: 15,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center'
-  },
-  viewsBadge: {
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: '8px 18px',
-    position: 'absolute',
-    right: '24px',
-    top: '24px',
-    backgroundColor: '#FEFFFE',
-    borderRadius: '999px',
-    zIndex: 25,
-    boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
-  },
-  viewsText: {
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 600,
-    fontSize: '13px',
-    color: '#1D4ED8',
-  }
-} satisfies Record<string, React.CSSProperties>;
 
 export default Header;
