@@ -28,7 +28,7 @@ test('W8A Catalog Integrity: preserves all 38 selectable formats and 38 card + 3
   }
 })
 
-test('W8A 6 Flagships: shared runtime chunks, strict connect-src none CSP, zero fetch/API, and >=2 switchable looks', () => {
+test('W8B 15 Showcase Formats & Reproducibility: shared chunks, pinned App SHA, clean loader, CSP connect-src none', () => {
   const expectedIds = [
     'tap-reaction',
     'catch-drop',
@@ -36,22 +36,49 @@ test('W8A 6 Flagships: shared runtime chunks, strict connect-src none CSP, zero 
     'lane-dash',
     'spin-wheel',
     'scratch-card',
+    'mystery-box',
+    'perfect-stack',
+    'match-matrix',
+    'flip-match',
+    'guess-word',
+    'product-finder',
+    'poll-battle',
+    'swipe-it',
+    'advent-calendar',
   ] as const
 
+  assert.equal(expectedIds.length, 15)
   assert.deepEqual(
     PLAYABLE_DEMO_LIST.map((d) => d.demoId),
     [...expectedIds]
   )
 
+  const playableCatalogItems = GAME_CATALOG.filter((item) => Boolean(item.playableDemoId))
+  assert.equal(playableCatalogItems.length, 15, 'Exactly 15 GAME_CATALOG items must be playable')
+
+  // Verify zero hardcoded worktree paths inside preview isolation & ts loaders
+  const isolationLoaderSrc = fs.readFileSync(
+    path.join(SITE_ROOT, 'demos', 'preview-isolation-loader.cjs'),
+    'utf8'
+  )
+  const tsLoaderSrc = fs.readFileSync(path.join(SITE_ROOT, 'demos', 'ts-loader.cjs'), 'utf8')
+  assert.equal(/\.worktrees/i.test(isolationLoaderSrc), false, 'preview-isolation-loader must not hardcode worktrees')
+  assert.equal(/C:\/gamiflow/i.test(isolationLoaderSrc), false, 'preview-isolation-loader must not hardcode local App paths')
+  assert.equal(/C:\/gamiflow/i.test(tsLoaderSrc), false, 'ts-loader must not hardcode local App paths')
+
   const manifestPath = path.join(SITE_ROOT, 'public', 'demos', 'manifest.json')
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
 
   assert.equal(manifest.architecture, 'shared-runtime-multi-entry')
+  assert.match(manifest.pinnedAppCommit ?? '', /^[0-9a-f]{40}$/, 'Manifest must record pinned 40-char App SHA')
+  assert.equal(manifest.appCommit, manifest.pinnedAppCommit, 'Built App commit must equal pinnedAppCommit')
+  assert.equal(manifest.appSourceClean, true, 'App source tree must be clean at demo build time')
   assert.ok(manifest.csp.includes("connect-src 'none'"), 'Manifest CSP must enforce connect-src none')
   assert.equal(manifest.staticSafetyCheck.passed, true)
   assert.ok(manifest.staticSafetyCheck.checked.includes('Live fetch() call'))
   assert.ok(manifest.staticSafetyCheck.checked.includes('App public API path'))
   assert.ok(manifest.verifiedPlatformAssets.packs.includes('stridelab-footwear@v1'))
+  assert.ok(manifest.verifiedDefaultAssets?.packs.includes('v1/perfect-stack'))
 
   // Shared vendor & engage-runtime chunks exist once on disk
   const sharedKeys = Object.keys(manifest.sharedChunks)
@@ -66,6 +93,14 @@ test('W8A 6 Flagships: shared runtime chunks, strict connect-src none CSP, zero 
       demo.presets.some((p) => p.presetId === 'clean_default'),
       `${id} must include Clean Default preset`
     )
+    // Preview-only StrideLab must explicitly carry previewOnly: true whenever listed
+    for (const preset of demo.presets) {
+      if (preset.presetId === 'stridelab-footwear') {
+        assert.equal(preset.previewOnly, true, `${id} stridelab-footwear must be marked previewOnly: true`)
+      } else {
+        assert.notEqual(preset.previewOnly, true, `${id} ${preset.presetId} must not be marked previewOnly`)
+      }
+    }
 
     const built = manifest.demos[id]
     assert.ok(built, `Missing built manifest entry for ${id}`)

@@ -1,17 +1,30 @@
 /**
  * Build-time TypeScript AST isolation loader strictly for static Website demo bundles.
  *
- * Keeps `TapReactionGame.tsx`, `BrandQuizGame.tsx`, and `EngageClaimView.tsx`
- * 100% unmodified in App (`c328a561`) while guaranteeing zero `fetch()` calls
- * and zero `/api/public/engage/...` strings enter static website demo chunks.
+ * Keeps live participant components 100% unmodified in App while guaranteeing
+ * zero `fetch()` calls and zero `/api/public/engage/...` strings enter static
+ * website demo chunks. Resolves TypeScript from the configured App root.
  */
-const ts = require('C:/gamiflow/.worktrees/app-w8a-r1-preview/node_modules/typescript');
+const path = require('node:path');
+
+let cachedTs = null;
+function resolveTypeScript(loaderCtx) {
+  if (cachedTs) return cachedTs;
+  const opts = typeof loaderCtx.getOptions === 'function' ? loaderCtx.getOptions() : {};
+  const appRoot = opts.appRoot || process.env.GAMIFLOW_APP_DIR;
+  if (!appRoot) {
+    throw new Error('preview-isolation-loader requires loader option appRoot or GAMIFLOW_APP_DIR');
+  }
+  cachedTs = require(path.join(path.resolve(appRoot), 'node_modules/typescript'));
+  return cachedTs;
+}
 
 module.exports = function previewIsolationLoader(source) {
   if (!source.includes('/api/public/engage/') && !source.includes('fetch(') && !/\bfetch\s*\(/.test(source)) {
     return source;
   }
 
+  const ts = resolveTypeScript(this);
   const sf = ts.createSourceFile(this.resourcePath, source, ts.ScriptTarget.Latest, true);
   const edits = [];
 

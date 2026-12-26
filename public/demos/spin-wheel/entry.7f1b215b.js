@@ -1,1 +1,0 @@
-"use strict";(globalThis.webpackChunkgami_web=globalThis.webpackChunkgami_web||[]).push([[457],{4133:(e,a,s)=>{(0,s(5230).D)({demoId:"spin-wheel",catalogId:"spin_wheel"})}},e=>{e.O(0,[229,593,648],(()=>(4133,e(e.s=4133)))),e.O()}]);

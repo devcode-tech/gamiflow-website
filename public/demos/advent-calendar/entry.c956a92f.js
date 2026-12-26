@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkgami_web=globalThis.webpackChunkgami_web||[]).push([[912],{7403:(a,e,d)=>{(0,d(9383).D)({demoId:"advent-calendar",catalogId:"advent_calendar"})}},a=>{a.O(0,[229,593,648],(()=>(7403,a(a.s=7403)))),a.O()}]);

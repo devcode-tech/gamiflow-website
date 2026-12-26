@@ -1,1 +1,0 @@
-"use strict";(globalThis.webpackChunkgami_web=globalThis.webpackChunkgami_web||[]).push([[442],{5850:(a,c,s)=>{(0,s(5230).D)({demoId:"scratch-card",catalogId:"scratch_card"})}},a=>{a.O(0,[229,593,648],(()=>(5850,a(a.s=5850)))),a.O()}]);

@@ -8,12 +8,43 @@ import { pathToFileURL } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const SITE_ROOT = path.resolve(import.meta.dirname, '..');
-const DEFAULT_APP_DIR = 'C:/gamiflow/.worktrees/app-w8a-r1-preview';
-const APP_ROOT = path.resolve(
-  process.env.GAMIFLOW_APP_DIR ||
-    (fs.existsSync(DEFAULT_APP_DIR) ? DEFAULT_APP_DIR : 'C:/gamiflow/app')
-);
+
+// Pinned clean committed App W8B preview-only source revision (never build from a dirty or stale tree)
+const PINNED_APP_COMMIT = 'a37bc1af83cf4e677e44b1b79ee63f356ed0bc54';
+
+const configuredAppDir = process.env.GAMIFLOW_APP_DIR?.trim();
+if (!configuredAppDir) {
+  throw new Error(
+    `GAMIFLOW_APP_DIR is required for reproducible demo builds.\n` +
+      `Set GAMIFLOW_APP_DIR to a clean App checkout pinned at ${PINNED_APP_COMMIT} (branch feat/w8b-preview-15-formats).`
+  );
+}
+const APP_ROOT = path.resolve(configuredAppDir);
+if (!fs.existsSync(APP_ROOT)) {
+  throw new Error(`Configured GAMIFLOW_APP_DIR does not exist: ${APP_ROOT}`);
+}
 const OUT_ROOT = path.join(SITE_ROOT, 'public', 'demos');
+
+const actualCommit = execFileSync('git', ['-C', APP_ROOT, 'rev-parse', 'HEAD'], {
+  encoding: 'utf8',
+}).trim();
+const appBranch = execFileSync('git', ['-C', APP_ROOT, 'rev-parse', '--abbrev-ref', 'HEAD'], {
+  encoding: 'utf8',
+}).trim();
+const appDirty = execFileSync('git', ['-C', APP_ROOT, 'status', '--porcelain'], {
+  encoding: 'utf8',
+}).trim();
+
+if (actualCommit !== PINNED_APP_COMMIT) {
+  throw new Error(
+    `App source revision mismatch in ${APP_ROOT}: got ${actualCommit}, expected pinned ${PINNED_APP_COMMIT}. Refusing to build silently from an unpinned revision.`
+  );
+}
+if (appDirty.length > 0) {
+  throw new Error(
+    `Configured App checkout ${APP_ROOT} has uncommitted changes:\n${appDirty}\nCommit or clean App changes before generating demo bundles.`
+  );
+}
 
 const webpackModule = require(path.join(APP_ROOT, 'node_modules/next/dist/compiled/webpack/webpack.js'));
 webpackModule.init();
@@ -27,9 +58,7 @@ try {
   lightningcss = null;
 }
 
-const actualCommit = execFileSync('git', ['-C', APP_ROOT, 'rev-parse', '--short', 'HEAD'], {
-  encoding: 'utf8',
-}).trim();
+const actualCommitShort = actualCommit.slice(0, 8);
 
 const DEMO_CSP = [
   "default-src 'self'",
@@ -99,9 +128,81 @@ const DEMOS = [
     foreground: '#3B1E32',
     entry: path.join(SITE_ROOT, 'demos/entries/scratch-card.tsx'),
   },
+  {
+    id: 'mystery-box',
+    catalogId: 'mystery_box',
+    title: 'Forno Viva Keepsake Coffret — Mystery Box | Gamiflow',
+    background: '#231210',
+    foreground: '#FEF2F2',
+    entry: path.join(SITE_ROOT, 'demos/entries/mystery-box.tsx'),
+  },
+  {
+    id: 'perfect-stack',
+    catalogId: 'arcade:stack',
+    title: 'Perfect Stack — Arcade Timing | Gamiflow',
+    background: '#1C120D',
+    foreground: '#FEF3C7',
+    entry: path.join(SITE_ROOT, 'demos/entries/perfect-stack.tsx'),
+  },
+  {
+    id: 'match-matrix',
+    catalogId: 'match_matrix',
+    title: 'Match Matrix — Gem Puzzle | Gamiflow',
+    background: '#FDF6F5',
+    foreground: '#3B1E32',
+    entry: path.join(SITE_ROOT, 'demos/entries/match-matrix.tsx'),
+  },
+  {
+    id: 'flip-match',
+    catalogId: 'arcade:flip',
+    title: 'Flip Match — Memory Pair Game | Gamiflow',
+    background: '#1C120D',
+    foreground: '#FEF3C7',
+    entry: path.join(SITE_ROOT, 'demos/entries/flip-match.tsx'),
+  },
+  {
+    id: 'guess-word',
+    catalogId: 'guess_word',
+    title: 'Guess Word — 5-Letter Challenge | Gamiflow',
+    background: '#1C120D',
+    foreground: '#FEF3C7',
+    entry: path.join(SITE_ROOT, 'demos/entries/guess-word.tsx'),
+  },
+  {
+    id: 'product-finder',
+    catalogId: 'product_finder',
+    title: 'Product Finder — Guided Matchmaker | Gamiflow',
+    background: '#FDF6F5',
+    foreground: '#3B1E32',
+    entry: path.join(SITE_ROOT, 'demos/entries/product-finder.tsx'),
+  },
+  {
+    id: 'poll-battle',
+    catalogId: 'poll_battle',
+    title: 'Poll & Battle — Community Voting | Gamiflow',
+    background: '#231210',
+    foreground: '#FEF2F2',
+    entry: path.join(SITE_ROOT, 'demos/entries/poll-battle.tsx'),
+  },
+  {
+    id: 'swipe-it',
+    catalogId: 'swipe_it',
+    title: 'Swipe It — Preference Card Deck | Gamiflow',
+    background: '#FDF6F5',
+    foreground: '#3B1E32',
+    entry: path.join(SITE_ROOT, 'demos/entries/swipe-it.tsx'),
+  },
+  {
+    id: 'advent-calendar',
+    catalogId: 'advent_calendar',
+    title: 'Advent Calendar — Daily Door Unlocks | Gamiflow',
+    background: '#1C120D',
+    foreground: '#FEF3C7',
+    entry: path.join(SITE_ROOT, 'demos/entries/advent-calendar.tsx'),
+  },
 ];
 
-// 1. Copy & SHA-256 verify lock-registered assets for the 6 flagship demos
+// 1. Copy & SHA-256 verify lock-registered assets for the 15 showcase demos
 const REQUIRED_LOCK_PACKS = [
   'roast-and-bloom-cafe@v1',
   'forno-viva-pizzeria@v1',
@@ -138,6 +239,34 @@ for (const packKey of REQUIRED_LOCK_PACKS) {
   }
 }
 
+const REQUIRED_DEFAULT_PACKS = ['v1/catch-drop', 'v1/lane-dash', 'v1/perfect-stack'];
+const defaultLockPath = path.join(APP_ROOT, 'src/features/engage/games/arcade/default-art-lock.json');
+const defaultLock = JSON.parse(fs.readFileSync(defaultLockPath, 'utf8'));
+const copiedDefaultAssets = {};
+
+for (const defaultKey of REQUIRED_DEFAULT_PACKS) {
+  const pack = defaultLock.packs[defaultKey];
+  if (!pack) {
+    throw new Error(`Missing required default pack "${defaultKey}" in ${defaultLockPath}`);
+  }
+  for (const [entryKey, entry] of Object.entries(pack.entries)) {
+    const relPublicPath = entry.publicPath.replace(/^\/+/, '');
+    const srcFile = path.join(APP_ROOT, 'public', relPublicPath);
+    const dstFile = path.join(SITE_ROOT, 'public', relPublicPath);
+    if (!fs.existsSync(srcFile)) {
+      throw new Error(`Missing default art asset on disk: ${srcFile} (${defaultKey}/${entryKey})`);
+    }
+    const buf = fs.readFileSync(srcFile);
+    const digest = crypto.createHash('sha256').update(buf).digest('hex');
+    if (digest !== entry.sha256) {
+      throw new Error(`SHA-256 mismatch for default ${defaultKey}/${entryKey}: got ${digest}, expected ${entry.sha256}`);
+    }
+    fs.mkdirSync(path.dirname(dstFile), { recursive: true });
+    fs.writeFileSync(dstFile, buf);
+    copiedDefaultAssets[entry.publicPath] = { bytes: buf.length, sha256: digest };
+  }
+}
+
 function measureFile(filePath) {
   const buf = fs.readFileSync(filePath);
   return {
@@ -170,7 +299,7 @@ for (const demo of DEMOS) {
   entryMap[demo.id] = demo.entry;
 }
 
-console.log(`Building 6 shared-runtime preview-only flagship demos from ${APP_ROOT} @ ${actualCommit}...`);
+console.log(`Building ${DEMOS.length} shared-runtime preview-only showcase demos from ${APP_ROOT} (${appBranch} @ ${actualCommitShort})...`);
 
 const statsJson = await new Promise((resolve, reject) => {
   const compiler = webpack({
@@ -194,8 +323,7 @@ const statsJson = await new Promise((resolve, reject) => {
         './PastelHitAMoleGame$': path.join(SITE_ROOT, 'demos/adapters/PastelHitAMoleGame.tsx'),
         './transport$': path.join(SITE_ROOT, 'demos/adapters/player-transport.stub.ts'),
         '../transport$': path.join(SITE_ROOT, 'demos/adapters/player-transport.stub.ts'),
-        // Stub non-W8A arcade stages & luck renderers so shared ArcadeGame & LuckPreviewGame stay ultra-lean
-        './PerfectStackStage$': nullStageStub,
+        // Stub non-W8B arcade stages, luck renderers & sibling standalone stages so shared chunks stay ultra-lean
         './SweetSpotStage$': nullStageStub,
         './BridgeBuilderStage$': nullStageStub,
         './RhythmRingStage$': nullStageStub,
@@ -203,17 +331,18 @@ const statsJson = await new Promise((resolve, reject) => {
         './StopClockStage$': nullStageStub,
         './JetGlideStage$': nullStageStub,
         './BalloonPopStage$': nullStageStub,
-        './FlipMatchStage$': nullStageStub,
-        './SortDashStage$': nullStageStub,
         './PastelDropCatchGame$': nullStageStub,
         './PastelHitTheTargetGame$': nullStageStub,
         './MemoryMatchGame$': nullStageStub,
         './MoreGameField$': nullStageStub,
         './SlotMachineRenderer$': nullStageStub,
-        './MysteryBoxRenderer$': nullStageStub,
         './RollDiceRenderer$': nullStageStub,
         './SpinBottleRenderer$': nullStageStub,
         './LuckyNumberRenderer$': nullStageStub,
+        './ScoreSliceSkillGame$': nullStageStub,
+        './BounceBattleStage$': nullStageStub,
+        './TapItStage$': nullStageStub,
+        './SlidingPuzzleStage$': nullStageStub,
         // Authoritative App workspace aliases
         '@': path.join(APP_ROOT, 'src'),
         ...coreAliases,
@@ -231,9 +360,11 @@ const statsJson = await new Promise((resolve, reject) => {
           use: [
             {
               loader: path.join(SITE_ROOT, 'demos/ts-loader.cjs'),
+              options: { appRoot: APP_ROOT },
             },
             {
               loader: path.join(SITE_ROOT, 'demos/preview-isolation-loader.cjs'),
+              options: { appRoot: APP_ROOT },
             },
           ],
         },
@@ -402,7 +533,11 @@ for (const jsFile of allJsFiles) {
 sharedAssetsMap[sharedCssRel] = measureFile(path.join(OUT_ROOT, sharedCssRel));
 
 const manifest = {
+  pinnedAppCommit: PINNED_APP_COMMIT,
   appCommit: actualCommit,
+  appCommitShort: actualCommitShort,
+  appBranch,
+  appSourceClean: true,
   builtAt: new Date().toISOString(),
   csp: DEMO_CSP,
   architecture: 'shared-runtime-multi-entry',
@@ -412,6 +547,11 @@ const manifest = {
     packs: REQUIRED_LOCK_PACKS,
     fileCount: Object.keys(copiedAssets).length,
     totalBytes: Object.values(copiedAssets).reduce((sum, a) => sum + a.bytes, 0),
+  },
+  verifiedDefaultAssets: {
+    packs: REQUIRED_DEFAULT_PACKS,
+    fileCount: Object.keys(copiedDefaultAssets).length,
+    totalBytes: Object.values(copiedDefaultAssets).reduce((sum, a) => sum + a.bytes, 0),
   },
   staticSafetyCheck: {
     passed: true,
@@ -474,4 +614,4 @@ for (const demo of DEMOS) {
 }
 
 fs.writeFileSync(path.join(OUT_ROOT, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
-console.log('\nShared-runtime W8A-R1 preview-only demo build complete:\n' + JSON.stringify(manifest, null, 2));
+console.log(`\nShared-runtime W8B preview-only demo build complete (${DEMOS.length} demos from ${actualCommitShort}):\n` + JSON.stringify(manifest, null, 2));

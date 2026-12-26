@@ -176,13 +176,14 @@ export function GameShowcaseModal({
             <div
               role="group"
               aria-label="Switch playable demo"
-              className="inline-flex items-center bg-[#F1F5F9] rounded-full p-0.5 gap-0.5 overflow-x-auto max-w-full"
+              className="min-w-0 flex-1 inline-flex items-center bg-[#F1F5F9] rounded-full p-0.5 gap-0.5 overflow-x-auto"
             >
               {PLAYABLE_DEMO_LIST.map((demo) => {
                 const selected = demo.demoId === activeDemo.demoId;
                 return (
                   <button
                     key={demo.demoId}
+                    ref={selected ? (el) => { el?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } : undefined}
                     type="button"
                     aria-pressed={selected}
                     data-testid={`switch-demo-${demo.demoId}`}
@@ -351,6 +352,16 @@ export function GameShowcaseModal({
                           Full Pack
                         </span>
                       )}
+                      {preset.previewOnly && (
+                        <span
+                          data-testid={`preset-preview-only-${preset.presetId}`}
+                          className={`text-[9.5px] px-1.5 py-0.2 rounded-full font-semibold ${
+                            isSelected ? 'bg-amber-300 text-[#0F172A]' : 'bg-[#FEF3C7] text-[#92400E]'
+                          }`}
+                        >
+                          Preview-Only
+                        </span>
+                      )}
                     </button>
                   );
                 })}
@@ -435,6 +446,11 @@ export function GameShowcaseModal({
                           ? 'Brand Shell'
                           : 'Clean Default'}
                     </span>
+                    {activePreset?.previewOnly && (
+                      <span className="inline-flex items-center rounded-full bg-[#FEF3C7] text-[#92400E] px-2 py-0.5 text-[10.5px] font-bold">
+                        Preview-Only Theme
+                      </span>
+                    )}
                   </div>
 
                   <h3 className="mt-3 mb-1.5 text-[19px] font-extrabold text-[#0F172A] tracking-[-0.02em]">

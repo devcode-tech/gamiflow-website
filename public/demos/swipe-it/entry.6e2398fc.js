@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkgami_web=globalThis.webpackChunkgami_web||[]).push([[987],{9232:(i,a,e)=>{(0,e(9383).D)({demoId:"swipe-it",catalogId:"swipe_it"})}},i=>{i.O(0,[229,593,648],(()=>(9232,i(i.s=9232)))),i.O()}]);

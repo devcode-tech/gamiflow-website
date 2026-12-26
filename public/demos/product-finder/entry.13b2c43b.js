@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkgami_web=globalThis.webpackChunkgami_web||[]).push([[133],{4226:(a,e,d)=>{(0,d(9383).D)({demoId:"product-finder",catalogId:"product_finder"})}},a=>{a.O(0,[229,593,648],(()=>(4226,a(a.s=4226)))),a.O()}]);

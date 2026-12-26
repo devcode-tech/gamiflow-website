@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkgami_web=globalThis.webpackChunkgami_web||[]).push([[886],{2641:(a,e,i)=>{(0,i(9383).D)({demoId:"flip-match",catalogId:"arcade:flip"})}},a=>{a.O(0,[229,593,648],(()=>(2641,a(a.s=2641)))),a.O()}]);

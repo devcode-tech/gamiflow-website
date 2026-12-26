@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkgami_web=globalThis.webpackChunkgami_web||[]).push([[638],{7633:(a,c,e)=>{(0,e(9383).D)({demoId:"catch-drop",catalogId:"arcade:catch"})}},a=>{a.O(0,[229,593,648],(()=>(7633,a(a.s=7633)))),a.O()}]);

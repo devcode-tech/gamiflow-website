@@ -1,1 +1,0 @@
-"use strict";(globalThis.webpackChunkgami_web=globalThis.webpackChunkgami_web||[]).push([[726],{8102:(a,e,i)=>{(0,i(5230).D)({demoId:"tap-reaction",catalogId:"tap_reaction"})}},a=>{a.O(0,[229,593,648],(()=>(8102,a(a.s=8102)))),a.O()}]);

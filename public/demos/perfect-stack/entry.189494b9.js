@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkgami_web=globalThis.webpackChunkgami_web||[]).push([[177],{694:(a,e,c)=>{(0,c(9383).D)({demoId:"perfect-stack",catalogId:"arcade:stack"})}},a=>{a.O(0,[229,593,648],(()=>(694,a(a.s=694)))),a.O()}]);

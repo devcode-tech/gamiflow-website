@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkgami_web=globalThis.webpackChunkgami_web||[]).push([[336],{8723:(a,h,i)=>{(0,i(9383).D)({demoId:"match-matrix",catalogId:"match_matrix"})}},a=>{a.O(0,[229,593,648],(()=>(8723,a(a.s=8723)))),a.O()}]);

@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkgami_web=globalThis.webpackChunkgami_web||[]).push([[15],{6340:(l,a,b)=>{(0,b(9383).D)({demoId:"poll-battle",catalogId:"poll_battle"})}},l=>{l.O(0,[229,593,648],(()=>(6340,l(l.s=6340)))),l.O()}]);

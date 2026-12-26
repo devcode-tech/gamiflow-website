@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkgami_web=globalThis.webpackChunkgami_web||[]).push([[711],{6076:(s,a,e)=>{(0,e(9383).D)({demoId:"guess-word",catalogId:"guess_word"})}},s=>{s.O(0,[229,593,648],(()=>(6076,s(s.s=6076)))),s.O()}]);

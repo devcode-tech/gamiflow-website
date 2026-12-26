@@ -90,14 +90,19 @@ export function StaticDemoView({
                     aria-pressed={selected}
                     data-testid={`preset-btn-${preset.presetId}`}
                     onClick={() => setPresetId(preset.presetId)}
-                    className="rounded-full px-2.5 h-7 text-[11px] font-bold border cursor-pointer transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1 rounded-full px-2.5 h-7 text-[11px] font-bold border cursor-pointer transition-colors whitespace-nowrap"
                     style={{
                       borderColor: selected ? theme.accent : theme.border,
                       backgroundColor: selected ? theme.accent : 'transparent',
                       color: selected ? '#FFFFFF' : theme.pageText,
                     }}
                   >
-                    {preset.shortLabel}
+                    <span>{preset.shortLabel}</span>
+                    {preset.previewOnly && (
+                      <span className="rounded-full bg-amber-400/25 px-1.5 text-[9px] font-bold">
+                        Preview-Only
+                      </span>
+                    )}
                   </button>
                 );
               })}

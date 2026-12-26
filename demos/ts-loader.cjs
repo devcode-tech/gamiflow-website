@@ -1,7 +1,19 @@
 const path = require('node:path');
-const ts = require(path.resolve('C:/gamiflow/app/node_modules/typescript'));
+
+let cachedTs = null;
+function resolveTypeScript(loaderCtx) {
+  if (cachedTs) return cachedTs;
+  const opts = typeof loaderCtx.getOptions === 'function' ? loaderCtx.getOptions() : {};
+  const appRoot = opts.appRoot || process.env.GAMIFLOW_APP_DIR;
+  if (!appRoot) {
+    throw new Error('ts-loader requires loader option appRoot or GAMIFLOW_APP_DIR');
+  }
+  cachedTs = require(path.join(path.resolve(appRoot), 'node_modules/typescript'));
+  return cachedTs;
+}
 
 module.exports = function tsTranspileLoader(source) {
+  const ts = resolveTypeScript(this);
   const result = ts.transpileModule(source, {
     fileName: this.resourcePath,
     compilerOptions: {
