@@ -9,9 +9,11 @@ import UseCasesGrowlio from '@/components/templates/smm-agency-landing-page-grow
 import PricingGrowlio from '@/components/templates/smm-agency-landing-page-growlio/Pricing Growlio';
 import FAQGrowlio from '@/components/templates/smm-agency-landing-page-growlio/FAQ Growlio';
 import FooterGrowlio from '@/components/templates/smm-agency-landing-page-growlio/Footer Growlio';
-import { loadInitialPricingSnapshot } from '@/lib/pricing-snapshot';
+import { loadAuthoritativePricingForPage } from '@/lib/pricing-loader';
 
-export const revalidate = 60;
+// W7: Event-driven on-demand revalidation via POST /api/revalidate/pricing
+// with mandatory 1-hour fallback ISR revalidation interval.
+export const revalidate = 3600;
 
 const STRUCTURED_DATA = {
   '@context': 'https://schema.org',
@@ -60,7 +62,7 @@ const STRUCTURED_DATA = {
 };
 
 export default async function Home() {
-  const initialSnapshot = await loadInitialPricingSnapshot();
+  const pricingState = await loadAuthoritativePricingForPage();
 
   return (
     <div className="min-h-screen overflow-x-clip">
@@ -77,7 +79,7 @@ export default async function Home() {
         <WhyChooseUsGrowlio />
         <OurProcessGrowlio />
         <UseCasesGrowlio />
-        <PricingGrowlio initialSnapshot={initialSnapshot} />
+        <PricingGrowlio pricingState={pricingState} />
         <FAQGrowlio />
       </main>
       <FooterGrowlio />

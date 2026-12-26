@@ -1,30 +1,29 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   computePlanAnnualDiscountPercent,
   computeSnapshotDiscountLabel,
-  fetchPricingSnapshot,
   formatAnalyticsCadence,
   formatCollectionLabel,
   formatMinorAmount,
   formatPlanLimit,
   formatStorageLimit,
-  getConfiguredPricingFeedUrl,
   getPlanHighlightBullets,
   isPlanRecommended,
   isValidWebsiteCtaHref,
   snapshotHasAnnualBilling,
   snapshotHasMonthlyBilling,
   type ApprovedPlanSnapshotItem,
+  type LoadedPricingState,
   type PricingSnapshot,
 } from '@/lib/pricing-snapshot';
 
 export interface PricingProps {
-  /** Optional static JSON feed URL override; defaults to NEXT_PUBLIC_PRICING_SNAPSHOT_URL. */
-  feedUrl?: string;
-  /** Optional initial validated snapshot. */
+  /** Authoritative server-rendered pricing state loaded during ISR regeneration (W7). */
+  pricingState?: LoadedPricingState;
+  /** Optional legacy prop retained for isolated tests/stories only. */
   initialSnapshot?: PricingSnapshot | null;
 }
 
@@ -226,6 +225,11 @@ const PlanCard = ({
   return (
     <article
       data-testid={`pricing-card-${plan.planKey}`}
+      data-plan-version={String(plan.planVersion)}
+      data-monthly-minor={plan.monthlyAmountMinor === null ? 'null' : String(plan.monthlyAmountMinor)}
+      data-annual-minor={plan.annualAmountMinor === null ? 'null' : String(plan.annualAmountMinor)}
+      data-offer-group={plan.offerGroup ?? 'recurring'}
+      data-recommended={recommended ? 'true' : 'false'}
       className={`relative flex flex-col rounded-[24px] bg-white p-7 sm:p-8 transition-shadow ${
         recommended
           ? 'border-2 border-[#2563EB] shadow-[0_18px_44px_rgba(37,99,235,0.14)]'
@@ -310,37 +314,20 @@ const PlanCard = ({
   );
 };
 
-const Pricing = ({ feedUrl, initialSnapshot = null }: PricingProps) => {
+const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
   const prefersReducedMotion = useReducedMotion();
-  const resolvedFeedUrl = (feedUrl ?? getConfiguredPricingFeedUrl()).trim();
-  const [activeSnapshot, setActiveSnapshot] = useState<PricingSnapshot | null>(initialSnapshot);
 
-  useEffect(() => {
-    if (!resolvedFeedUrl) return;
-    let cancelled = false;
-    const controller = new AbortController();
-
-    const loadSnapshot = async () => {
-      const result = await fetchPricingSnapshot(resolvedFeedUrl, controller.signal);
-      if (cancelled || !result.ok) return;
-      setActiveSnapshot((prev) => {
-        if (!prev) return result.snapshot;
-        if (prev.snapshotVersion === result.snapshot.snapshotVersion) return prev;
-        // Ignore stale cached snapshots older than the snapshot already displayed.
-        if (Date.parse(result.snapshot.publishedAt) < Date.parse(prev.publishedAt)) {
-          return prev;
-        }
-        return result.snapshot;
-      });
-    };
-
-    void loadSnapshot();
-
-    return () => {
-      cancelled = true;
-      controller.abort();
-    };
-  }, [resolvedFeedUrl]);
+  // W7: Strictly server-rendered snapshot. Zero mount-time browser pricing fetches.
+  const activeSnapshot = pricingState ? pricingState.snapshot : initialSnapshot;
+  const resolvedState = pricingState
+    ? pricingState.state
+    : activeSnapshot
+      ? activeSnapshot.plans.length > 0
+        ? 'live'
+        : 'empty'
+      : 'uninitialized';
+  const resolvedSequence = pricingState?.sequence ?? null;
+  const resolvedSha256 = pricingState?.snapshotSha256 ?? null;
 
   const plans = activeSnapshot?.plans ?? [];
   const hasPlans = plans.length > 0;
@@ -377,7 +364,14 @@ const Pricing = ({ feedUrl, initialSnapshot = null }: PricingProps) => {
         : billingCycle;
 
   return (
-    <section id="pricing" className="w-full bg-[#ddebfb] gf-section overflow-x-clip">
+    <section
+      id="pricing"
+      data-pricing-state={resolvedState}
+      data-pricing-version={activeSnapshot?.snapshotVersion ?? ''}
+      data-pricing-sequence={resolvedSequence !== null ? String(resolvedSequence) : ''}
+      data-pricing-sha256={resolvedSha256 ?? ''}
+      className="w-full bg-[#ddebfb] gf-section overflow-x-clip"
+    >
       <div className="gf-container max-w-[1200px] flex flex-col items-center">
         <div className="inline-flex items-center gap-2 mb-3">
           <span className="w-2 h-2 rounded-[2px] bg-[#2563EB]" aria-hidden="true" />
@@ -605,7 +599,8 @@ const Pricing = ({ feedUrl, initialSnapshot = null }: PricingProps) => {
                 className="mt-6 mb-0 text-[12px] text-[#64748B] text-center max-w-[680px]"
                 data-testid="pricing-snapshot-meta"
               >
-                Published {activeSnapshot.publishedAt.slice(0, 10)} · Version{' '}
+                Published {activeSnapshot.publishedAt.slice(0, 10)}
+                {resolvedSequence !== null ? ` · Rev #${resolvedSequence}` : ''} · Version{' '}
                 <code>{activeSnapshot.snapshotVersion}</code> · Plans are provisioned via workspace onboarding or verified AppSumo license redemption.
               </p>
             ) : null}

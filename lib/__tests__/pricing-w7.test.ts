@@ -1,0 +1,458 @@
+import assert from 'node:assert/strict'
+import { randomUUID } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import test from 'node:test'
+import {
+  PRICING_POINTER_PATH,
+  PRICING_SNAPSHOT_PREFIX,
+  buildPricingSnapshotPathname,
+  validatePricingPointer,
+  validatePricingSnapshot,
+  type PricingEnvironment,
+  type PricingPointerV1,
+  type PricingSnapshot,
+} from '../pricing-snapshot'
+import type { PrivatePricingBlobStore } from '../pricing-blob-client'
+import {
+  PricingSnapshotLoadError,
+  computeSha256Hex,
+  loadPricingFromStore,
+} from '../pricing-loader'
+import {
+  createPricingRevalidationHandler,
+  signPricingRevalidationPayload,
+} from '../pricing-revalidation'
+
+const TEST_SECRET = 'site-w7-test-hmac-secret-minimum-32-chars-8888'
+
+class InMemorySharedPrivateBlobStore implements PrivatePricingBlobStore {
+  blobs = new Map<string, { text: string; etag: string }>()
+  cachedBlobs = new Map<string, { text: string; etag: string }>()
+  etagCounter = 0
+  readHistory: Array<{ pathname: string; useCache: boolean }> = []
+  simulateReadError: string | null = null
+
+  putDirect(pathname: string, text: string) {
+    const etag = `"etag-${++this.etagCounter}"`
+    this.blobs.set(pathname, { text, etag })
+    this.cachedBlobs.set(pathname, { text, etag })
+    return etag
+  }
+
+  async getText(pathname: string, options: { useCache: boolean; maxBytes: number }) {
+    this.readHistory.push({ pathname, useCache: options.useCache })
+    if (this.simulateReadError) {
+      throw new Error(this.simulateReadError)
+    }
+    const source = options.useCache ? this.cachedBlobs : this.blobs
+    const entry = source.get(pathname)
+    if (!entry) return null
+    if (Buffer.byteLength(entry.text, 'utf8') > options.maxBytes) {
+      throw new Error(`Blob ${pathname} exceeds ${options.maxBytes} bytes`)
+    }
+    return { text: entry.text, etag: entry.etag }
+  }
+
+  async hasAnySnapshots() {
+    for (const key of this.blobs.keys()) {
+      if (key.startsWith(PRICING_SNAPSHOT_PREFIX)) return true
+    }
+    return false
+  }
+
+  async putExclusive(pathname: string, body: string) {
+    if (this.blobs.has(pathname)) return 'exists' as const
+    this.putDirect(pathname, body)
+    return 'created' as const
+  }
+
+  async putConditional(pathname: string, body: string, expectedEtag: string | null) {
+    const existing = this.blobs.get(pathname)
+    const currentEtag = existing?.etag ?? null
+    if (expectedEtag !== currentEtag) {
+      return { ok: false as const, conflict: true as const }
+    }
+    const etag = this.putDirect(pathname, body)
+    return { ok: true as const, etag }
+  }
+}
+
+function makeSnapshot(plansOverride?: PricingSnapshot['plans']): PricingSnapshot {
+  return {
+    schemaVersion: 1,
+    snapshotVersion: randomUUID(),
+    publishedAt: '2026-12-26T12:00:00.000Z',
+    plans: plansOverride ?? [
+      {
+        planKey: 'starter',
+        planName: 'Starter',
+        planDescription: 'Launch branded interactive campaigns.',
+        planVersion: 2,
+        currency: 'USD',
+        monthlyAmountMinor: 2900,
+        annualAmountMinor: 27600,
+        monthlyViews: 10000,
+        monthlyPlays: 4000,
+        activeCampaigns: 3,
+        teamSeats: 2,
+        activeWebhooks: 1,
+        analyticsCadence: 'daily',
+        removeBranding: false,
+        customRewardEmail: true,
+        customSender: false,
+        customMediaEnabled: true,
+        storageBytesLimit: 104857600,
+        websiteEmbedEnabled: true,
+        websiteOriginsLimit: 1,
+        catalogCollections: ['core', 'pastel_skill'],
+        offerGroup: 'recurring',
+        displayOrder: 0,
+      },
+      {
+        planKey: 'growth',
+        planName: 'Growth',
+        planDescription: 'Scale high-conversion playable experiences.',
+        planVersion: 4,
+        currency: 'USD',
+        monthlyAmountMinor: 7900,
+        annualAmountMinor: 75600,
+        monthlyViews: 50000,
+        monthlyPlays: 20000,
+        activeCampaigns: 'unlimited',
+        teamSeats: 5,
+        activeWebhooks: 5,
+        analyticsCadence: 'real_time',
+        removeBranding: true,
+        customRewardEmail: true,
+        customSender: true,
+        customMediaEnabled: true,
+        storageBytesLimit: 1073741824,
+        websiteEmbedEnabled: true,
+        websiteOriginsLimit: 5,
+        catalogCollections: ['core', 'pastel_skill', 'pastel_luck', 'interactive'],
+        offerGroup: 'recurring',
+        recommended: true,
+        featured: true,
+        badgeText: 'Most popular',
+        displayOrder: 1,
+      },
+    ],
+  }
+}
+
+function seedStore(
+  store: InMemorySharedPrivateBlobStore,
+  snapshot: PricingSnapshot,
+  options?: { sequence?: number; environment?: PricingEnvironment; kind?: 'publish' | 'rollback' }
+) {
+  const body = JSON.stringify(snapshot)
+  const sha256 = computeSha256Hex(body)
+  const pathname = buildPricingSnapshotPathname(snapshot.snapshotVersion)
+  store.putDirect(pathname, body)
+  const pointer: PricingPointerV1 = {
+    schemaVersion: 1,
+    sequence: options?.sequence ?? 1,
+    snapshotVersion: snapshot.snapshotVersion,
+    snapshotPathname: pathname,
+    snapshotSha256: sha256,
+    publishedAt: snapshot.publishedAt,
+    kind: options?.kind ?? 'publish',
+    environment: options?.environment ?? 'qa',
+  }
+  store.putDirect(PRICING_POINTER_PATH, JSON.stringify(pointer))
+  return { pointer, sha256, pathname, body }
+}
+
+function buildSignedRevalidationInput(
+  pointer: PricingPointerV1,
+  options?: {
+    secret?: string
+    timestampMs?: number
+    nonce?: string
+    sequenceOverride?: number
+    snapshotVersionOverride?: string
+    environmentOverride?: PricingEnvironment
+    clientIp?: string
+  }
+) {
+  const timestamp = String(options?.timestampMs ?? Date.now())
+  const nonce = options?.nonce ?? randomUUID()
+  const rawBody = JSON.stringify({
+    eventId: randomUUID(),
+    operationId: randomUUID(),
+    snapshotVersion: options?.snapshotVersionOverride ?? pointer.snapshotVersion,
+    sequence: options?.sequenceOverride ?? pointer.sequence,
+    publishedAt: pointer.publishedAt,
+    kind: pointer.kind,
+    environment: options?.environmentOverride ?? pointer.environment,
+  })
+  const signature = signPricingRevalidationPayload(
+    options?.secret ?? TEST_SECRET,
+    timestamp,
+    nonce,
+    rawBody
+  )
+  return {
+    rawBody,
+    headers: {
+      timestamp,
+      nonce,
+      signature,
+      clientIp: options?.clientIp ?? '203.0.113.10',
+    },
+  }
+}
+
+test('distinguishes genuinely uninitialized store from missing pointer after previous publication', async () => {
+  const store = new InMemorySharedPrivateBlobStore()
+  const uninit = await loadPricingFromStore(store, 'qa')
+  assert.equal(uninit.state, 'uninitialized')
+  assert.equal(uninit.snapshot, null)
+  assert.equal(uninit.sequence, null)
+  // Pointer read MUST always bypass cache (useCache: false)
+  assert.equal(store.readHistory[0]?.pathname, PRICING_POINTER_PATH)
+  assert.equal(store.readHistory[0]?.useCache, false)
+
+  // Now place a historical snapshot without current.json -> MUST THROW to preserve last-known-good ISR cache!
+  const snap = makeSnapshot()
+  store.putDirect(buildPricingSnapshotPathname(snap.snapshotVersion), JSON.stringify(snap))
+  await assert.rejects(
+    loadPricingFromStore(store, 'qa'),
+    (err: unknown) =>
+      err instanceof PricingSnapshotLoadError &&
+      err.code === 'PRICING_POINTER_MISSING_AFTER_PUBLISH'
+  )
+})
+
+test('loads verified snapshot, supports empty rollback state, and falls back to uncached read on stale snapshot cache', async () => {
+  const store = new InMemorySharedPrivateBlobStore()
+  const snap = makeSnapshot()
+  const seeded = seedStore(store, snap, { sequence: 3, environment: 'qa' })
+
+  // Simulate stale/corrupt cached snapshot while authoritative private blob is intact
+  store.cachedBlobs.set(seeded.pathname, { text: '{"corrupt":true}', etag: '"stale-cache"' })
+
+  const loaded = await loadPricingFromStore(store, 'qa')
+  assert.equal(loaded.state, 'live')
+  assert.equal(loaded.sequence, 3)
+  assert.equal(loaded.snapshotSha256, seeded.sha256)
+  assert.equal(loaded.snapshot?.plans.length, 2)
+
+  // Verify empty rollback snapshot renders 'empty' state cleanly
+  const emptySnap = makeSnapshot([])
+  seedStore(store, emptySnap, { sequence: 4, environment: 'qa', kind: 'rollback' })
+  const loadedEmpty = await loadPricingFromStore(store, 'qa')
+  assert.equal(loadedEmpty.state, 'empty')
+  assert.equal(loadedEmpty.sequence, 4)
+  assert.deepEqual(loadedEmpty.snapshot?.plans, [])
+})
+
+test('throws PricingSnapshotLoadError on SHA-256 mismatch, environment mismatch, corrupt JSON, or outage to preserve last-known-good cache', async () => {
+  const store = new InMemorySharedPrivateBlobStore()
+  const snap = makeSnapshot()
+  const seeded = seedStore(store, snap, { sequence: 1, environment: 'qa' })
+
+  // Environment isolation: QA pointer rejected by production website
+  await assert.rejects(
+    loadPricingFromStore(store, 'production'),
+    (err: unknown) =>
+      err instanceof PricingSnapshotLoadError && err.code === 'PRICING_POINTER_ENV_MISMATCH'
+  )
+
+  // Tampered snapshot fails SHA-256 integrity verification
+  const tampered = JSON.stringify({ ...snap, plans: [] })
+  store.putDirect(seeded.pathname, tampered)
+  await assert.rejects(
+    loadPricingFromStore(store, 'qa'),
+    (err: unknown) =>
+      err instanceof PricingSnapshotLoadError && err.code === 'PRICING_SNAPSHOT_SHA_MISMATCH'
+  )
+
+  // Storage outage throws PRICING_STORAGE_UNAVAILABLE
+  store.simulateReadError = 'Blob upstream 503'
+  await assert.rejects(
+    loadPricingFromStore(store, 'qa'),
+    (err: unknown) =>
+      err instanceof PricingSnapshotLoadError && err.code === 'PRICING_STORAGE_UNAVAILABLE'
+  )
+})
+
+test('revalidation enforces durable cross-instance replay protection and durable cross-instance rate limits across cold starts', async () => {
+  const sharedStore = new InMemorySharedPrivateBlobStore()
+  const snap = makeSnapshot()
+  const { pointer } = seedStore(sharedStore, snap, { sequence: 2, environment: 'qa' })
+
+  let nowMs = Date.parse('2026-12-26T12:05:00.000Z')
+  let revalidateCountA = 0
+  let revalidateCountB = 0
+
+  // Two completely separate serverless instances (fresh memory, simulating cold starts / scaling)
+  const instanceA = createPricingRevalidationHandler({
+    store: sharedStore,
+    environment: 'qa',
+    revalidateSecret: TEST_SECRET,
+    revalidatePricingCache: () => {
+      revalidateCountA += 1
+    },
+    now: () => nowMs,
+  })
+  const instanceB = createPricingRevalidationHandler({
+    store: sharedStore,
+    environment: 'qa',
+    revalidateSecret: TEST_SECRET,
+    revalidatePricingCache: () => {
+      revalidateCountB += 1
+    },
+    now: () => nowMs,
+  })
+
+  // 1. Valid request succeeds on Instance A
+  const sharedNonce = randomUUID()
+  const req1 = buildSignedRevalidationInput(pointer, { timestampMs: nowMs, nonce: sharedNonce })
+  const res1 = await instanceA(req1)
+  assert.equal(res1.status, 200)
+  assert.equal(res1.body.ok, true)
+  assert.equal(revalidateCountA, 1)
+
+  // 2. Duplicate callback with SAME nonce sent to brand-new Instance B -> 409 REPLAY_DETECTED!
+  const replayOnB = await instanceB(req1)
+  assert.equal(replayOnB.status, 409)
+  assert.equal(replayOnB.body.code, 'REPLAY_DETECTED')
+  assert.equal(revalidateCountB, 0)
+
+  // 3. Durable cross-instance rate limit (10/min total across Instance A + Instance B)
+  for (let i = 0; i < 9; i++) {
+    const req = buildSignedRevalidationInput(pointer, { timestampMs: nowMs, clientIp: `203.0.113.${20 + i}` })
+    const res = i % 2 === 0 ? await instanceB(req) : await instanceA(req)
+    assert.equal(res.status, 200, `Request ${i + 2} should succeed`)
+  }
+  // 11th request within the same minute on a brand-new cold-started Instance C -> 429 RATE_LIMITED!
+  const instanceC = createPricingRevalidationHandler({
+    store: sharedStore,
+    environment: 'qa',
+    revalidateSecret: TEST_SECRET,
+    revalidatePricingCache: () => {},
+    now: () => nowMs,
+  })
+  const overLimit = await instanceC(
+    buildSignedRevalidationInput(pointer, { timestampMs: nowMs, clientIp: '203.0.113.99' })
+  )
+  assert.equal(overLimit.status, 429)
+  assert.equal(overLimit.body.code, 'RATE_LIMITED')
+  assert.ok(Number(overLimit.headers['Retry-After']) >= 1)
+
+  // Advance clock by 61 seconds -> durable rate limit window resets cleanly
+  nowMs += 61_000
+  const afterWindow = await instanceC(
+    buildSignedRevalidationInput(pointer, { timestampMs: nowMs, clientIp: '203.0.113.99' })
+  )
+  assert.equal(afterWindow.status, 200)
+})
+
+test('revalidation blocks unauthorized requests, expired timestamps, wrong environment, and stale sequence numbers', async () => {
+  const store = new InMemorySharedPrivateBlobStore()
+  const snap = makeSnapshot()
+  const { pointer } = seedStore(store, snap, { sequence: 5, environment: 'production' })
+
+  const nowMs = Date.parse('2026-12-26T12:10:00.000Z')
+  let called = 0
+  const handler = createPricingRevalidationHandler({
+    store,
+    environment: 'production',
+    revalidateSecret: TEST_SECRET,
+    revalidatePricingCache: () => {
+      called += 1
+    },
+    now: () => nowMs,
+  })
+
+  // Missing signature -> 401
+  const missingAuth = await handler({
+    rawBody: '{}',
+    headers: { timestamp: null, nonce: null, signature: null },
+  })
+  assert.equal(missingAuth.status, 401)
+
+  // Expired timestamp (> 60s skew) -> 401
+  const expired = await handler(
+    buildSignedRevalidationInput(pointer, { timestampMs: nowMs - 65_000 })
+  )
+  assert.equal(expired.status, 401)
+  assert.equal(expired.body.code, 'TIMESTAMP_EXPIRED')
+
+  // Bad HMAC secret -> 401
+  const badSecret = await handler(
+    buildSignedRevalidationInput(pointer, {
+      timestampMs: nowMs,
+      secret: 'wrong-secret-with-more-than-thirty-two-characters',
+    })
+  )
+  assert.equal(badSecret.status, 401)
+  assert.equal(badSecret.body.code, 'INVALID_SIGNATURE')
+
+  // Cross-environment isolation: QA event sent to production -> 403
+  const wrongEnv = await handler(
+    buildSignedRevalidationInput(pointer, { timestampMs: nowMs, environmentOverride: 'qa' })
+  )
+  assert.equal(wrongEnv.status, 403)
+  assert.equal(wrongEnv.body.code, 'ENVIRONMENT_MISMATCH')
+
+  // Stale sequence (4 < authoritative 5) -> 409 STALE_SEQUENCE
+  const staleSeq = await handler(
+    buildSignedRevalidationInput(pointer, { timestampMs: nowMs, sequenceOverride: 4 })
+  )
+  assert.equal(staleSeq.status, 409)
+  assert.equal(staleSeq.body.code, 'STALE_SEQUENCE')
+
+  // Mismatched snapshotVersion at sequence 5 -> 409 POINTER_MISMATCH
+  const wrongSnap = await handler(
+    buildSignedRevalidationInput(pointer, {
+      timestampMs: nowMs,
+      snapshotVersionOverride: randomUUID(),
+    })
+  )
+  assert.equal(wrongSnap.status, 409)
+  assert.equal(wrongSnap.body.code, 'POINTER_MISMATCH')
+
+  // Oversized payload (> 4096 bytes) -> 413
+  const huge = await handler({
+    rawBody: 'x'.repeat(5000),
+    headers: { timestamp: String(nowMs), nonce: randomUUID(), signature: 'v1=00' },
+  })
+  assert.equal(huge.status, 413)
+
+  assert.equal(called, 0)
+})
+
+test('static architectural invariants: 1-hour ISR fallback, zero mount-time browser pricing fetches, strict validators', () => {
+  const pageSrc = readFileSync(resolve(__dirname, '../../app/page.tsx'), 'utf8')
+  const pricingComponentSrc = readFileSync(
+    resolve(__dirname, '../../components/templates/smm-agency-landing-page-growlio/Pricing Growlio.tsx'),
+    'utf8'
+  )
+
+  assert.match(pageSrc, /export const revalidate = 3600/)
+  assert.doesNotMatch(pricingComponentSrc, /useEffect/)
+  assert.doesNotMatch(pricingComponentSrc, /fetchPricingSnapshot|NEXT_PUBLIC_PRICING_SNAPSHOT_URL/)
+  assert.match(pricingComponentSrc, /data-pricing-version=/)
+  assert.match(pricingComponentSrc, /data-pricing-sequence=/)
+  assert.match(pricingComponentSrc, /data-pricing-sha256=/)
+  assert.match(pricingComponentSrc, /data-pricing-state=/)
+  assert.match(pricingComponentSrc, /data-monthly-minor=/)
+  assert.match(pricingComponentSrc, /data-annual-minor=/)
+
+  const snap = makeSnapshot()
+  assert.equal(validatePricingSnapshot(snap).ok, true)
+  const ptrCheck = validatePricingPointer({
+    schemaVersion: 1,
+    sequence: 1,
+    snapshotVersion: snap.snapshotVersion,
+    snapshotPathname: buildPricingSnapshotPathname(snap.snapshotVersion),
+    snapshotSha256: computeSha256Hex(JSON.stringify(snap)),
+    publishedAt: snap.publishedAt,
+    kind: 'publish',
+    environment: 'qa',
+  })
+  assert.equal(ptrCheck.ok, true)
+})
