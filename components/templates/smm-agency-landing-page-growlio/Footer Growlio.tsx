@@ -304,6 +304,12 @@ const Footer = () => {
                   </a>
                 </li>
                 <li>
+                  <a href="/support" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                    <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
+                    <span>Support &amp; Docs</span>
+                  </a>
+                </li>
+                <li>
                   <a href="#faq" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
                     <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
                     <span>FAQ</span>

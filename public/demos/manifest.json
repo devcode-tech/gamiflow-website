@@ -1,6 +1,6 @@
 {
-  "appCommit": "d77181af",
-  "builtAt": "2026-12-21T04:38:11.310Z",
+  "appCommit": "a6badda6",
+  "builtAt": "2026-12-26T13:22:50.366Z",
   "csp": "default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; base-uri 'none'; form-action 'none'",
   "demos": {
     "spin-wheel": {
@@ -12,28 +12,62 @@
           "brotliBytes": 237
         },
         "demo.js": {
-          "rawBytes": 300854,
-          "gzipBytes": 87160,
-          "brotliBytes": 75325
+          "rawBytes": 322979,
+          "gzipBytes": 93758,
+          "brotliBytes": 80844
         },
         "demo.css": {
-          "rawBytes": 33169,
-          "gzipBytes": 6987,
-          "brotliBytes": 6015
+          "rawBytes": 35204,
+          "gzipBytes": 7278,
+          "brotliBytes": 6235
         }
       },
       "totals": {
-        "rawBytes": 334647,
-        "gzipBytes": 94517,
-        "brotliBytes": 81577
+        "rawBytes": 358807,
+        "gzipBytes": 101406,
+        "brotliBytes": 87316
       },
       "staticSafetyCheck": {
         "passed": true,
         "checked": [
           "Supabase reference",
+          "App origin",
           "App API path",
-          "Live fetch() call",
-          "App origin"
+          "Live fetch() call"
+        ]
+      }
+    },
+    "scratch-card": {
+      "path": "/demos/scratch-card/index.html",
+      "files": {
+        "index.html": {
+          "rawBytes": 633,
+          "gzipBytes": 373,
+          "brotliBytes": 248
+        },
+        "demo.js": {
+          "rawBytes": 320537,
+          "gzipBytes": 93084,
+          "brotliBytes": 80425
+        },
+        "demo.css": {
+          "rawBytes": 37381,
+          "gzipBytes": 7469,
+          "brotliBytes": 6339
+        }
+      },
+      "totals": {
+        "rawBytes": 358551,
+        "gzipBytes": 100926,
+        "brotliBytes": 87012
+      },
+      "staticSafetyCheck": {
+        "passed": true,
+        "checked": [
+          "Supabase reference",
+          "App origin",
+          "App API path",
+          "Live fetch() call"
         ]
       }
     },
@@ -46,20 +80,20 @@
           "brotliBytes": 243
         },
         "demo.js": {
-          "rawBytes": 396789,
-          "gzipBytes": 114902,
-          "brotliBytes": 97942
+          "rawBytes": 491969,
+          "gzipBytes": 135878,
+          "brotliBytes": 114001
         },
         "demo.css": {
-          "rawBytes": 35091,
-          "gzipBytes": 6978,
-          "brotliBytes": 6029
+          "rawBytes": 40274,
+          "gzipBytes": 7708,
+          "brotliBytes": 6605
         }
       },
       "totals": {
-        "rawBytes": 432505,
-        "gzipBytes": 122250,
-        "brotliBytes": 104214
+        "rawBytes": 532868,
+        "gzipBytes": 143956,
+        "brotliBytes": 120849
       },
       "staticSafetyCheck": {
         "passed": true,
@@ -67,6 +101,70 @@
           "Supabase reference",
           "App origin",
           "PastelHitAMole live endpoint"
+        ]
+      }
+    },
+    "brand-quiz": {
+      "path": "/demos/brand-quiz/index.html",
+      "files": {
+        "index.html": {
+          "rawBytes": 630,
+          "gzipBytes": 374,
+          "brotliBytes": 250
+        },
+        "demo.js": {
+          "rawBytes": 487655,
+          "gzipBytes": 130384,
+          "brotliBytes": 108649
+        },
+        "demo.css": {
+          "rawBytes": 43808,
+          "gzipBytes": 8204,
+          "brotliBytes": 7003
+        }
+      },
+      "totals": {
+        "rawBytes": 532093,
+        "gzipBytes": 138962,
+        "brotliBytes": 115902
+      },
+      "staticSafetyCheck": {
+        "passed": true,
+        "checked": [
+          "Supabase reference",
+          "App origin"
+        ]
+      }
+    },
+    "catch-drop": {
+      "path": "/demos/catch-drop/index.html",
+      "files": {
+        "index.html": {
+          "rawBytes": 628,
+          "gzipBytes": 374,
+          "brotliBytes": 243
+        },
+        "demo.js": {
+          "rawBytes": 267497,
+          "gzipBytes": 79214,
+          "brotliBytes": 68634
+        },
+        "demo.css": {
+          "rawBytes": 16078,
+          "gzipBytes": 4124,
+          "brotliBytes": 3601
+        }
+      },
+      "totals": {
+        "rawBytes": 284203,
+        "gzipBytes": 83712,
+        "brotliBytes": 72478
+      },
+      "staticSafetyCheck": {
+        "passed": true,
+        "checked": [
+          "Supabase reference",
+          "App origin"
         ]
       }
     }

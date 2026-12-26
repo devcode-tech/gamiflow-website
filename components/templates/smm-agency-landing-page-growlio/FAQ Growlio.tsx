@@ -37,7 +37,22 @@ const FAQS = [
   {
     question: 'Do participants need to install an app?',
     answer:
-      'No. Participants can access published games through supported links, QR codes, and website embeds.',
+      'No. Participants open published experiences directly in mobile or desktop browsers via QR codes, shareable links, or website embeds.',
+  },
+  {
+    question: 'When can I show lead or consent forms around gameplay?',
+    answer:
+      'Optional published forms can run before play on any format. After-play forms are supported on Tap Reaction, Brand Quiz, Personality Test, Product Finder, Swipe It, Poll & Battle, Advent Calendar, and Social & Contest Hub. Service and optional marketing consent are tracked separately.',
+  },
+  {
+    question: 'How are plans and workspace licenses activated?',
+    answer:
+      'Public plan details are published from workspace billing configuration when live. Workspaces are provisioned through onboarding or verified AppSumo license redemption inside the application rather than direct checkout on this marketing page. Contact support@gamiflow.com with licensing questions.',
+  },
+  {
+    question: 'Where can I get documentation or help?',
+    answer:
+      'Visit gamiflow.com/support for workflow documentation or email support@gamiflow.com to reach the team directly.',
   },
   {
     question: 'Can I track how my games perform?',

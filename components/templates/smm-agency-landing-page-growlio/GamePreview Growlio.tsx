@@ -7,6 +7,7 @@ import {
   GAME_CATALOG,
   GAME_CATEGORIES,
   GAME_CATEGORY_LABELS,
+  PLAYABLE_DEMO_FOCUS_IDS,
   type GameCatalogItem,
   type GameCategoryId,
   type PlayableDemoId,
@@ -32,7 +33,7 @@ const GamePreviewSection = () => {
     let timer: number | undefined;
     try {
       const targetId = window.sessionStorage.getItem(GAME_CARD_FOCUS_KEY);
-      if (targetId === 'play-spin-wheel' || targetId === 'play-tap-reaction') {
+      if (targetId && PLAYABLE_DEMO_FOCUS_IDS.has(targetId)) {
         window.sessionStorage.removeItem(GAME_CARD_FOCUS_KEY);
         const focusCard = () => {
           const el = document.getElementById(targetId);
@@ -181,7 +182,6 @@ const GamePreviewSection = () => {
                 type="button"
                 data-testid={`catalog-card-${item.id}`}
                 data-playable={isPlayable ? 'true' : 'false'}
-                data-pending-art={item.pendingArt ? 'true' : 'false'}
                 onClick={(e) => handleCardOpen(item, e.currentTarget)}
                 className={`group w-full text-left flex flex-col rounded-[16px] sm:rounded-[20px] border bg-white overflow-hidden p-0 cursor-pointer transition-all duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
                   isPlayable
@@ -192,25 +192,17 @@ const GamePreviewSection = () => {
                 {/* Card Artwork */}
                 <div
                   className="relative w-full aspect-[4/3] overflow-hidden border-b border-[#F1F5F9] flex items-center justify-center"
-                  style={{ backgroundColor: item.artworkBg || '#EAF3FE' }}
+                  style={{ backgroundColor: item.artworkBg }}
                 >
-                  {item.artworkSrc ? (
-                    <img
-                      src={item.artworkSrc}
-                      width={item.artworkWidth}
-                      height={item.artworkHeight}
-                      loading="lazy"
-                      decoding="async"
-                      alt={item.artworkAlt || item.title}
-                      className={`block w-full h-full transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:scale-[1.03] ${
-                        item.artworkFit === 'contain' ? 'object-contain p-4 sm:p-5' : 'object-cover object-center'
-                      }`}
-                    />
-                  ) : (
-                    <div className="w-[62px] h-[62px] sm:w-[78px] sm:h-[78px] rounded-2xl bg-white border border-[#BFDBFE]/80 shadow-[0_10px_22px_-10px_rgba(37,99,235,0.24)] flex items-center justify-center text-[16px] sm:text-[19px] font-extrabold text-[#1D4ED8] tracking-tight">
-                      {item.badgeGlyph}
-                    </div>
-                  )}
+                  <img
+                    src={item.artworkSrc}
+                    width={item.artworkWidth}
+                    height={item.artworkHeight}
+                    loading="lazy"
+                    decoding="async"
+                    alt={item.artworkAlt}
+                    className="block w-full h-full object-cover object-center transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:scale-[1.03]"
+                  />
 
                   {isPlayable && (
                     <>
@@ -228,15 +220,6 @@ const GamePreviewSection = () => {
                         </svg>
                       </span>
                     </>
-                  )}
-
-                  {!isPlayable && item.pendingArt && (
-                    <span
-                      title="Temporary artwork — pending internal visual acceptance"
-                      className="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 inline-flex items-center rounded-full bg-white/92 backdrop-blur-sm border border-[#E2E8F0] px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-semibold text-[#64748B]"
-                    >
-                      Pending art
-                    </span>
                   )}
                 </div>
 
@@ -288,8 +271,8 @@ const GamePreviewSection = () => {
             </button>
             <p className="m-0 text-[12.5px] text-[#64748B] text-center">
               {isExpanded
-                ? `Showing all ${GAME_CATALOG.length} formats · 12 approved 3D studio artworks live, 26 temporary previews pending visual acceptance.`
-                : 'Showing 8 curated formats with approved 3D artwork. Demo bundles load only when you play.'}
+                ? `Showing all ${GAME_CATALOG.length} verified Gamiflow formats with unified 3D artwork.`
+                : 'Showing 8 curated formats across all 6 collections. Demo bundles load strictly on click.'}
             </p>
           </div>
         )}

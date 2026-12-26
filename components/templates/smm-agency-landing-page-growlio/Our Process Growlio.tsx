@@ -229,7 +229,7 @@ const Process = () => {
     {
       name: '01 — Games & Experience Builder',
       title: 'Games & Experience Builder',
-      desc: 'Pick from 40 formats across 6 collections. Customize themes, Brand Kit, and optional before/after forms with consent fields.',
+      desc: 'Pick from 38 selectable formats across 6 collections. Customize themes, Brand Kit, and optional before/after forms with consent fields.',
       design: <ProcessCreateDesign />,
     },
     {
@@ -259,7 +259,7 @@ const Process = () => {
   ];
 
   const metrics = [
-    { value: '40', label: 'Built-In Formats' },
+    { value: '38', label: 'Selectable Formats' },
     { value: '6', label: 'Game Collections' },
     { value: '0', label: 'App Installs Needed' },
     { value: '1 Live', label: 'Experience Per Location' },

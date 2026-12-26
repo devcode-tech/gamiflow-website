@@ -401,7 +401,7 @@ const Pricing = ({ feedUrl, initialSnapshot = null }: PricingProps) => {
           >
             <h3 className="m-0 text-[22px] font-bold text-[#0F172A]">Plan details unavailable</h3>
             <p className="mt-2.5 mb-5 text-[15px] leading-[1.6] text-[#475569]">
-              Pricing is not currently published here. Please check back shortly or reach out to our team for current plan details.
+              Pricing plans are not currently published on this website. Self-serve online checkout is not active here; workspace plans are provisioned directly by our team or through verified AppSumo license redemption.
             </p>
             <a
               href="mailto:support@gamiflow.com"
@@ -602,11 +602,11 @@ const Pricing = ({ feedUrl, initialSnapshot = null }: PricingProps) => {
 
             {activeSnapshot ? (
               <p
-                className="mt-6 mb-0 text-[12px] text-[#64748B] text-center"
+                className="mt-6 mb-0 text-[12px] text-[#64748B] text-center max-w-[680px]"
                 data-testid="pricing-snapshot-meta"
               >
                 Published {activeSnapshot.publishedAt.slice(0, 10)} · Version{' '}
-                <code>{activeSnapshot.snapshotVersion}</code>
+                <code>{activeSnapshot.snapshotVersion}</code> · Plans are provisioned via workspace onboarding or verified AppSumo license redemption.
               </p>
             ) : null}
           </>

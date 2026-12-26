@@ -539,6 +539,33 @@ export async function fetchPricingSnapshot(
   }
 }
 
+/**
+ * Server-side ISR pricing snapshot loader (revalidates every 60s on Vercel Edge/Node).
+ * Bounded by size limit, 3.5s timeout, and strict contract validation.
+ * Returns null gracefully when unconfigured or unreachable — zero database calls.
+ */
+export async function loadInitialPricingSnapshot(): Promise<PricingSnapshot | null> {
+  const url = getConfiguredPricingFeedUrl();
+  if (!url) return null;
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3500);
+    const res = await fetch(url, {
+      method: 'GET',
+      credentials: 'omit',
+      next: { revalidate: 60 },
+      signal: controller.signal,
+    }).finally(() => clearTimeout(timer));
+    if (!res.ok) return null;
+    const text = await res.text();
+    if (text.length > MAX_PRICING_SNAPSHOT_BYTES) return null;
+    const parsed = validatePricingSnapshot(JSON.parse(text) as unknown);
+    return parsed.ok ? parsed.snapshot : null;
+  } catch {
+    return null;
+  }
+}
+
 export function isPlanRecommended(plan: Pick<ApprovedPlanSnapshotItem, 'recommended' | 'featured'>): boolean {
   return plan.recommended === true || plan.featured === true;
 }

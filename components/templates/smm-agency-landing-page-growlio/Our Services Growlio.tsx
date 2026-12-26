@@ -117,7 +117,7 @@ const Card2Design = () => (
     <div style={{ position: 'absolute', top: '10%', left: '10%', width: '60%', height: '60%', background: 'radial-gradient(circle, rgba(167,139,250,0.15) 0%, rgba(167,139,250,0) 70%)', borderRadius: '50%', filter: 'blur(40px)' }} />
 
     {/* Content Container */}
-    <div style={{ display: 'flex', gap: '16px', alignItems: 'center', position: 'relative', zIndex: 10, transform: 'scale(0.95)' }}>
+    <div style={{ display: 'flex', gap: '16px', alignItems: 'center', position: 'relative', zIndex: 10, padding: '12px' }}>
       {/* Scratch Card Mockup */}
       <div style={{ width: '180px', backgroundColor: 'white', borderRadius: '16px', padding: '14px', boxShadow: '0 15px 35px rgba(0,0,0,0.08)', display: 'flex', flexDirection: 'column', height: '310px', position: 'relative' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>

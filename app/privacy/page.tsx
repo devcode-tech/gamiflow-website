@@ -28,10 +28,10 @@ export default function PrivacyPage() {
           This marketing website does not currently require an account login, process checkout payments, or store lead-form submissions.
         </p>
         <p className="m-0">
-          <strong>Interactive demos:</strong> The Spin Wheel and Tap Reaction demos on this site run locally inside your browser inside a sandboxed iframe with a strict <code>connect-src &apos;none&apos;</code> Content Security Policy. Playing a demo makes zero requests to the Gamiflow application or database, collects no personal details, issues no coupons, and uses no live reward inventory.
+          <strong>Interactive demos:</strong> The isolated browser demos on this site (Spin Wheel, Scratch Card, Tap Reaction, Brand Quiz, and Catch Drop) run locally inside your browser inside a sandboxed iframe with a strict <code>connect-src &apos;none&apos;</code> Content Security Policy. Playing a demo makes zero requests to the Gamiflow application or database, collects no personal details, issues no coupons, and uses no live reward inventory.
         </p>
         <p className="m-0">
-          <strong>External assets on this site:</strong> Pages currently load fonts from Google Fonts and display media referenced by the site layout. Standard HTTP request details (such as IP address and browser user agent) are received by the servers hosting those assets.
+          <strong>Hosted assets and pricing feed:</strong> Website fonts and static artwork are self-hosted directly alongside this site without runtime calls to third-party font servers. When public pricing plans are enabled, this site retrieves a read-only static pricing snapshot JSON via a credential-free HTTPS GET request. Standard HTTP request details (such as IP address and browser user agent) are received by the hosting CDN serving those static assets.
         </p>
       </section>
 

@@ -9,21 +9,78 @@ import UseCasesGrowlio from '@/components/templates/smm-agency-landing-page-grow
 import PricingGrowlio from '@/components/templates/smm-agency-landing-page-growlio/Pricing Growlio';
 import FAQGrowlio from '@/components/templates/smm-agency-landing-page-growlio/FAQ Growlio';
 import FooterGrowlio from '@/components/templates/smm-agency-landing-page-growlio/Footer Growlio';
+import { loadInitialPricingSnapshot } from '@/lib/pricing-snapshot';
 
-export default function Home() {
+export const revalidate = 60;
+
+const STRUCTURED_DATA = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://gamiflow.com/#organization',
+      name: 'Gamiflow',
+      url: 'https://gamiflow.com/',
+      logo: 'https://gamiflow.com/icon.svg',
+      email: 'support@gamiflow.com',
+      contactPoint: [
+        {
+          '@type': 'ContactPoint',
+          contactType: 'customer support',
+          email: 'support@gamiflow.com',
+        },
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://gamiflow.com/#website',
+      url: 'https://gamiflow.com/',
+      name: 'Gamiflow',
+      publisher: { '@id': 'https://gamiflow.com/#organization' },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': 'https://gamiflow.com/#application',
+      name: 'Gamiflow',
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      url: 'https://gamiflow.com/',
+      publisher: { '@id': 'https://gamiflow.com/#organization' },
+      description:
+        'Browser-based playable engagement platform featuring 38 game and interactive formats, Brand Kits, reusable Form Builder, per-location coupon inventories, QR codes, direct links, and origin-locked website embeds.',
+      featureList: [
+        '38 selectable game and interactive formats across 6 collections',
+        'Game Studio object, backdrop, audio, and 8-screen customization',
+        'Reusable Form Builder with multi-column CSS grids and conditional rules',
+        'Permanent QR codes, shareable links, custom player domains, and origin-locked embeds',
+        'Branch-isolated POS coupon CSV imports, Gamiflow vouchers, and SHA-256 counter redemption',
+      ],
+    },
+  ],
+};
+
+export default async function Home() {
+  const initialSnapshot = await loadInitialPricingSnapshot();
+
   return (
-    <main className="min-h-screen overflow-x-clip">
+    <div className="min-h-screen overflow-x-clip">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
+      />
       <HeaderGrowlio />
-      <GamePreviewGrowlio />
-      <OurServicesGrowlio />
-      <BentoFeaturesGrowlio />
-      <CaseStudiesGrowlio />
-      <WhyChooseUsGrowlio />
-      <OurProcessGrowlio />
-      <UseCasesGrowlio />
-      <PricingGrowlio />
-      <FAQGrowlio />
+      <main id="main-content" tabIndex={-1}>
+        <GamePreviewGrowlio />
+        <OurServicesGrowlio />
+        <BentoFeaturesGrowlio />
+        <CaseStudiesGrowlio />
+        <WhyChooseUsGrowlio />
+        <OurProcessGrowlio />
+        <UseCasesGrowlio />
+        <PricingGrowlio initialSnapshot={initialSnapshot} />
+        <FAQGrowlio />
+      </main>
       <FooterGrowlio />
-    </main>
+    </div>
   );
 }

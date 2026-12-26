@@ -109,7 +109,7 @@ const BentoFeaturesSection = () => {
         {/* Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-[744fr_440fr] gap-4">
           {/* Card 1: Analytics & Insights (744fr) */}
-          <div className="bg-white rounded-[20px] border border-[#E2E8F0] p-6 pb-5 flex flex-col h-[443px] overflow-hidden shadow-[0_8px_24px_rgba(37,99,235,0.04)]">
+          <div className="bg-white rounded-[20px] border border-[#E2E8F0] p-6 pb-5 flex flex-col min-h-[380px] lg:h-[443px] overflow-hidden shadow-[0_8px_24px_rgba(37,99,235,0.04)]">
             <div className="flex flex-wrap justify-between items-start gap-4 mb-3">
               <div>
                 <span className="text-[11px] text-[#64748B] uppercase tracking-wider font-semibold">Funnel Report (Example)</span>
@@ -218,7 +218,7 @@ const BentoFeaturesSection = () => {
           </div>
 
           {/* Card 2: Activations & Touchpoints (440fr) */}
-          <div className="bg-white rounded-[20px] border border-[#E2E8F0] p-6 pb-5 flex flex-col h-[443px] overflow-hidden shadow-[0_8px_24px_rgba(37,99,235,0.04)]">
+          <div className="bg-white rounded-[20px] border border-[#E2E8F0] p-6 pb-5 flex flex-col min-h-[380px] lg:h-[443px] overflow-hidden shadow-[0_8px_24px_rgba(37,99,235,0.04)]">
             <div
               className="flex flex-col gap-2.5 flex-1"
               style={{ maskImage: 'linear-gradient(to bottom, black 80%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to bottom, black 80%, transparent 100%)' }}
@@ -277,7 +277,7 @@ const BentoFeaturesSection = () => {
           {/* Row 2 Nested Grid */}
           <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-[364fr_364fr_440fr] gap-4">
             {/* Card 3: Flexible Reward Management (364fr) */}
-            <div className="bg-white rounded-[20px] border border-[#E2E8F0] p-6 pb-5 flex flex-col h-[443px] overflow-hidden shadow-[0_8px_24px_rgba(37,99,235,0.04)]">
+            <div className="bg-white rounded-[20px] border border-[#E2E8F0] p-6 pb-5 flex flex-col min-h-[380px] lg:h-[443px] overflow-hidden shadow-[0_8px_24px_rgba(37,99,235,0.04)]">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[12px] font-semibold text-[#0F172A]">Reward Inventory</span>
                 <FilterPill>Rules</FilterPill>
@@ -367,7 +367,7 @@ const BentoFeaturesSection = () => {
             </div>
 
             {/* Card 4: Forms & Participant Collection (364fr) */}
-            <div className="bg-white rounded-[20px] border border-[#E2E8F0] p-6 pb-5 flex flex-col h-[443px] overflow-hidden shadow-[0_8px_24px_rgba(37,99,235,0.04)]">
+            <div className="bg-white rounded-[20px] border border-[#E2E8F0] p-6 pb-5 flex flex-col min-h-[380px] lg:h-[443px] overflow-hidden shadow-[0_8px_24px_rgba(37,99,235,0.04)]">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[12px] font-semibold text-[#0F172A]">Staff Redemption</span>
                 <span className="text-[10px] font-bold text-[#1D4ED8] bg-[#EFF6FF] px-2 py-0.5 rounded-full">Example</span>
@@ -423,7 +423,7 @@ const BentoFeaturesSection = () => {
             </div>
 
             {/* Card 5: Tall Product Evidence Tile (440fr) */}
-            <div className="relative rounded-[20px] overflow-hidden group h-[443px] w-full flex flex-col justify-between p-7 shadow-[0_12px_30px_rgba(37,99,235,0.16)] bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#2563EB]">
+            <div className="relative rounded-[20px] overflow-hidden group min-h-[380px] lg:h-[443px] w-full flex flex-col justify-between p-7 shadow-[0_12px_30px_rgba(37,99,235,0.16)] bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#2563EB]">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-white text-[11px] font-bold uppercase tracking-wider">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#93C5FD]" />
@@ -433,7 +433,7 @@ const BentoFeaturesSection = () => {
               </div>
 
               <div className="flex flex-wrap gap-2 my-auto py-4">
-                {['Core Classics & Arcade', 'Pastel Skill', 'Pastel Luck', 'Interactive Discovery', 'Advent Calendar', 'Social & Contest Hub'].map((col) => (
+                {['Core Classics & Arcade', 'Pastel Skill', 'Pastel Luck', 'Interactive Formats', 'Scheduled Engagement', 'Community Hub'].map((col) => (
                   <span key={col} className="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-white text-[12px] font-medium">
                     {col}
                   </span>
@@ -445,10 +445,10 @@ const BentoFeaturesSection = () => {
                   className="text-[52px] text-white leading-none mb-2"
                   style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700 }}
                 >
-                  40
+                  38
                 </div>
                 <p className="text-white text-[15px] font-normal opacity-90 max-w-[280px] m-0 leading-snug">
-                  Built-in game and interactive formats across 6 collections — ready for the Experience Builder.
+                  Selectable game and interactive formats across 6 collections — ready in Game Studio and Experience Builder.
                 </p>
               </div>
             </div>

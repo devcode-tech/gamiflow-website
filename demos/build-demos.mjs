@@ -7,8 +7,13 @@ import { pathToFileURL } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const SITE_ROOT = path.resolve(import.meta.dirname, '..');
-const APP_ROOT = path.resolve(process.env.GAMIFLOW_APP_DIR || 'C:/gamiflow/app');
-const PINNED_COMMIT = '173948db';
+const DEFAULT_QA_APP_DIR =
+  'C:/Users/vmalr/.codex/visualizations/2026/12/26/01a2b147-b56f-7331-bf28-ac89e9a2f9f3/r6a-candidate';
+const APP_ROOT = path.resolve(
+  process.env.GAMIFLOW_APP_DIR ||
+    (fs.existsSync(DEFAULT_QA_APP_DIR) ? DEFAULT_QA_APP_DIR : 'C:/gamiflow/app')
+);
+const PINNED_COMMIT = 'a6badda6';
 const ALLOW_OTHER_COMMIT = process.argv.includes('--allow-other-commit');
 const OUT_ROOT = path.join(SITE_ROOT, 'public', 'demos');
 
@@ -46,6 +51,11 @@ const DEMO_CSP = [
   "form-action 'none'",
 ].join('; ');
 
+const SHARED_FORBIDDEN = [
+  { label: 'Supabase reference', re: /supabase/i },
+  { label: 'App origin', re: /app\.gamiflow\.com/i },
+];
+
 const DEMOS = [
   {
     id: 'spin-wheel',
@@ -53,16 +63,22 @@ const DEMOS = [
     background: '#FBF6F0',
     foreground: '#2C1A12',
     entry: path.join(SITE_ROOT, 'demos/entries/spin-wheel.tsx'),
-    cssSources: [
-      path.join(SITE_ROOT, 'demos/entries/spin-wheel.tsx'),
-      path.join(APP_ROOT, 'src/features/engage/games/luck'),
-      path.join(APP_ROOT, 'src/features/engage/games/presentation/shared'),
-    ],
     forbiddenPatterns: [
-      { label: 'Supabase reference', re: /supabase/i },
+      ...SHARED_FORBIDDEN,
       { label: 'App API path', re: /\/api\/public\/engage\// },
       { label: 'Live fetch() call', re: /\bfetch\s*\(/ },
-      { label: 'App origin', re: /app\.gamiflow\.com/i },
+    ],
+  },
+  {
+    id: 'scratch-card',
+    title: 'Golden Foil Scratch — Scratch Card | Gamiflow',
+    background: '#FBF6F0',
+    foreground: '#2C1A12',
+    entry: path.join(SITE_ROOT, 'demos/entries/scratch-card.tsx'),
+    forbiddenPatterns: [
+      ...SHARED_FORBIDDEN,
+      { label: 'App API path', re: /\/api\/public\/engage\// },
+      { label: 'Live fetch() call', re: /\bfetch\s*\(/ },
     ],
   },
   {
@@ -71,17 +87,26 @@ const DEMOS = [
     background: '#1C1410',
     foreground: '#FEF3C7',
     entry: path.join(SITE_ROOT, 'demos/entries/tap-reaction.tsx'),
-    cssSources: [
-      path.join(SITE_ROOT, 'demos/entries/tap-reaction.tsx'),
-      path.join(APP_ROOT, 'src/features/engage/games/tap-reaction'),
-      path.join(APP_ROOT, 'src/features/engage/games/presentation'),
-      path.join(APP_ROOT, 'packages/engage-player/src/components/player'),
-    ],
     forbiddenPatterns: [
-      { label: 'Supabase reference', re: /supabase/i },
-      { label: 'App origin', re: /app\.gamiflow\.com/i },
+      ...SHARED_FORBIDDEN,
       { label: 'PastelHitAMole live endpoint', re: /pastel_hit_a_mole_start|PastelHitAMoleStage/i },
     ],
+  },
+  {
+    id: 'brand-quiz',
+    title: 'Roast & Blend Quiz — Brand Quiz | Gamiflow',
+    background: '#0F172A',
+    foreground: '#F8FAFC',
+    entry: path.join(SITE_ROOT, 'demos/entries/brand-quiz.tsx'),
+    forbiddenPatterns: [...SHARED_FORBIDDEN],
+  },
+  {
+    id: 'catch-drop',
+    title: 'Starlight Basket — Catch Drop | Gamiflow',
+    background: '#F6F7FB',
+    foreground: '#1E293B',
+    entry: path.join(SITE_ROOT, 'demos/entries/catch-drop.tsx'),
+    forbiddenPatterns: [...SHARED_FORBIDDEN],
   },
 ];
 
@@ -138,7 +163,7 @@ function runWebpack(demo, outDir) {
         extensions: ['.tsx', '.ts', '.mts', '.mjs', '.js', '.jsx', '.json'],
         modules: [path.join(APP_ROOT, 'node_modules'), 'node_modules'],
         alias: {
-          // Site-side adapters (zero edits to C:/gamiflow/app)
+          // Site-side adapters (zero edits to application release)
           '@/components/providers/BrandProvider': path.join(SITE_ROOT, 'demos/adapters/BrandProvider.tsx'),
           './PastelHitAMoleGame$': path.join(SITE_ROOT, 'demos/adapters/PastelHitAMoleGame.tsx'),
           // Standard workspace/app aliases pinned to APP_ROOT
@@ -168,7 +193,6 @@ function runWebpack(demo, outDir) {
         new webpack.DefinePlugin({
           'process.env.NODE_ENV': JSON.stringify('production'),
         }),
-        // Ignore unused pixi8 lazy import chunk warning
         new webpack.IgnorePlugin({
           resourceRegExp: /^pixi\.js$/,
         }),
@@ -225,7 +249,6 @@ async function buildCss(demo, outDir) {
     },
   });
 
-  // Extract class candidate tokens from the actual bundled JS (zero unused utilities from unrelated files)
   const jsText = fs.readFileSync(path.join(outDir, 'demo.js'), 'utf8');
   const candidates = new Set();
   for (const m of jsText.matchAll(/[a-zA-Z0-9_:\-/\[\]#.%()!]+/g)) {
@@ -269,8 +292,7 @@ for (const demo of DEMOS) {
   await buildCss(demo, outDir);
   fs.writeFileSync(path.join(outDir, 'index.html'), buildHtml(demo.title), 'utf8');
 
-  // Minify emitted JS using Next.js's compiled terser
-  const rawJsPath = path.join(outDir, 'demo.js');
+  const rawJsPath = path.join(OUT_ROOT, demo.id, 'demo.js');
   const rawJsText = fs.readFileSync(rawJsPath, 'utf8');
   const minified = await terserMinify(rawJsText, {
     compress: { passes: 2, dead_code: true, unused: true },
@@ -282,7 +304,6 @@ for (const demo of DEMOS) {
   }
   fs.writeFileSync(rawJsPath, minified.code, 'utf8');
 
-  // Static safety scan
   const jsText = minified.code;
   const safetyViolations = [];
   for (const check of demo.forbiddenPatterns) {

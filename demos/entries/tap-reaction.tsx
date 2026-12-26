@@ -137,6 +137,7 @@ function TapReactionStaticDemo() {
               experienceName={PRESET.experienceName}
               locationName={CAFE_NAME}
               colorMode={PRESET.colorMode}
+              presentationSystem="v3_foundation"
               rewardMinimumScore={PRESET.rewardMinimumScore}
               preview={true}
               hideGamiflowBranding={true}

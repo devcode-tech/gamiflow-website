@@ -5,11 +5,12 @@ interface LegalPageShellProps {
   eyebrow: string;
   title: string;
   summary: string;
-  activePath: '/privacy' | '/terms' | '/security';
+  activePath: '/privacy' | '/terms' | '/security' | '/support';
   children: React.ReactNode;
 }
 
-const NAV_LINKS: Array<{ href: '/privacy' | '/terms' | '/security'; label: string }> = [
+const NAV_LINKS: Array<{ href: '/support' | '/privacy' | '/terms' | '/security'; label: string }> = [
+  { href: '/support', label: 'Support' },
   { href: '/privacy', label: 'Privacy' },
   { href: '/terms', label: 'Terms' },
   { href: '/security', label: 'Security' },
@@ -90,7 +91,10 @@ export function LegalPageShell({
       <footer className="w-full border-t border-[#BFDBFE] bg-white/70 py-6 px-5">
         <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs text-[#64748B]">
           <span>© Gamiflow. Product documentation preview.</span>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-5">
+            <Link href="/support" className="text-[#334155] hover:text-[#2563EB] no-underline font-medium">
+              Support
+            </Link>
             <Link href="/privacy" className="text-[#334155] hover:text-[#2563EB] no-underline font-medium">
               Privacy Policy
             </Link>
@@ -100,6 +104,9 @@ export function LegalPageShell({
             <Link href="/security" className="text-[#334155] hover:text-[#2563EB] no-underline font-medium">
               Security
             </Link>
+            <a href="mailto:support@gamiflow.com" className="text-[#334155] hover:text-[#2563EB] no-underline font-medium">
+              support@gamiflow.com
+            </a>
           </div>
         </div>
       </footer>

@@ -25,7 +25,7 @@ export default function SecurityPage() {
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-[#0F172A] m-0">1. Isolated Website Demos</h2>
         <p className="m-0">
-          The Spin Wheel and Tap Reaction demos on this website are static client-side bundles served from sandboxed iframes with a strict <code>connect-src &apos;none&apos;</code> Content Security Policy. The browser blocks network requests from inside each demo frame, ensuring gameplay cannot reach the Gamiflow app, database, or external APIs.
+          The Spin Wheel, Scratch Card, Tap Reaction, Brand Quiz, and Catch Drop demos on this website are static client-side bundles served from sandboxed iframes with a strict <code>connect-src &apos;none&apos;</code> Content Security Policy. The browser blocks network requests from inside each demo frame, ensuring gameplay cannot reach the Gamiflow app, database, or external APIs.
         </p>
       </section>
 
@@ -61,7 +61,10 @@ export default function SecurityPage() {
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-[#0F172A] m-0">5. Participant Form &amp; Game Integrity</h2>
         <p className="m-0">
-          Optional participant forms validate against immutable published schemas and support bot protection challenges and explicit consent recording. Server-side validation checks attempt timing and bounds, and quiz answers are graded server-side rather than trusting client-submitted answers.
+          Optional participant forms validate against immutable published schemas and support bot protection challenges and explicit consent recording. Server-side validation checks attempt timing and bounds, and quiz answers are graded server-side rather than trusting client-submitted answers. For security inquiries, contact{' '}
+          <a href="mailto:support@gamiflow.com" className="text-[#1D4ED8] font-semibold underline">
+            support@gamiflow.com
+          </a>.
         </p>
       </section>
     </LegalPageShell>

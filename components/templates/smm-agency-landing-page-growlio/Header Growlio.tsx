@@ -23,11 +23,11 @@ const HERO_REEL_ITEMS: ReadonlyArray<HeroReelItem> = [
   { id: 'scratch_card', label: 'Scratch Card', artworkSrc: '/catalog/v1/reel/scratch_card.webp' },
   { id: 'tap_reaction', label: 'Tap Reaction', artworkSrc: '/catalog/v1/reel/tap_reaction.webp' },
   { id: 'match_matrix', label: 'Match Matrix', artworkSrc: '/catalog/v1/reel/match_matrix.webp' },
-  { id: 'mystery_box', label: 'Mystery Box', artworkSrc: '/catalog/v1/reel/mystery_box.webp' },
+  { id: 'arcade:catch', label: 'Catch Drop', artworkSrc: '/catalog/v1/reel/arcade-catch.webp' },
   { id: 'brand_quiz', label: 'Brand Quiz', artworkSrc: '/catalog/v1/reel/brand_quiz.webp' },
   { id: 'arcade:dash', label: 'Lane Dash', artworkSrc: '/catalog/v1/reel/arcade-dash.webp' },
-  { id: 'slot_machine', label: 'Slot Machine', artworkSrc: '/catalog/v1/reel/slot_machine.webp' },
-  { id: 'roll_dice', label: 'Roll Dice', artworkSrc: '/catalog/v1/reel/roll_dice.webp' },
+  { id: 'product_finder', label: 'Product Finder', artworkSrc: '/catalog/v1/reel/product_finder.webp' },
+  { id: 'advent_calendar', label: 'Advent Calendar', artworkSrc: '/catalog/v1/reel/advent_calendar.webp' },
 ];
 
 // Continuous sweeping S-curve path across the hero (1440×640 stage).
@@ -204,6 +204,14 @@ const Header = () => {
                   <span>{item.label}</span>
                 </a>
               ))}
+              <a
+                href="/support"
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-center gap-3 min-h-[44px] px-2 rounded-lg text-[16px] font-semibold text-[#1D4ED8] hover:bg-white/60 no-underline"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
+                <span>Support &amp; Docs</span>
+              </a>
               <a
                 href="https://app.gamiflow.com/auth/login"
                 onClick={() => setIsMenuOpen(false)}
@@ -417,9 +425,8 @@ const Header = () => {
 
               {/* Signature Tall Royal-Blue Showcase Backdrop Frame */}
               <motion.div
-                initial={prefersReducedMotion ? false : { y: 26, opacity: 0 }}
+                initial={false}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                 className="relative w-full max-w-[356px] sm:max-w-[388px] rounded-t-[36px] bg-gradient-to-b from-[#2563EB] to-[#1D4ED8] pt-8 px-6 sm:px-7 pb-0 flex flex-col items-center shadow-[0_-12px_40px_-18px_rgba(37,99,235,0.45)]"
               >
                 {/* Live preview indicator neatly above the phone bezel (never overlaps notch!) */}

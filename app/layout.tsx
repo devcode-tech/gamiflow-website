@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: '%s',
   },
   description:
-    'Create interactive mini-games that engage your audience, distribute rewards per location, and connect QR codes, links, and embeds with Gamiflow.',
+    'Create interactive mini-games across 38 formats that engage your audience, distribute rewards per location, and connect QR codes, links, and embeds with Gamiflow.',
   alternates: {
     canonical: '/',
   },
@@ -29,13 +29,22 @@ export const metadata: Metadata = {
     siteName: 'Gamiflow',
     title: 'Gamiflow | Turn Everyday Interactions into Playable Experiences',
     description:
-      'Create interactive mini-games that engage your audience, distribute rewards per location, and connect QR codes, links, and embeds with Gamiflow.',
+      'Create interactive mini-games across 38 formats that engage your audience, distribute rewards per location, and connect QR codes, links, and embeds with Gamiflow.',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Gamiflow playable customer engagement experiences platform',
+      },
+    ],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: 'Gamiflow | Turn Everyday Interactions into Playable Experiences',
     description:
-      'Create interactive mini-games that engage your audience, distribute rewards per location, and connect QR codes, links, and embeds with Gamiflow.',
+      'Create interactive mini-games across 38 formats that engage your audience, distribute rewards per location, and connect QR codes, links, and embeds with Gamiflow.',
+    images: ['/og-image.png'],
   },
   robots: isProduction
     ? { index: true, follow: true }
@@ -49,7 +58,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={plusJakartaSans.variable}>
-      <body className={plusJakartaSans.className}>{children}</body>
+      <body className={plusJakartaSans.className}>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:rounded-full focus:bg-[#1D4ED8] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

@@ -5,10 +5,12 @@ import type { MetadataRoute } from 'next';
  *
  * Non-production environments (Preview / local dev) block all crawlers.
  * On production (VERCEL_ENV === 'production'):
- * - Search crawlers are allowed on public marketing/legal routes (excluding /play/ demo pages).
- * - Common AI training crawlers are explicitly disallowed separately below so the
- *   founder can review and opt in/out independently of search indexing.
+ * - Search engine crawlers and search assistants (including OAI-SearchBot) are
+ *   allowed on public marketing, support, and legal routes (excluding /play/ demo pages).
+ * - Model-training crawlers remain explicitly disallowed separately below.
  */
+const SEARCH_CRAWLERS = ['OAI-SearchBot', 'Googlebot', 'Bingbot'];
+
 const AI_TRAINING_CRAWLERS = [
   'GPTBot',
   'CCBot',
@@ -29,13 +31,16 @@ export default function robots(): MetadataRoute.Robots {
 
   return {
     rules: [
-      // Search engine crawlers: allow public site, keep interactive demo routes non-indexed.
+      ...SEARCH_CRAWLERS.map((userAgent) => ({
+        userAgent,
+        allow: '/',
+        disallow: ['/play/'],
+      })),
       {
         userAgent: '*',
         allow: '/',
         disallow: ['/play/'],
       },
-      // AI training crawlers: configured independently (blocked by default pending founder sign-off).
       ...AI_TRAINING_CRAWLERS.map((userAgent) => ({
         userAgent,
         disallow: '/',

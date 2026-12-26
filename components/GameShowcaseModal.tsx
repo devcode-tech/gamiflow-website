@@ -122,13 +122,13 @@ export function GameShowcaseModal({
           isPlay ? 'sm:max-w-[940px]' : 'sm:max-w-[680px]'
         }`}
       >
-        {/* Header Bar */}
-        <div className="h-[60px] px-3 sm:px-5 bg-white border-b border-[#E2E8F0] flex items-center justify-between gap-2 shrink-0">
-          <div className={`${isPlay ? 'hidden sm:flex' : 'flex'} items-center gap-2 min-w-0`}>
+        {/* Top Chrome Bar (Visually separated from game viewport) */}
+        <div className="min-h-[60px] px-3 sm:px-5 py-2 bg-white border-b border-[#E2E8F0] flex items-center justify-between gap-2.5 shrink-0">
+          <div className={`${isPlay ? 'hidden md:flex' : 'flex'} items-center gap-2 min-w-0 shrink-0`}>
             <span className="w-2 h-2 rounded-[2px] bg-[#2563EB] shrink-0" aria-hidden="true" />
             <h2
               id="gf-showcase-modal-title"
-              className="m-0 text-[15px] font-bold text-[#0F172A] truncate"
+              className="m-0 text-[15px] font-bold text-[#0F172A] truncate max-w-[180px]"
             >
               {isPlay ? activeDemo?.campaignTitle : previewItem?.title}
             </h2>
@@ -138,7 +138,7 @@ export function GameShowcaseModal({
             <div
               role="group"
               aria-label="Switch playable demo"
-              className="inline-flex items-center bg-[#F1F5F9] rounded-full p-1 gap-1"
+              className="inline-flex items-center bg-[#F1F5F9] rounded-full p-1 gap-1 overflow-x-auto max-w-full"
             >
               {PLAYABLE_DEMO_LIST.map((demo) => {
                 const selected = demo.demoId === activeDemo.demoId;
@@ -151,13 +151,13 @@ export function GameShowcaseModal({
                     onClick={() => {
                       if (!selected) onSwitchDemo(demo.demoId);
                     }}
-                    className={`rounded-full px-3 sm:px-3.5 min-h-[34px] text-[12px] sm:text-[12.5px] font-bold border-0 whitespace-nowrap transition-colors cursor-pointer ${
+                    className={`rounded-full px-3 min-h-[34px] text-[12px] font-bold border-0 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                       selected
                         ? 'bg-white text-[#0F172A] shadow-sm'
                         : 'bg-transparent text-[#475569] hover:text-[#0F172A]'
                     }`}
                   >
-                    {demo.demoId === 'spin-wheel' ? 'Spin Wheel' : 'Tap Reaction'}
+                    {demo.shortLabel}
                   </button>
                 );
               })}
@@ -268,33 +268,19 @@ export function GameShowcaseModal({
         {!isPlay && previewItem && (
           <div className="flex-1 overflow-y-auto grid grid-cols-1 sm:grid-cols-2">
             <div
-              className="flex flex-col items-center justify-center gap-3 p-6 sm:p-8"
-              style={{ backgroundColor: previewItem.artworkBg || '#EAF3FE' }}
+              className="flex flex-col items-center justify-center p-4 sm:p-6 bg-[#EAF3FE]"
             >
-              {previewItem.artworkSrc ? (
-                <img
-                  src={previewItem.artworkSrc}
-                  alt={previewItem.artworkAlt || previewItem.title}
-                  className={`w-full max-w-[280px] rounded-2xl ${
-                    previewItem.artworkFit === 'cover' ? 'aspect-[4/3] object-cover shadow-[0_14px_30px_-14px_rgba(37,99,235,0.25)]' : 'object-contain'
-                  }`}
-                />
-              ) : (
-                <div className="w-[140px] h-[140px] rounded-3xl bg-white shadow-[0_18px_40px_-14px_rgba(37,99,235,0.28)] border border-[#BFDBFE]/80 flex items-center justify-center text-[30px] font-extrabold text-[#1D4ED8] tracking-tight">
-                  {previewItem.badgeGlyph || 'GF'}
-                </div>
-              )}
-              {previewItem.pendingArt && (
-                <span className="inline-flex items-center rounded-full bg-white/90 border border-[#E2E8F0] px-2.5 py-1 text-[10.5px] font-semibold text-[#64748B]">
-                  Temporary artwork · pending visual acceptance
-                </span>
-              )}
+              <img
+                src={previewItem.artworkSrc}
+                alt={previewItem.artworkAlt}
+                className="w-full max-w-[290px] aspect-[4/3] object-cover rounded-2xl shadow-[0_14px_30px_-14px_rgba(37,99,235,0.25)]"
+              />
             </div>
 
             <div className="p-6 flex flex-col justify-between gap-5">
               <div>
                 <span className="inline-block text-[11px] font-bold uppercase tracking-[0.08em] text-[#1D4ED8] mb-1.5">
-                  {GAME_CATEGORY_LABELS[previewItem.category]} · Preview Only
+                  {GAME_CATEGORY_LABELS[previewItem.category]} · Specification Preview
                 </span>
                 <h3 className="m-0 mb-2 text-[24px] font-extrabold text-[#0F172A] tracking-[-0.02em]">
                   {previewItem.title}
@@ -305,12 +291,16 @@ export function GameShowcaseModal({
 
                 <dl className="mt-5 mb-0 flex flex-col gap-2.5 text-[13px]">
                   <div className="flex justify-between gap-3 pb-2.5 border-b border-[#F1F5F9]">
-                    <dt className="text-[#64748B] font-medium">Playable demo</dt>
-                    <dd className="m-0 text-[#0F172A] font-bold text-right">Coming soon</dd>
+                    <dt className="text-[#64748B] font-medium">Website preview</dt>
+                    <dd className="m-0 text-[#0F172A] font-bold text-right">Informational only</dd>
                   </div>
                   <div className="flex justify-between gap-3 pb-2.5 border-b border-[#F1F5F9]">
                     <dt className="text-[#64748B] font-medium">Customization</dt>
                     <dd className="m-0 text-[#0F172A] font-bold text-right">{previewItem.customizationCopy}</dd>
+                  </div>
+                  <div className="flex justify-between gap-3 pb-2.5 border-b border-[#F1F5F9]">
+                    <dt className="text-[#64748B] font-medium">Participant forms</dt>
+                    <dd className="m-0 text-[#0F172A] font-bold text-right">{previewItem.formSupportCopy}</dd>
                   </div>
                   <div className="flex justify-between gap-3 pb-2.5 border-b border-[#F1F5F9]">
                     <dt className="text-[#64748B] font-medium">Reward options</dt>

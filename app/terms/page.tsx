@@ -26,7 +26,7 @@ export default function TermsPage() {
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-[#0F172A] m-0">1. Website &amp; Interactive Demos</h2>
         <p className="m-0">
-          Content on this website is provided for general product information. The interactive Spin Wheel and Tap Reaction demos use sample rewards only—playing a demo does not enter a sweepstakes, create an account, reserve inventory, or issue a redeemable coupon or discount.
+          Content on this website is provided for general product information. The interactive Spin Wheel, Scratch Card, Tap Reaction, Brand Quiz, and Catch Drop demos use sample rewards only—playing a demo does not enter a sweepstakes, create an account, reserve inventory, or issue a redeemable coupon or discount.
         </p>
       </section>
 
@@ -58,10 +58,14 @@ export default function TermsPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-bold text-[#0F172A] m-0">5. Related Policies</h2>
+        <h2 className="text-xl font-bold text-[#0F172A] m-0">5. Related Policies &amp; Support</h2>
         <p className="m-0">
-          Please review our <Link href="/privacy" className="text-[#2563EB] font-semibold">Privacy Policy</Link> and{' '}
-          <Link href="/security" className="text-[#2563EB] font-semibold">Security Overview</Link> for details on how data and platform protections are implemented.
+          Please review our <Link href="/privacy" className="text-[#2563EB] font-semibold">Privacy Policy</Link>,{' '}
+          <Link href="/security" className="text-[#2563EB] font-semibold">Security Overview</Link>, and{' '}
+          <Link href="/support" className="text-[#2563EB] font-semibold">Support &amp; Documentation</Link> for details on how data and platform protections are implemented. For questions, email{' '}
+          <a href="mailto:support@gamiflow.com" className="text-[#1D4ED8] font-semibold underline">
+            support@gamiflow.com
+          </a>.
         </p>
       </section>
     </LegalPageShell>
