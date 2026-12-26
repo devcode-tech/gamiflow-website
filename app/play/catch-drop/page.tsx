@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { StaticDemoView } from '@/components/StaticDemoView';
 
 export const metadata: Metadata = {
-  title: 'Starlight Basket — Catch Drop | Gamiflow',
-  description: 'Play the Roast & Bloom Café Catch Drop arcade campaign in a browser-only static simulation.',
+  title: 'Forno Oven Rush — Catch Drop | Gamiflow',
+  description: 'Play the Forno Viva Pizzeria Catch Drop arcade campaign in an isolated browser simulation.',
   robots: { index: false, follow: false },
 };
 
@@ -13,15 +13,14 @@ export default function PlayCatchDropPage() {
       demoId="catch-drop"
       focusCardId="play-catch-drop"
       iframeSrc="/demos/catch-drop/index.html"
-      title="Starlight Basket — Catch Drop"
-      initialHeight={630}
+      title="Forno Oven Rush — Catch Drop"
       theme={{
-        pageBg: '#F6F7FB',
-        pageText: '#1E293B',
-        border: '#CBD5E1',
-        accent: '#2563EB',
-        spinnerTrack: '#CBD5E1',
-        backHoverBg: '#E2E8F0',
+        pageBg: '#231210',
+        pageText: '#FEF2F2',
+        border: 'rgba(220, 38, 38, 0.28)',
+        accent: '#DC2626',
+        spinnerTrack: 'rgba(254, 242, 242, 0.16)',
+        backHoverBg: '#3B1D1A',
       }}
     />
   );

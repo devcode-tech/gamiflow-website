@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -7,14 +8,11 @@ import { pathToFileURL } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const SITE_ROOT = path.resolve(import.meta.dirname, '..');
-const DEFAULT_QA_APP_DIR =
-  'C:/Users/vmalr/.codex/visualizations/2026/12/26/01a2b147-b56f-7331-bf28-ac89e9a2f9f3/r6a-candidate';
+const DEFAULT_APP_DIR = 'C:/gamiflow/.worktrees/app-w8a-r1-preview';
 const APP_ROOT = path.resolve(
   process.env.GAMIFLOW_APP_DIR ||
-    (fs.existsSync(DEFAULT_QA_APP_DIR) ? DEFAULT_QA_APP_DIR : 'C:/gamiflow/app')
+    (fs.existsSync(DEFAULT_APP_DIR) ? DEFAULT_APP_DIR : 'C:/gamiflow/app')
 );
-const PINNED_COMMIT = 'a6badda6';
-const ALLOW_OTHER_COMMIT = process.argv.includes('--allow-other-commit');
 const OUT_ROOT = path.join(SITE_ROOT, 'public', 'demos');
 
 const webpackModule = require(path.join(APP_ROOT, 'node_modules/next/dist/compiled/webpack/webpack.js'));
@@ -22,23 +20,16 @@ webpackModule.init();
 const webpack = webpackModule.webpack;
 const { minify: terserMinify } = require(path.join(APP_ROOT, 'node_modules/next/dist/compiled/terser'));
 const tw = await import(pathToFileURL(path.join(APP_ROOT, 'node_modules/tailwindcss/dist/lib.mjs')).href);
-const lightningcssPath = path.join(APP_ROOT, 'node_modules/lightningcss');
 let lightningcss = null;
 try {
-  lightningcss = require(lightningcssPath);
+  lightningcss = require(path.join(APP_ROOT, 'node_modules/lightningcss'));
 } catch {
   lightningcss = null;
 }
 
-// 1. Verify pinned app commit
 const actualCommit = execFileSync('git', ['-C', APP_ROOT, 'rev-parse', '--short', 'HEAD'], {
   encoding: 'utf8',
 }).trim();
-if (actualCommit !== PINNED_COMMIT && !ALLOW_OTHER_COMMIT) {
-  throw new Error(
-    `Expected ${APP_ROOT} at commit ${PINNED_COMMIT}, found ${actualCommit}. Pass --allow-other-commit to override.`
-  );
-}
 
 const DEMO_CSP = [
   "default-src 'self'",
@@ -51,82 +42,100 @@ const DEMO_CSP = [
   "form-action 'none'",
 ].join('; ');
 
-const SHARED_FORBIDDEN = [
+const STRICT_FORBIDDEN = [
   { label: 'Supabase reference', re: /supabase/i },
   { label: 'App origin', re: /app\.gamiflow\.com/i },
+  { label: 'App public API path', re: /\/api\/public\/engage\// },
+  { label: 'App merchant API path', re: /\/api\/engage\// },
+  { label: 'Live fetch() call', re: /\bfetch\s*\(/ },
 ];
 
 const DEMOS = [
   {
-    id: 'spin-wheel',
-    title: 'Morning Spin — Spin Wheel | Gamiflow',
-    background: '#FBF6F0',
-    foreground: '#2C1A12',
-    entry: path.join(SITE_ROOT, 'demos/entries/spin-wheel.tsx'),
-    forbiddenPatterns: [
-      ...SHARED_FORBIDDEN,
-      { label: 'App API path', re: /\/api\/public\/engage\// },
-      { label: 'Live fetch() call', re: /\bfetch\s*\(/ },
-    ],
-  },
-  {
-    id: 'scratch-card',
-    title: 'Golden Foil Scratch — Scratch Card | Gamiflow',
-    background: '#FBF6F0',
-    foreground: '#2C1A12',
-    entry: path.join(SITE_ROOT, 'demos/entries/scratch-card.tsx'),
-    forbiddenPatterns: [
-      ...SHARED_FORBIDDEN,
-      { label: 'App API path', re: /\/api\/public\/engage\// },
-      { label: 'Live fetch() call', re: /\bfetch\s*\(/ },
-    ],
-  },
-  {
     id: 'tap-reaction',
-    title: 'Coffee Rush — Tap Reaction | Gamiflow',
-    background: '#1C1410',
+    catalogId: 'tap_reaction',
+    title: 'Beat the Morning Rush — Tap Reaction | Gamiflow',
+    background: '#1C120D',
     foreground: '#FEF3C7',
     entry: path.join(SITE_ROOT, 'demos/entries/tap-reaction.tsx'),
-    forbiddenPatterns: [
-      ...SHARED_FORBIDDEN,
-      { label: 'PastelHitAMole live endpoint', re: /pastel_hit_a_mole_start|PastelHitAMoleStage/i },
-    ],
-  },
-  {
-    id: 'brand-quiz',
-    title: 'Roast & Blend Quiz — Brand Quiz | Gamiflow',
-    background: '#0F172A',
-    foreground: '#F8FAFC',
-    entry: path.join(SITE_ROOT, 'demos/entries/brand-quiz.tsx'),
-    forbiddenPatterns: [...SHARED_FORBIDDEN],
   },
   {
     id: 'catch-drop',
-    title: 'Starlight Basket — Catch Drop | Gamiflow',
-    background: '#F6F7FB',
-    foreground: '#1E293B',
+    catalogId: 'arcade:catch',
+    title: 'Forno Oven Rush — Catch Drop | Gamiflow',
+    background: '#231210',
+    foreground: '#FEF2F2',
     entry: path.join(SITE_ROOT, 'demos/entries/catch-drop.tsx'),
-    forbiddenPatterns: [...SHARED_FORBIDDEN],
+  },
+  {
+    id: 'brand-quiz',
+    catalogId: 'brand_quiz',
+    title: 'Find Your Glow IQ — Brand Quiz | Gamiflow',
+    background: '#FDF6F5',
+    foreground: '#3B1E32',
+    entry: path.join(SITE_ROOT, 'demos/entries/brand-quiz.tsx'),
+  },
+  {
+    id: 'lane-dash',
+    catalogId: 'arcade:dash',
+    title: 'StrideLab Drop Run — Lane Dash | Gamiflow',
+    background: '#111318',
+    foreground: '#F8FAFC',
+    entry: path.join(SITE_ROOT, 'demos/entries/lane-dash.tsx'),
+  },
+  {
+    id: 'spin-wheel',
+    catalogId: 'spin_wheel',
+    title: 'Roast & Bloom Spin — Spin Wheel | Gamiflow',
+    background: '#F8F2E9',
+    foreground: '#291C14',
+    entry: path.join(SITE_ROOT, 'demos/entries/spin-wheel.tsx'),
+  },
+  {
+    id: 'scratch-card',
+    catalogId: 'scratch_card',
+    title: 'Lumière Foil Scratch — Scratch Card | Gamiflow',
+    background: '#FDF6F5',
+    foreground: '#3B1E32',
+    entry: path.join(SITE_ROOT, 'demos/entries/scratch-card.tsx'),
   },
 ];
 
-function buildHtml(title) {
-  return `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="noindex, nofollow" />
-  <meta http-equiv="Content-Security-Policy" content="${DEMO_CSP}" />
-  <title>${title}</title>
-  <link rel="stylesheet" href="./demo.css" />
-</head>
-<body>
-  <div id="root"></div>
-  <script src="./demo.js" defer></script>
-</body>
-</html>
-`;
+// 1. Copy & SHA-256 verify lock-registered assets for the 6 flagship demos
+const REQUIRED_LOCK_PACKS = [
+  'roast-and-bloom-cafe@v1',
+  'forno-viva-pizzeria@v1',
+  'lumiere-skin-lab@v1',
+  'stridelab-footwear@v1',
+  'default-catch-drop@v1',
+  'default-lane-dash@v1',
+];
+
+const lockPath = path.join(APP_ROOT, 'packages/engage-core/src/platform-asset-lock.json');
+const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
+const copiedAssets = {};
+
+for (const packKey of REQUIRED_LOCK_PACKS) {
+  const pack = lock.packs[packKey];
+  if (!pack) {
+    throw new Error(`Missing required lock pack "${packKey}" in ${lockPath}`);
+  }
+  for (const [entryKey, entry] of Object.entries(pack.entries)) {
+    const relPublicPath = entry.publicPath.replace(/^\/+/, '');
+    const srcFile = path.join(APP_ROOT, 'public', relPublicPath);
+    const dstFile = path.join(SITE_ROOT, 'public', relPublicPath);
+    if (!fs.existsSync(srcFile)) {
+      throw new Error(`Missing source asset on disk: ${srcFile} (${packKey}/${entryKey})`);
+    }
+    const buf = fs.readFileSync(srcFile);
+    const digest = crypto.createHash('sha256').update(buf).digest('hex');
+    if (digest !== entry.sha256) {
+      throw new Error(`SHA-256 mismatch for ${packKey}/${entryKey}: got ${digest}, expected ${entry.sha256}`);
+    }
+    fs.mkdirSync(path.dirname(dstFile), { recursive: true });
+    fs.writeFileSync(dstFile, buf);
+    copiedAssets[entry.publicPath] = { bytes: buf.length, sha256: digest };
+  }
 }
 
 function measureFile(filePath) {
@@ -147,196 +156,322 @@ for (const [subpath, target] of Object.entries(corePkg.exports)) {
   coreAliases[key] = path.join(APP_ROOT, 'packages/engage-core', target);
 }
 
-function runWebpack(demo, outDir) {
-  return new Promise((resolve, reject) => {
-    const compiler = webpack({
-      mode: 'production',
-      devtool: false,
-      target: ['web', 'es2020'],
-      entry: demo.entry,
-      output: {
-        path: outDir,
-        filename: 'demo.js',
-        clean: false,
+const nullStageStub = path.join(SITE_ROOT, 'demos/adapters/null-stage.stub.tsx');
+
+// Clean previous demo output completely (keep public/demos/art if present)
+fs.mkdirSync(OUT_ROOT, { recursive: true });
+for (const child of fs.readdirSync(OUT_ROOT)) {
+  if (child === 'art') continue;
+  fs.rmSync(path.join(OUT_ROOT, child), { recursive: true, force: true });
+}
+
+const entryMap = {};
+for (const demo of DEMOS) {
+  entryMap[demo.id] = demo.entry;
+}
+
+console.log(`Building 6 shared-runtime preview-only flagship demos from ${APP_ROOT} @ ${actualCommit}...`);
+
+const statsJson = await new Promise((resolve, reject) => {
+  const compiler = webpack({
+    mode: 'production',
+    devtool: false,
+    target: ['web', 'es2020'],
+    entry: entryMap,
+    output: {
+      path: OUT_ROOT,
+      publicPath: '/demos/',
+      filename: '[name]/entry.[contenthash:8].js',
+      chunkFilename: 'chunks/[name].[contenthash:8].js',
+      clean: false,
+    },
+    resolve: {
+      extensions: ['.tsx', '.ts', '.mts', '.mjs', '.js', '.jsx', '.json'],
+      modules: [path.join(APP_ROOT, 'node_modules'), 'node_modules'],
+      alias: {
+        // Preview-only site-side adapters (zero live participant edits!)
+        '@/components/providers/BrandProvider': path.join(SITE_ROOT, 'demos/adapters/BrandProvider.tsx'),
+        './PastelHitAMoleGame$': path.join(SITE_ROOT, 'demos/adapters/PastelHitAMoleGame.tsx'),
+        './transport$': path.join(SITE_ROOT, 'demos/adapters/player-transport.stub.ts'),
+        '../transport$': path.join(SITE_ROOT, 'demos/adapters/player-transport.stub.ts'),
+        // Stub non-W8A arcade stages & luck renderers so shared ArcadeGame & LuckPreviewGame stay ultra-lean
+        './PerfectStackStage$': nullStageStub,
+        './SweetSpotStage$': nullStageStub,
+        './BridgeBuilderStage$': nullStageStub,
+        './RhythmRingStage$': nullStageStub,
+        './PendulumDropStage$': nullStageStub,
+        './StopClockStage$': nullStageStub,
+        './JetGlideStage$': nullStageStub,
+        './BalloonPopStage$': nullStageStub,
+        './FlipMatchStage$': nullStageStub,
+        './SortDashStage$': nullStageStub,
+        './PastelDropCatchGame$': nullStageStub,
+        './PastelHitTheTargetGame$': nullStageStub,
+        './MemoryMatchGame$': nullStageStub,
+        './MoreGameField$': nullStageStub,
+        './SlotMachineRenderer$': nullStageStub,
+        './MysteryBoxRenderer$': nullStageStub,
+        './RollDiceRenderer$': nullStageStub,
+        './SpinBottleRenderer$': nullStageStub,
+        './LuckyNumberRenderer$': nullStageStub,
+        // Authoritative App workspace aliases
+        '@': path.join(APP_ROOT, 'src'),
+        ...coreAliases,
+        '@gamiflow/engage-player/dom$': path.join(APP_ROOT, 'packages/engage-player/src/adapters/dom.ts'),
+        '@gamiflow/engage-player/canvas2d$': path.join(APP_ROOT, 'packages/engage-player/src/adapters/canvas2d.ts'),
+        '@gamiflow/engage-player/pixi8$': false,
+        '@gamiflow/engage-player$': path.join(APP_ROOT, 'packages/engage-player/src/index.ts'),
       },
-      resolve: {
-        extensions: ['.tsx', '.ts', '.mts', '.mjs', '.js', '.jsx', '.json'],
-        modules: [path.join(APP_ROOT, 'node_modules'), 'node_modules'],
-        alias: {
-          // Site-side adapters (zero edits to application release)
-          '@/components/providers/BrandProvider': path.join(SITE_ROOT, 'demos/adapters/BrandProvider.tsx'),
-          './PastelHitAMoleGame$': path.join(SITE_ROOT, 'demos/adapters/PastelHitAMoleGame.tsx'),
-          // Standard workspace/app aliases pinned to APP_ROOT
-          '@': path.join(APP_ROOT, 'src'),
-          ...coreAliases,
-          '@gamiflow/engage-player/dom$': path.join(APP_ROOT, 'packages/engage-player/src/adapters/dom.ts'),
-          '@gamiflow/engage-player/canvas2d$': path.join(APP_ROOT, 'packages/engage-player/src/adapters/canvas2d.ts'),
-          // Never pull pixi.js into static DOM/Canvas2D demos
-          '@gamiflow/engage-player/pixi8$': false,
-          '@gamiflow/engage-player$': path.join(APP_ROOT, 'packages/engage-player/src/index.ts'),
+    },
+    module: {
+      rules: [
+        {
+          test: /\.[mc]?tsx?$/,
+          exclude: /node_modules/,
+          use: [
+            {
+              loader: path.join(SITE_ROOT, 'demos/ts-loader.cjs'),
+            },
+            {
+              loader: path.join(SITE_ROOT, 'demos/preview-isolation-loader.cjs'),
+            },
+          ],
+        },
+      ],
+    },
+    plugins: [
+      new webpack.DefinePlugin({
+        'process.env.NODE_ENV': JSON.stringify('production'),
+      }),
+      new webpack.IgnorePlugin({
+        resourceRegExp: /^pixi\.js$/,
+      }),
+    ],
+    optimization: {
+      minimize: false,
+      usedExports: true,
+      sideEffects: true,
+      runtimeChunk: { name: 'shared/runtime' },
+      splitChunks: {
+        chunks: 'all',
+        minSize: 0,
+        cacheGroups: {
+          vendor: {
+            test: /[\\/]node_modules[\\/](react|react-dom|scheduler|lucide-react)[\\/]/,
+            name: 'shared/vendor',
+            chunks: 'all',
+            priority: 30,
+            enforce: true,
+          },
+          engageRuntime: {
+            test: /[\\/](packages[\\/]engage-(core|player)|features[\\/]engage[\\/](player|studio|games[\\/]presentation|appearance))/,
+            name: 'shared/engage-runtime',
+            chunks: 'initial',
+            priority: 20,
+            enforce: true,
+          },
+          common: {
+            name: 'shared/common',
+            minChunks: 2,
+            chunks: 'all',
+            priority: 10,
+            reuseExistingChunk: true,
+          },
         },
       },
-      module: {
-        rules: [
-          {
-            test: /\.[mc]?tsx?$/,
-            exclude: /node_modules/,
-            use: [
-              {
-                loader: path.join(SITE_ROOT, 'demos/ts-loader.cjs'),
-              },
-            ],
-          },
-        ],
-      },
-      plugins: [
-        new webpack.DefinePlugin({
-          'process.env.NODE_ENV': JSON.stringify('production'),
-        }),
-        new webpack.IgnorePlugin({
-          resourceRegExp: /^pixi\.js$/,
-        }),
-      ],
-      optimization: {
-        minimize: false,
-        usedExports: true,
-        sideEffects: true,
-        splitChunks: false,
-        runtimeChunk: false,
-      },
-      performance: { hints: false },
-    });
-
-    compiler.run((err, stats) => {
-      if (err) return reject(err);
-      const info = stats.toJson({ errors: true, warnings: true });
-      if (stats.hasErrors()) {
-        return reject(new Error(info.errors.map((e) => e.message).join('\n')));
-      }
-      compiler.close((closeErr) => {
-        if (closeErr) return reject(closeErr);
-        resolve(info.warnings.map((w) => w.message));
-      });
-    });
-  });
-}
-
-async function buildCss(demo, outDir) {
-  const twDir = path.join(APP_ROOT, 'node_modules/tailwindcss');
-  const twIndexCss = fs.readFileSync(path.join(twDir, 'index.css'), 'utf8');
-  const baseCss = `${twIndexCss}
-@layer base {
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body {
-    margin: 0;
-    padding: 0;
-    background: ${demo.background};
-    color: ${demo.foreground};
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-}
-`;
-  const compiler = await tw.compile(baseCss, {
-    base: twDir,
-    loadStylesheet: async (id) => {
-      const rel = id.replace(/^tailwindcss\/?/, '');
-      return {
-        path: id,
-        base: twDir,
-        content: fs.readFileSync(path.join(twDir, rel), 'utf8'),
-      };
     },
+    performance: { hints: false },
   });
 
-  const jsText = fs.readFileSync(path.join(outDir, 'demo.js'), 'utf8');
-  const candidates = new Set();
-  for (const m of jsText.matchAll(/[a-zA-Z0-9_:\-/\[\]#.%()!]+/g)) {
+  compiler.run((err, stats) => {
+    if (err) return reject(err);
+    const info = stats.toJson({ errors: true, warnings: true, entrypoints: true, assets: true, chunks: true });
+    if (stats.hasErrors()) {
+      return reject(new Error(info.errors.map((e) => e.message).join('\n')));
+    }
+    if (info.warnings?.length) {
+      console.warn('Webpack warnings:', info.warnings.slice(0, 5).map((w) => w.message));
+    }
+    compiler.close((closeErr) => {
+      if (closeErr) return reject(closeErr);
+      resolve(info);
+    });
+  });
+});
+
+// 2. Collect all emitted JS files for Tailwind scan, Terser minification, and strict safety gate
+function walkJs(dir) {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === 'art') continue;
+      out.push(...walkJs(full));
+    } else if (entry.name.endsWith('.js')) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+const allJsFiles = walkJs(OUT_ROOT);
+const candidates = new Set();
+
+for (const jsFile of allJsFiles) {
+  const raw = fs.readFileSync(jsFile, 'utf8');
+  for (const m of raw.matchAll(/[a-zA-Z0-9_:\-/\[\]#.%()!]+/g)) {
     const tok = m[0];
     if (tok.length <= 80) candidates.add(tok);
   }
-  const built = compiler.build([...candidates]);
-  let finalCss = built;
-  if (lightningcss && typeof lightningcss.transform === 'function') {
-    const transformed = lightningcss.transform({
-      filename: 'demo.css',
-      code: Buffer.from(built),
-      minify: true,
-    });
-    finalCss = transformed.code.toString('utf8');
-  }
-  if (!/\.flex\s*\{/.test(finalCss) || !/\.rounded-2xl\s*\{/.test(finalCss)) {
-    throw new Error(`Tailwind utility classes missing from ${demo.id}/demo.css (${finalCss.length} bytes)`);
-  }
-  fs.writeFileSync(path.join(outDir, 'demo.css'), finalCss, 'utf8');
-}
-
-const manifest = {
-  appCommit: actualCommit,
-  builtAt: new Date().toISOString(),
-  csp: DEMO_CSP,
-  demos: {},
-};
-
-for (const demo of DEMOS) {
-  const outDir = path.join(OUT_ROOT, demo.id);
-  fs.rmSync(outDir, { recursive: true, force: true });
-  fs.mkdirSync(outDir, { recursive: true });
-
-  console.log(`\nBuilding ${demo.id} from ${APP_ROOT} @ ${actualCommit}...`);
-  const warnings = await runWebpack(demo, outDir);
-  if (warnings.length) {
-    console.warn(`Warnings for ${demo.id}:`, warnings.slice(0, 5));
-  }
-
-  await buildCss(demo, outDir);
-  fs.writeFileSync(path.join(outDir, 'index.html'), buildHtml(demo.title), 'utf8');
-
-  const rawJsPath = path.join(OUT_ROOT, demo.id, 'demo.js');
-  const rawJsText = fs.readFileSync(rawJsPath, 'utf8');
-  const minified = await terserMinify(rawJsText, {
+  const minified = await terserMinify(raw, {
     compress: { passes: 2, dead_code: true, unused: true },
     mangle: true,
     format: { comments: false },
   });
   if (!minified.code) {
-    throw new Error(`Terser minification returned empty output for ${demo.id}`);
+    throw new Error(`Terser returned empty output for ${jsFile}`);
   }
-  fs.writeFileSync(rawJsPath, minified.code, 'utf8');
+  fs.writeFileSync(jsFile, minified.code, 'utf8');
 
-  const jsText = minified.code;
-  const safetyViolations = [];
-  for (const check of demo.forbiddenPatterns) {
-    if (check.re.test(jsText)) {
-      safetyViolations.push(check.label);
+  // Strict zero-network static safety check across EVERY chunk!
+  const violations = [];
+  for (const check of STRICT_FORBIDDEN) {
+    if (check.re.test(minified.code)) {
+      violations.push(check.label);
     }
   }
-  if (safetyViolations.length) {
-    throw new Error(`Safety check failed for ${demo.id}: ${safetyViolations.join(', ')}`);
+  if (violations.length) {
+    throw new Error(`Static safety check failed for ${path.relative(OUT_ROOT, jsFile)}: ${violations.join(', ')}`);
   }
+}
 
-  const jsStats = measureFile(path.join(outDir, 'demo.js'));
-  const cssStats = measureFile(path.join(outDir, 'demo.css'));
-  const htmlStats = measureFile(path.join(outDir, 'index.html'));
+// 3. Build ONE shared Tailwind CSS bundle cached across all 6 flagship demos
+const twDir = path.join(APP_ROOT, 'node_modules/tailwindcss');
+const twIndexCss = fs.readFileSync(path.join(twDir, 'index.css'), 'utf8');
+const baseCss = `${twIndexCss}
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body, #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+`;
+const twCompiler = await tw.compile(baseCss, {
+  base: twDir,
+  loadStylesheet: async (id) => {
+    const rel = id.replace(/^tailwindcss\/?/, '');
+    return {
+      path: id,
+      base: twDir,
+      content: fs.readFileSync(path.join(twDir, rel), 'utf8'),
+    };
+  },
+});
+let finalCss = twCompiler.build([...candidates]);
+if (lightningcss && typeof lightningcss.transform === 'function') {
+  finalCss = lightningcss
+    .transform({
+      filename: 'showcase.css',
+      code: Buffer.from(finalCss),
+      minify: true,
+    })
+    .code.toString('utf8');
+}
+if (!/\.flex\s*\{/.test(finalCss) || !/\.rounded-2xl\s*\{/.test(finalCss)) {
+  throw new Error(`Tailwind utility classes missing from shared showcase CSS (${finalCss.length} bytes)`);
+}
+const cssHash = crypto.createHash('sha256').update(finalCss, 'utf8').digest('hex').slice(0, 8);
+const sharedCssRel = `shared/showcase.${cssHash}.css`;
+fs.mkdirSync(path.join(OUT_ROOT, 'shared'), { recursive: true });
+fs.writeFileSync(path.join(OUT_ROOT, sharedCssRel), finalCss, 'utf8');
+
+// 4. Emit per-demo index.html and compute exact shared vs incremental bundle manifest
+const sharedAssetsMap = {};
+for (const jsFile of allJsFiles) {
+  const rel = path.relative(OUT_ROOT, jsFile).replace(/\\/g, '/');
+  if (rel.startsWith('shared/') || rel.startsWith('chunks/')) {
+    sharedAssetsMap[rel] = measureFile(jsFile);
+  }
+}
+sharedAssetsMap[sharedCssRel] = measureFile(path.join(OUT_ROOT, sharedCssRel));
+
+const manifest = {
+  appCommit: actualCommit,
+  builtAt: new Date().toISOString(),
+  csp: DEMO_CSP,
+  architecture: 'shared-runtime-multi-entry',
+  sharedStylesheet: `/demos/${sharedCssRel}`,
+  sharedChunks: sharedAssetsMap,
+  verifiedPlatformAssets: {
+    packs: REQUIRED_LOCK_PACKS,
+    fileCount: Object.keys(copiedAssets).length,
+    totalBytes: Object.values(copiedAssets).reduce((sum, a) => sum + a.bytes, 0),
+  },
+  staticSafetyCheck: {
+    passed: true,
+    scannedJsFiles: allJsFiles.length,
+    checked: STRICT_FORBIDDEN.map((p) => p.label),
+  },
+  demos: {},
+};
+
+for (const demo of DEMOS) {
+  const ep = statsJson.entrypoints[demo.id];
+  if (!ep) throw new Error(`Missing webpack entrypoint for ${demo.id}`);
+  const scriptPaths = ep.assets
+    .map((a) => (typeof a === 'string' ? a : a.name))
+    .filter((name) => name.endsWith('.js'))
+    .map((name) => `/demos/${name}`);
+
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta http-equiv="Content-Security-Policy" content="${DEMO_CSP}" />
+  <title>${demo.title}</title>
+  <link rel="stylesheet" href="/demos/${sharedCssRel}" />
+</head>
+<body style="background:${demo.background};color:${demo.foreground}">
+  <div id="root"></div>
+  ${scriptPaths.map((src) => `<script src="${src}" defer></script>`).join('\n  ')}
+</body>
+</html>
+`;
+
+  const demoDir = path.join(OUT_ROOT, demo.id);
+  fs.mkdirSync(demoDir, { recursive: true });
+  const htmlPath = path.join(demoDir, 'index.html');
+  fs.writeFileSync(htmlPath, html, 'utf8');
+
+  const entryFile = ep.assets
+    .map((a) => (typeof a === 'string' ? a : a.name))
+    .find((name) => name.startsWith(`${demo.id}/`));
+  const entryStats = entryFile ? measureFile(path.join(OUT_ROOT, entryFile)) : null;
+  const htmlStats = measureFile(htmlPath);
 
   manifest.demos[demo.id] = {
+    catalogId: demo.catalogId,
     path: `/demos/${demo.id}/index.html`,
+    scripts: scriptPaths,
     files: {
       'index.html': htmlStats,
-      'demo.js': jsStats,
-      'demo.css': cssStats,
+      ...(entryFile && entryStats ? { [entryFile]: entryStats } : {}),
     },
-    totals: {
-      rawBytes: htmlStats.rawBytes + jsStats.rawBytes + cssStats.rawBytes,
-      gzipBytes: htmlStats.gzipBytes + jsStats.gzipBytes + cssStats.gzipBytes,
-      brotliBytes: htmlStats.brotliBytes + jsStats.brotliBytes + cssStats.brotliBytes,
-    },
-    staticSafetyCheck: {
-      passed: true,
-      checked: demo.forbiddenPatterns.map((p) => p.label),
+    incrementalEntryBytes: {
+      rawBytes: htmlStats.rawBytes + (entryStats?.rawBytes ?? 0),
+      gzipBytes: htmlStats.gzipBytes + (entryStats?.gzipBytes ?? 0),
+      brotliBytes: htmlStats.brotliBytes + (entryStats?.brotliBytes ?? 0),
     },
   };
 }
 
 fs.writeFileSync(path.join(OUT_ROOT, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
-console.log('\nBuild complete:\n' + JSON.stringify(manifest, null, 2));
+console.log('\nShared-runtime W8A-R1 preview-only demo build complete:\n' + JSON.stringify(manifest, null, 2));

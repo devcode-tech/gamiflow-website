@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { StaticDemoView } from '@/components/StaticDemoView';
 
 export const metadata: Metadata = {
-  title: 'Roast & Blend Quiz — Brand Quiz | Gamiflow',
-  description: 'Play the Roast & Bloom Café Brand Quiz campaign in a browser-only static simulation.',
+  title: 'Find Your Glow IQ — Brand Quiz | Gamiflow',
+  description: 'Play the Lumière Skin Lab Brand Quiz campaign in an isolated browser simulation.',
   robots: { index: false, follow: false },
 };
 
@@ -13,15 +13,14 @@ export default function PlayBrandQuizPage() {
       demoId="brand-quiz"
       focusCardId="play-brand-quiz"
       iframeSrc="/demos/brand-quiz/index.html"
-      title="Roast & Blend Quiz — Brand Quiz"
-      initialHeight={640}
+      title="Find Your Glow IQ — Brand Quiz"
       theme={{
-        pageBg: '#0F172A',
-        pageText: '#F8FAFC',
-        border: 'rgba(148, 163, 184, 0.24)',
-        accent: '#6366F1',
-        spinnerTrack: 'rgba(248, 250, 252, 0.16)',
-        backHoverBg: 'rgba(255, 255, 255, 0.08)',
+        pageBg: '#FDF6F5',
+        pageText: '#3B1E32',
+        border: 'rgba(184, 90, 103, 0.24)',
+        accent: '#B85A67',
+        spinnerTrack: 'rgba(59, 30, 50, 0.14)',
+        backHoverBg: '#F6E7E5',
       }}
     />
   );

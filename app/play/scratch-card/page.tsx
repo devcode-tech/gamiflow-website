@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { StaticDemoView } from '@/components/StaticDemoView';
 
 export const metadata: Metadata = {
-  title: 'Golden Foil Scratch — Scratch Card | Gamiflow',
-  description: 'Play the Roast & Bloom Café Scratch Card campaign in a browser-only static simulation.',
+  title: 'Lumière Foil Scratch — Scratch Card | Gamiflow',
+  description: 'Play the premium Gamiflow Scratch Card campaign in an isolated browser simulation.',
   robots: { index: false, follow: false },
 };
 
@@ -13,15 +13,14 @@ export default function PlayScratchCardPage() {
       demoId="scratch-card"
       focusCardId="play-scratch-card"
       iframeSrc="/demos/scratch-card/index.html"
-      title="Golden Foil Scratch — Scratch Card"
-      initialHeight={600}
+      title="Lumière Foil Scratch — Scratch Card"
       theme={{
-        pageBg: '#FBF6F0',
-        pageText: '#2C1A12',
-        border: '#E8D8C8',
-        accent: '#B45309',
-        spinnerTrack: '#E8D8C8',
-        backHoverBg: '#F3EAE0',
+        pageBg: '#FDF6F5',
+        pageText: '#3B1E32',
+        border: 'rgba(184, 90, 103, 0.24)',
+        accent: '#B85A67',
+        spinnerTrack: 'rgba(59, 30, 50, 0.14)',
+        backHoverBg: '#F6E7E5',
       }}
     />
   );

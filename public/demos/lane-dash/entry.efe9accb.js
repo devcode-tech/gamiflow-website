@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkgami_web=globalThis.webpackChunkgami_web||[]).push([[730],{1156:(a,e,s)=>{(0,s(5230).D)({demoId:"lane-dash",catalogId:"arcade:dash"})}},a=>{a.O(0,[229,593,648],(()=>(1156,a(a.s=1156)))),a.O()}]);

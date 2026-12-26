@@ -15,9 +15,28 @@ const nextConfig = {
     ],
   },
   async headers() {
-    if (isProduction) return [];
+    const immutableAssetHeaders = [
+      {
+        source: '/demos/shared/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
+        source: '/demos/chunks/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
+        source: '/engage-packs/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
+        source: '/engage-defaults/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+    ];
+    if (isProduction) return immutableAssetHeaders;
     // Keep Preview and non-production deployments non-indexable at the HTTP layer as well.
     return [
+      ...immutableAssetHeaders,
       {
         source: '/:path*',
         headers: [

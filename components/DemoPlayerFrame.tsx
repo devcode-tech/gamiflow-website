@@ -1,11 +1,24 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import type { PlayableDemoId } from '@/lib/game-catalog';
 
-const MIN_DEMO_HEIGHT = 120;
-const MAX_DEMO_HEIGHT = 1600;
+export type DemoViewportMode = 'mobile' | 'desktop';
+export type DemoLuckOutcomeMode = 'win' | 'no_win' | 'weighted';
+
+export interface DemoRuntimeStateMessage {
+  readonly catalogId: string;
+  readonly presetId: string;
+  readonly presetLabel: string;
+  readonly presetScope: 'full' | 'shell_only' | 'default';
+  readonly colorMode: 'light' | 'dark';
+  readonly muted: boolean;
+  readonly phase: 'start' | 'gameplay' | 'end' | 'reward';
+  readonly reducedMotion: boolean;
+  readonly experienceName: string;
+  readonly brandName: string | null;
+}
 
 export interface DemoPlayerFrameProps {
   demoId: PlayableDemoId;
@@ -14,27 +27,37 @@ export interface DemoPlayerFrameProps {
   backgroundColor: string;
   accentColor: string;
   spinnerTrack: string;
-  initialHeight?: number;
-  reloadNonce?: number;
+  presetId?: string;
+  viewportMode?: DemoViewportMode;
+  luckOutcomeMode?: DemoLuckOutcomeMode;
+  restartNonce?: number;
+  onStateChange?: (state: DemoRuntimeStateMessage) => void;
   className?: string;
 }
 
-export function isValidDemoHeightMessage(
+export function isValidDemoStateMessage(
   event: MessageEvent,
   expectedOrigin: string,
   expectedSource: Window | null,
   expectedDemoId: PlayableDemoId
-): number | null {
+): DemoRuntimeStateMessage | null {
   if (event.origin !== expectedOrigin) return null;
   if (!expectedSource || event.source !== expectedSource) return null;
   const payload = event.data;
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return null;
-  const candidate = payload as { type?: unknown; demoId?: unknown; height?: unknown };
-  if (candidate.type !== 'gamiflow-demo-height') return null;
+  const candidate = payload as { type?: unknown; demoId?: unknown; snapshot?: unknown };
+  if (candidate.type !== 'gf-demo-state') return null;
   if (candidate.demoId !== expectedDemoId) return null;
-  if (typeof candidate.height !== 'number' || !Number.isFinite(candidate.height)) return null;
-  if (candidate.height < MIN_DEMO_HEIGHT || candidate.height > MAX_DEMO_HEIGHT) return null;
-  return Math.ceil(candidate.height) + 4;
+  if (!candidate.snapshot || typeof candidate.snapshot !== 'object') return null;
+  const snap = candidate.snapshot as Record<string, unknown>;
+  if (
+    typeof snap.presetId !== 'string' ||
+    (snap.colorMode !== 'light' && snap.colorMode !== 'dark') ||
+    (snap.phase !== 'start' && snap.phase !== 'gameplay' && snap.phase !== 'end' && snap.phase !== 'reward')
+  ) {
+    return null;
+  }
+  return snap as unknown as DemoRuntimeStateMessage;
 }
 
 export function DemoPlayerFrame({
@@ -44,40 +67,97 @@ export function DemoPlayerFrame({
   backgroundColor,
   accentColor,
   spinnerTrack,
-  initialHeight = 560,
-  reloadNonce = 0,
+  presetId,
+  viewportMode = 'mobile',
+  luckOutcomeMode = 'win',
+  restartNonce = 0,
+  onStateChange,
   className = '',
 }: DemoPlayerFrameProps) {
   const prefersReducedMotion = useReducedMotion();
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
-  const [frameHeight, setFrameHeight] = useState(initialHeight);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [bridgeConnected, setBridgeConnected] = useState(false);
+
+  // Compute initial src only when demoId changes so preset/viewport switches happen via instant postMessage (zero iframe reload!)
+  const resolvedInitialSrc = React.useMemo(() => {
+    const qs = new URLSearchParams();
+    if (presetId) qs.set('preset', presetId);
+    qs.set('viewport', viewportMode);
+    const str = qs.toString();
+    return str ? `${iframeSrc}?${str}` : iframeSrc;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [demoId, iframeSrc]);
 
   useEffect(() => {
-    setFrameHeight(initialHeight);
     setStatus('loading');
-  }, [demoId, iframeSrc, initialHeight, reloadNonce]);
+    setBridgeConnected(false);
+  }, [resolvedInitialSrc]);
+
+  const postCommand = useCallback(
+    (cmd: Record<string, unknown>) => {
+      const target = iframeRef.current?.contentWindow;
+      if (!target) return;
+      target.postMessage(
+        {
+          type: 'gf-demo-cmd',
+          demoId,
+          ...cmd,
+        },
+        window.location.origin
+      );
+    },
+    [demoId]
+  );
+
+  // Sync preset changes seamlessly via postMessage once iframe bridge is connected
+  useEffect(() => {
+    if (!bridgeConnected || !presetId) return;
+    postCommand({ cmd: 'set-preset', presetId });
+  }, [presetId, bridgeConnected, postCommand]);
+
+  // Sync viewport profile changes seamlessly via postMessage once iframe bridge is connected
+  useEffect(() => {
+    if (!bridgeConnected) return;
+    postCommand({ cmd: 'set-viewport', viewportProfile: viewportMode });
+  }, [viewportMode, bridgeConnected, postCommand]);
+
+  // Sync Luck outcome simulation mode seamlessly via postMessage
+  useEffect(() => {
+    if (!bridgeConnected) return;
+    postCommand({ cmd: 'set-luck-outcome', luckOutcomeMode });
+  }, [luckOutcomeMode, bridgeConnected, postCommand]);
+
+  // Trigger clean restart via postMessage (avoids full iframe reload!)
+  useEffect(() => {
+    if (!bridgeConnected || restartNonce === 0) return;
+    postCommand({ cmd: 'restart' });
+  }, [restartNonce, bridgeConnected, postCommand]);
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
-      const nextHeight = isValidDemoHeightMessage(
+      const snap = isValidDemoStateMessage(
         event,
         window.location.origin,
         iframeRef.current?.contentWindow ?? null,
         demoId
       );
-      if (nextHeight === null) return;
-      setFrameHeight((prev) => (Math.abs(prev - nextHeight) <= 1 ? prev : nextHeight));
+      if (!snap) return;
+      setBridgeConnected(true);
       setStatus('ready');
+      onStateChange?.(snap);
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
-  }, [demoId, reloadNonce]);
+  }, [demoId, onStateChange]);
 
   return (
     <div
-      className={`relative w-full max-w-[520px] mx-auto overflow-hidden ${className}`}
-      style={{ minHeight: `${frameHeight}px`, backgroundColor }}
+      data-testid="demo-player-frame"
+      data-demo-id={demoId}
+      data-viewport-mode={viewportMode}
+      className={`relative h-full w-full overflow-hidden ${className}`}
+      style={{ backgroundColor }}
     >
       {status === 'loading' && (
         <div
@@ -87,7 +167,7 @@ export function DemoPlayerFrame({
           style={{ backgroundColor }}
         >
           <span
-            className={`w-7 h-7 rounded-full border-[3px] ${
+            className={`h-7 w-7 rounded-full border-[3px] ${
               prefersReducedMotion ? '' : 'animate-spin'
             }`}
             style={{
@@ -108,13 +188,13 @@ export function DemoPlayerFrame({
           className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 p-6 text-center"
           style={{ backgroundColor }}
         >
-          <p className="text-sm font-semibold m-0">
+          <p className="m-0 text-sm font-semibold">
             Unable to load {title} right now.
           </p>
           <button
             type="button"
             onClick={() => setStatus('loading')}
-            className="rounded-full px-5 min-h-[42px] text-sm font-bold text-white border-0 cursor-pointer"
+            className="min-h-[42px] cursor-pointer rounded-full border-0 px-5 text-sm font-bold text-white"
             style={{ backgroundColor: accentColor }}
           >
             Retry demo
@@ -123,21 +203,18 @@ export function DemoPlayerFrame({
       )}
 
       <iframe
-        key={`${demoId}-${reloadNonce}`}
+        key={demoId}
         ref={iframeRef}
         title={title}
-        src={iframeSrc}
+        src={resolvedInitialSrc}
         sandbox="allow-scripts allow-same-origin"
         scrolling="no"
         onLoad={() => setStatus('ready')}
         onError={() => setStatus('error')}
-        className={`block w-full border-0 overflow-hidden transition-opacity ${
+        className={`block h-full w-full overflow-hidden border-0 transition-opacity ${
           prefersReducedMotion ? 'duration-0' : 'duration-200'
         } ${status === 'ready' ? 'opacity-100' : 'opacity-0'}`}
-        style={{
-          height: `${frameHeight}px`,
-          backgroundColor,
-        }}
+        style={{ backgroundColor }}
       />
     </div>
   );

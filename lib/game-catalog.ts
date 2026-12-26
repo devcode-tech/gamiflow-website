@@ -8,16 +8,26 @@ export type GameCategoryId =
   | 'seasonal';
 
 export type PlayableDemoId =
-  | 'spin-wheel'
-  | 'scratch-card'
   | 'tap-reaction'
+  | 'catch-drop'
   | 'brand-quiz'
-  | 'catch-drop';
+  | 'lane-dash'
+  | 'spin-wheel'
+  | 'scratch-card';
 
 export type ArtworkKind = 'studio_v1';
 
+export interface DemoPresetOption {
+  readonly presetId: string;
+  readonly label: string;
+  readonly shortLabel: string;
+  readonly scope: 'full' | 'shell_only' | 'default';
+  readonly preferredColorMode: 'light' | 'dark';
+}
+
 export interface PlayableDemoConfig {
   readonly demoId: PlayableDemoId;
+  readonly catalogId: string;
   readonly shortLabel: string;
   readonly campaignTitle: string;
   readonly presetLabel: string;
@@ -32,6 +42,9 @@ export interface PlayableDemoConfig {
   readonly accentColor: string;
   readonly spinnerTrack: string;
   readonly summary: string;
+  readonly defaultPresetId: string;
+  readonly presets: ReadonlyArray<DemoPresetOption>;
+  readonly supportsOutcomeMode?: boolean;
   readonly details: ReadonlyArray<readonly [string, string]>;
 }
 
@@ -79,25 +92,164 @@ export const GAME_CATEGORY_LABELS: Record<Exclude<GameCategoryId, 'all'>, string
 };
 
 export const PLAYABLE_DEMOS: Record<PlayableDemoId, PlayableDemoConfig> = {
+  'tap-reaction': {
+    demoId: 'tap-reaction',
+    catalogId: 'tap_reaction',
+    shortLabel: 'Tap Reaction',
+    campaignTitle: 'Beat the Morning Rush',
+    presetLabel: 'Roast & Bloom Café',
+    iframeSrc: '/demos/tap-reaction/index.html',
+    sharePath: '/play/tap-reaction',
+    focusCardId: 'play-tap-reaction',
+    initialHeight: 660,
+    colorTheme: 'dark',
+    pageBg: '#1C120D',
+    pageText: '#FEF3C7',
+    borderColor: 'rgba(217, 119, 6, 0.28)',
+    accentColor: '#D97706',
+    spinnerTrack: 'rgba(254, 243, 199, 0.16)',
+    summary:
+      'Fast reflex sprint rendered from the real Gamiflow Tap Reaction engine with the full Roast & Bloom Café art pack.',
+    defaultPresetId: 'roast-and-bloom-cafe',
+    presets: [
+      { presetId: 'roast-and-bloom-cafe', label: 'Roast & Bloom Café', shortLabel: 'Roast & Bloom', scope: 'full', preferredColorMode: 'dark' },
+      { presetId: 'forno-viva-pizzeria', label: 'Forno Viva (Shell)', shortLabel: 'Forno Viva', scope: 'shell_only', preferredColorMode: 'dark' },
+      { presetId: 'stridelab-footwear', label: 'StrideLab (Shell)', shortLabel: 'StrideLab', scope: 'shell_only', preferredColorMode: 'dark' },
+      { presetId: 'clean_default', label: 'Clean Default', shortLabel: 'Clean Default', scope: 'default', preferredColorMode: 'light' },
+    ],
+    details: [
+      ['Primary pack', 'Roast & Bloom Café · Full Pack'],
+      ['Format', 'Tap Reaction · Game Studio'],
+      ['Reward rules', 'Everyone, score, or chance'],
+      ['Forms flow', 'Before and/or after play'],
+      ['Shareable link', '/play/tap-reaction'],
+    ],
+  },
+  'catch-drop': {
+    demoId: 'catch-drop',
+    catalogId: 'arcade:catch',
+    shortLabel: 'Catch Drop',
+    campaignTitle: 'Forno Oven Rush',
+    presetLabel: 'Forno Viva Pizzeria',
+    iframeSrc: '/demos/catch-drop/index.html',
+    sharePath: '/play/catch-drop',
+    focusCardId: 'play-catch-drop',
+    initialHeight: 660,
+    colorTheme: 'dark',
+    pageBg: '#231210',
+    pageText: '#FEF2F2',
+    borderColor: 'rgba(220, 38, 38, 0.28)',
+    accentColor: '#DC2626',
+    spinnerTrack: 'rgba(254, 242, 242, 0.16)',
+    summary:
+      'Canvas 2D Catch Drop arcade challenge rendered directly from the Gamiflow Engage Modern Arcade stage with the Forno Viva Pizzeria pack.',
+    defaultPresetId: 'forno-viva-pizzeria',
+    presets: [
+      { presetId: 'forno-viva-pizzeria', label: 'Forno Viva Pizzeria', shortLabel: 'Forno Viva', scope: 'full', preferredColorMode: 'dark' },
+      { presetId: 'roast-and-bloom-cafe', label: 'Roast & Bloom (Shell)', shortLabel: 'Roast & Bloom', scope: 'shell_only', preferredColorMode: 'dark' },
+      { presetId: 'clean_default', label: 'Clean Default', shortLabel: 'Clean Default', scope: 'default', preferredColorMode: 'light' },
+    ],
+    details: [
+      ['Primary pack', 'Forno Viva Pizzeria · Full Pack'],
+      ['Format', 'Catch Drop · Modern Arcade'],
+      ['Reward rules', 'Everyone who completes'],
+      ['Forms flow', 'Before-play only (optional)'],
+      ['Shareable link', '/play/catch-drop'],
+    ],
+  },
+  'brand-quiz': {
+    demoId: 'brand-quiz',
+    catalogId: 'brand_quiz',
+    shortLabel: 'Brand Quiz',
+    campaignTitle: 'Find Your Glow IQ',
+    presetLabel: 'Lumière Skin Lab',
+    iframeSrc: '/demos/brand-quiz/index.html',
+    sharePath: '/play/brand-quiz',
+    focusCardId: 'play-brand-quiz',
+    initialHeight: 660,
+    colorTheme: 'light',
+    pageBg: '#FDF6F5',
+    pageText: '#3B1E32',
+    borderColor: 'rgba(184, 90, 103, 0.24)',
+    accentColor: '#B85A67',
+    spinnerTrack: 'rgba(59, 30, 50, 0.14)',
+    summary:
+      'Editorial 3-question skincare trivia rendered from the real Gamiflow Brand Quiz engine with the Lumière Skin Lab pack (live campaigns grade answers server-side).',
+    defaultPresetId: 'lumiere-skin-lab',
+    presets: [
+      { presetId: 'lumiere-skin-lab', label: 'Lumière Skin Lab', shortLabel: 'Lumière', scope: 'full', preferredColorMode: 'light' },
+      { presetId: 'roast-and-bloom-cafe', label: 'Roast & Bloom (Shell)', shortLabel: 'Roast & Bloom', scope: 'shell_only', preferredColorMode: 'dark' },
+      { presetId: 'stridelab-footwear', label: 'StrideLab (Shell)', shortLabel: 'StrideLab', scope: 'shell_only', preferredColorMode: 'dark' },
+      { presetId: 'clean_default', label: 'Clean Default', shortLabel: 'Clean Default', scope: 'default', preferredColorMode: 'light' },
+    ],
+    details: [
+      ['Primary pack', 'Lumière Skin Lab · Full Pack'],
+      ['Format', 'Brand Quiz · Discovery'],
+      ['Reward rules', 'Everyone, score, or chance'],
+      ['Forms flow', 'Before and/or after play'],
+      ['Shareable link', '/play/brand-quiz'],
+    ],
+  },
+  'lane-dash': {
+    demoId: 'lane-dash',
+    catalogId: 'arcade:dash',
+    shortLabel: 'Lane Dash',
+    campaignTitle: 'StrideLab Drop Run',
+    presetLabel: 'StrideLab Footwear',
+    iframeSrc: '/demos/lane-dash/index.html',
+    sharePath: '/play/lane-dash',
+    focusCardId: 'play-lane-dash',
+    initialHeight: 660,
+    colorTheme: 'dark',
+    pageBg: '#111318',
+    pageText: '#F8FAFC',
+    borderColor: 'rgba(255, 87, 34, 0.30)',
+    accentColor: '#FF5722',
+    spinnerTrack: 'rgba(248, 250, 252, 0.16)',
+    summary:
+      'Three-lane Canvas 2D runner rendered from the real Gamiflow Lane Dash stage with the complete 6-asset StrideLab Footwear pack.',
+    defaultPresetId: 'stridelab-footwear',
+    presets: [
+      { presetId: 'stridelab-footwear', label: 'StrideLab Footwear', shortLabel: 'StrideLab', scope: 'full', preferredColorMode: 'dark' },
+      { presetId: 'forno-viva-pizzeria', label: 'Forno Viva (Shell)', shortLabel: 'Forno Viva', scope: 'shell_only', preferredColorMode: 'dark' },
+      { presetId: 'clean_default', label: 'Clean Default', shortLabel: 'Clean Default', scope: 'default', preferredColorMode: 'light' },
+    ],
+    details: [
+      ['Primary pack', 'StrideLab Footwear · Full Pack'],
+      ['Format', 'Lane Dash · Modern Arcade'],
+      ['Reward rules', 'Everyone who completes'],
+      ['Forms flow', 'Before-play only (optional)'],
+      ['Shareable link', '/play/lane-dash'],
+    ],
+  },
   'spin-wheel': {
     demoId: 'spin-wheel',
+    catalogId: 'spin_wheel',
     shortLabel: 'Spin Wheel',
-    campaignTitle: 'Morning Spin',
+    campaignTitle: 'Roast & Bloom Spin',
     presetLabel: 'Roast & Bloom Café',
     iframeSrc: '/demos/spin-wheel/index.html',
     sharePath: '/play/spin-wheel',
     focusCardId: 'play-spin-wheel',
-    initialHeight: 610,
+    initialHeight: 660,
     colorTheme: 'light',
-    pageBg: '#FBF6F0',
-    pageText: '#2C1A12',
+    pageBg: '#F8F2E9',
+    pageText: '#291C14',
     borderColor: '#E8D8C8',
-    accentColor: '#B45309',
+    accentColor: '#92400E',
     spinnerTrack: '#E8D8C8',
     summary:
-      'Eight-sector instant prize wheel rendered directly from the Gamiflow Engage Luck stage for Roast & Bloom Café.',
+      'Approved premium HiDPI prize wheel rendered inside the shared Gamiflow PlayerShell with sound, light/dark switching, and instant brand shell themes.',
+    defaultPresetId: 'roast-and-bloom-cafe',
+    supportsOutcomeMode: true,
+    presets: [
+      { presetId: 'roast-and-bloom-cafe', label: 'Roast & Bloom (Shell)', shortLabel: 'Roast & Bloom', scope: 'shell_only', preferredColorMode: 'light' },
+      { presetId: 'lumiere-skin-lab', label: 'Lumière (Shell)', shortLabel: 'Lumière', scope: 'shell_only', preferredColorMode: 'light' },
+      { presetId: 'forno-viva-pizzeria', label: 'Forno Viva (Shell)', shortLabel: 'Forno Viva', scope: 'shell_only', preferredColorMode: 'dark' },
+      { presetId: 'clean_default', label: 'Clean Default', shortLabel: 'Clean Default', scope: 'default', preferredColorMode: 'light' },
+    ],
     details: [
-      ['Merchant demo', 'Roast & Bloom Café'],
+      ['Presentation', 'Approved Premium Spin Wheel'],
       ['Format', 'Spin Wheel · Luck'],
       ['Reward rules', 'Random chance or everyone'],
       ['Forms flow', 'Before-play only (optional)'],
@@ -106,112 +258,47 @@ export const PLAYABLE_DEMOS: Record<PlayableDemoId, PlayableDemoConfig> = {
   },
   'scratch-card': {
     demoId: 'scratch-card',
+    catalogId: 'scratch_card',
     shortLabel: 'Scratch Card',
-    campaignTitle: 'Golden Foil Scratch',
-    presetLabel: 'Roast & Bloom Café',
+    campaignTitle: 'Lumière Foil Scratch',
+    presetLabel: 'Lumière Skin Lab',
     iframeSrc: '/demos/scratch-card/index.html',
     sharePath: '/play/scratch-card',
     focusCardId: 'play-scratch-card',
-    initialHeight: 600,
+    initialHeight: 660,
     colorTheme: 'light',
-    pageBg: '#FBF6F0',
-    pageText: '#2C1A12',
-    borderColor: '#E8D8C8',
-    accentColor: '#B45309',
-    spinnerTrack: '#E8D8C8',
+    pageBg: '#FDF6F5',
+    pageText: '#3B1E32',
+    borderColor: 'rgba(184, 90, 103, 0.24)',
+    accentColor: '#B85A67',
+    spinnerTrack: 'rgba(59, 30, 50, 0.14)',
     summary:
-      'Tactile brushed-metallic foil scratch card rendered from the real Gamiflow Engage Luck reveal stage.',
+      'Approved premium brushed-foil scratch card rendered inside the shared Gamiflow PlayerShell with pointer & keyboard reveal, sound, and brand themes.',
+    defaultPresetId: 'lumiere-skin-lab',
+    supportsOutcomeMode: true,
+    presets: [
+      { presetId: 'lumiere-skin-lab', label: 'Lumière (Shell)', shortLabel: 'Lumière', scope: 'shell_only', preferredColorMode: 'light' },
+      { presetId: 'roast-and-bloom-cafe', label: 'Roast & Bloom (Shell)', shortLabel: 'Roast & Bloom', scope: 'shell_only', preferredColorMode: 'light' },
+      { presetId: 'stridelab-footwear', label: 'StrideLab (Shell)', shortLabel: 'StrideLab', scope: 'shell_only', preferredColorMode: 'dark' },
+      { presetId: 'clean_default', label: 'Clean Default', shortLabel: 'Clean Default', scope: 'default', preferredColorMode: 'light' },
+    ],
     details: [
-      ['Merchant demo', 'Roast & Bloom Café'],
+      ['Presentation', 'Approved Premium Scratch Card'],
       ['Format', 'Scratch Card · Luck'],
       ['Reward rules', 'Random chance or everyone'],
       ['Forms flow', 'Before-play only (optional)'],
       ['Shareable link', '/play/scratch-card'],
     ],
   },
-  'tap-reaction': {
-    demoId: 'tap-reaction',
-    shortLabel: 'Tap Reaction',
-    campaignTitle: 'Coffee Rush',
-    presetLabel: 'Roast & Bloom Café',
-    iframeSrc: '/demos/tap-reaction/index.html',
-    sharePath: '/play/tap-reaction',
-    focusCardId: 'play-tap-reaction',
-    initialHeight: 630,
-    colorTheme: 'dark',
-    pageBg: '#1C1410',
-    pageText: '#FEF3C7',
-    borderColor: 'rgba(217, 119, 6, 0.28)',
-    accentColor: '#F59E0B',
-    spinnerTrack: 'rgba(254, 243, 199, 0.16)',
-    summary:
-      'Fast 10-second reflex challenge compiled from the real Gamiflow Tap Reaction engine with Café targets.',
-    details: [
-      ['Merchant demo', 'Roast & Bloom Café'],
-      ['Format', 'Tap Reaction · Studio Core'],
-      ['Reward rules', 'Everyone, score, or chance'],
-      ['Forms flow', 'Before and/or after play'],
-      ['Shareable link', '/play/tap-reaction'],
-    ],
-  },
-  'brand-quiz': {
-    demoId: 'brand-quiz',
-    shortLabel: 'Brand Quiz',
-    campaignTitle: 'Roast & Blend Quiz',
-    presetLabel: 'Roast & Bloom Café',
-    iframeSrc: '/demos/brand-quiz/index.html',
-    sharePath: '/play/brand-quiz',
-    focusCardId: 'play-brand-quiz',
-    initialHeight: 640,
-    colorTheme: 'dark',
-    pageBg: '#0F172A',
-    pageText: '#F8FAFC',
-    borderColor: 'rgba(148, 163, 184, 0.24)',
-    accentColor: '#6366F1',
-    spinnerTrack: 'rgba(248, 250, 252, 0.16)',
-    summary:
-      'Branded 3-question trivia flow running in isolated preview mode (live experiences grade answers server-side).',
-    details: [
-      ['Merchant demo', 'Roast & Bloom Café'],
-      ['Format', 'Brand Quiz · Discovery'],
-      ['Reward rules', 'Everyone, score, or chance'],
-      ['Forms flow', 'Before and/or after play'],
-      ['Shareable link', '/play/brand-quiz'],
-    ],
-  },
-  'catch-drop': {
-    demoId: 'catch-drop',
-    shortLabel: 'Catch Drop',
-    campaignTitle: 'Orchard Harvest',
-    presetLabel: 'Roast & Bloom Café',
-    iframeSrc: '/demos/catch-drop/index.html',
-    sharePath: '/play/catch-drop',
-    focusCardId: 'play-catch-drop',
-    initialHeight: 630,
-    colorTheme: 'light',
-    pageBg: '#F6F7FB',
-    pageText: '#1E293B',
-    borderColor: '#CBD5E1',
-    accentColor: '#2563EB',
-    spinnerTrack: '#CBD5E1',
-    summary:
-      'Canvas 2D Drop & Catch skill round rendered directly from the Gamiflow Engage Modern Arcade stage.',
-    details: [
-      ['Merchant demo', 'Roast & Bloom Café'],
-      ['Format', 'Catch Drop · Modern Arcade'],
-      ['Reward rules', 'Everyone who completes'],
-      ['Forms flow', 'Before-play only (optional)'],
-      ['Shareable link', '/play/catch-drop'],
-    ],
-  },
 };
 
 export const PLAYABLE_DEMO_LIST: ReadonlyArray<PlayableDemoConfig> = [
+  PLAYABLE_DEMOS['tap-reaction'],
+  PLAYABLE_DEMOS['catch-drop'],
+  PLAYABLE_DEMOS['brand-quiz'],
+  PLAYABLE_DEMOS['lane-dash'],
   PLAYABLE_DEMOS['spin-wheel'],
   PLAYABLE_DEMOS['scratch-card'],
-  PLAYABLE_DEMOS['tap-reaction'],
-  PLAYABLE_DEMOS['brand-quiz'],
-  PLAYABLE_DEMOS['catch-drop'],
 ];
 
 export const PLAYABLE_DEMO_FOCUS_IDS: ReadonlySet<string> = new Set(
@@ -350,7 +437,6 @@ export const GAME_CATALOG: ReadonlyArray<GameCatalogItem> = [
     id: 'poll_battle',
     title: 'Poll & Battle',
     category: 'interactive',
-    featured: true,
     industryHint: 'Community & Brands',
     shortHook: 'Head-to-head live votes',
     description: 'Run head-to-head product matchups, star ratings, and community polls with instant percentage readouts.',
@@ -477,9 +563,12 @@ export const GAME_CATALOG: ReadonlyArray<GameCatalogItem> = [
     id: 'arcade:dash',
     title: 'Lane Dash',
     category: 'arcade',
-    shortHook: '3-lane coin runner',
-    description: 'Tap left or right to switch lanes, collect coins, and dodge blocks with full Game Studio sprite customization.',
-    customizationCopy: 'Studio vehicle, road & backdrop',
+    featured: true,
+    playableDemoId: 'lane-dash',
+    industryHint: 'Footwear & Retail',
+    shortHook: '3-lane drop runner',
+    description: 'Tap left or right to switch lanes, collect branded drops, and dodge barriers with full Game Studio sprite customization.',
+    customizationCopy: 'Studio runner, track & backdrop',
     rewardCopy: 'Everyone who completes',
     formSupportCopy: 'Optional before-play form',
     artworkSrc: '/catalog/v1/catalog/arcade-dash.webp',
