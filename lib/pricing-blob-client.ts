@@ -41,6 +41,28 @@ export interface ConfiguredPricingServerEnv {
   revalidateSecret: string
 }
 
+export type PricingBlobConfigResolution =
+  | {
+      status: 'configured'
+      storeId: string
+      token: string
+      environment: PricingEnvironment
+      revalidateSecret: string | null
+    }
+  | {
+      status: 'unconfigured_prelaunch'
+      reason: string
+    }
+  | {
+      status: 'invalid'
+      reason: string
+    }
+
+export type RevalidationConfigResolution =
+  | { status: 'configured'; config: ConfiguredPricingServerEnv }
+  | { status: 'unconfigured_prelaunch'; reason: string }
+  | { status: 'invalid'; reason: string }
+
 async function readBoundedStreamText(
   stream: ReadableStream<Uint8Array>,
   maxBytes: number
@@ -79,33 +101,172 @@ export function resolvePricingEnvironment(): PricingEnvironment | null {
   return null
 }
 
+/**
+ * Resolves server-side Private Blob pricing configuration with fail-closed semantics:
+ * - Returns `unconfigured_prelaunch` ONLY when ALL pricing variables are absent AND
+ *   either non-production OR `WEBSITE_PRICING_PRELAUNCH=true` is explicitly declared.
+ * - Returns `invalid` (causing SSR loader to throw `PRICING_CONFIG_INVALID`) whenever
+ *   configuration is partial, malformed, environment-mismatched, or missing in a
+ *   configured/production release. Invalid config never silently overwrites cached pricing.
+ */
+export function resolvePricingBlobConfig(
+  env: Record<string, string | undefined> = process.env
+): PricingBlobConfigResolution {
+  const storeIdRaw = env.WEBSITE_PRICING_BLOB_STORE_ID?.trim() ?? ''
+  const tokenRaw = env.WEBSITE_PRICING_BLOB_READ_WRITE_TOKEN?.trim() ?? ''
+  const envRaw = env.WEBSITE_PRICING_ENVIRONMENT?.trim().toLowerCase() ?? ''
+  const secretRaw = env.WEBSITE_PRICING_REVALIDATE_SECRET?.trim() ?? ''
+  const enabledRaw = env.WEBSITE_PRICING_ENABLED?.trim().toLowerCase() ?? ''
+  const prelaunchRaw = env.WEBSITE_PRICING_PRELAUNCH?.trim().toLowerCase() ?? ''
+  const fixtureRaw = env.WEBSITE_PRICING_ALLOW_LOCAL_FIXTURE?.trim().toLowerCase() ?? ''
+  const legacyUrlRaw = env.NEXT_PUBLIC_PRICING_SNAPSHOT_URL?.trim() ?? ''
+  const vercelEnv = env.VERCEL_ENV?.trim().toLowerCase() ?? ''
+  const onVercel = Boolean(env.VERCEL)
+
+  if ((onVercel || vercelEnv === 'production') && fixtureRaw === 'true') {
+    return {
+      status: 'invalid',
+      reason: 'WEBSITE_PRICING_ALLOW_LOCAL_FIXTURE cannot be enabled in Vercel or production environments.',
+    }
+  }
+
+  if (enabledRaw && enabledRaw !== 'true' && enabledRaw !== 'false') {
+    return { status: 'invalid', reason: 'WEBSITE_PRICING_ENABLED must be "true" or "false" when set.' }
+  }
+  if (prelaunchRaw && prelaunchRaw !== 'true' && prelaunchRaw !== 'false') {
+    return { status: 'invalid', reason: 'WEBSITE_PRICING_PRELAUNCH must be "true" or "false" when set.' }
+  }
+  if (enabledRaw === 'true' && prelaunchRaw === 'true') {
+    return { status: 'invalid', reason: 'WEBSITE_PRICING_ENABLED=true conflicts with WEBSITE_PRICING_PRELAUNCH=true.' }
+  }
+
+  if (envRaw && envRaw !== 'qa' && envRaw !== 'production') {
+    return { status: 'invalid', reason: 'WEBSITE_PRICING_ENVIRONMENT must be "qa" or "production".' }
+  }
+  if (vercelEnv === 'production' && envRaw === 'qa') {
+    return { status: 'invalid', reason: 'WEBSITE_PRICING_ENVIRONMENT="qa" is forbidden when VERCEL_ENV="production".' }
+  }
+  if (vercelEnv === 'preview' && envRaw === 'production') {
+    return { status: 'invalid', reason: 'WEBSITE_PRICING_ENVIRONMENT="production" is forbidden on preview deployments.' }
+  }
+
+  const anyStoreOrSecretVar = Boolean(storeIdRaw || tokenRaw || envRaw || secretRaw)
+  if (enabledRaw === 'false' && anyStoreOrSecretVar) {
+    return {
+      status: 'invalid',
+      reason: 'WEBSITE_PRICING_ENABLED=false conflicts with partially set pricing credentials.',
+    }
+  }
+
+  if (!anyStoreOrSecretVar && enabledRaw !== 'true') {
+    if (vercelEnv === 'production' && prelaunchRaw !== 'true') {
+      return {
+        status: 'invalid',
+        reason:
+          'Pricing configuration is missing in production release (configure WEBSITE_PRICING_BLOB_* env vars or set WEBSITE_PRICING_PRELAUNCH=true if pre-launch).',
+      }
+    }
+    return {
+      status: 'unconfigured_prelaunch',
+      reason: 'Intentionally unconfigured pre-launch pricing environment.',
+    }
+  }
+
+  if (legacyUrlRaw) {
+    // Allow legacy var cleanup warning check? No error, just validate the W7 store strictly.
+  }
+
+  const storeId = storeIdRaw.replace(/^store_/, '').trim()
+  if (!storeId || !/^[A-Za-z0-9-]+$/.test(storeId)) {
+    return { status: 'invalid', reason: 'WEBSITE_PRICING_BLOB_STORE_ID is missing or invalid.' }
+  }
+
+  const requiredTokenPrefix = `vercel_blob_rw_${storeId}_`
+  if (!tokenRaw || !tokenRaw.startsWith(requiredTokenPrefix) || tokenRaw.length <= requiredTokenPrefix.length + 8) {
+    return {
+      status: 'invalid',
+      reason: 'WEBSITE_PRICING_BLOB_READ_WRITE_TOKEN is missing or does not match WEBSITE_PRICING_BLOB_STORE_ID.',
+    }
+  }
+
+  const resolvedEnv: PricingEnvironment | null =
+    envRaw === 'qa' || envRaw === 'production'
+      ? envRaw
+      : vercelEnv === 'production'
+        ? 'production'
+        : vercelEnv === 'preview' || vercelEnv === 'development'
+          ? 'qa'
+          : null
+
+  if (!resolvedEnv) {
+    return {
+      status: 'invalid',
+      reason: 'WEBSITE_PRICING_ENVIRONMENT must be set explicitly ("qa" or "production").',
+    }
+  }
+
+  if (secretRaw && secretRaw.length < 32) {
+    return {
+      status: 'invalid',
+      reason: 'WEBSITE_PRICING_REVALIDATE_SECRET must be at least 32 characters when provided.',
+    }
+  }
+
+  if ((vercelEnv === 'production' || enabledRaw === 'true') && !secretRaw) {
+    return {
+      status: 'invalid',
+      reason: 'WEBSITE_PRICING_REVALIDATE_SECRET is required in configured/production releases.',
+    }
+  }
+
+  return {
+    status: 'configured',
+    storeId: storeId.toLowerCase(),
+    token: tokenRaw,
+    environment: resolvedEnv,
+    revalidateSecret: secretRaw || null,
+  }
+}
+
+export function resolveRevalidationConfig(
+  env: Record<string, string | undefined> = process.env
+): RevalidationConfigResolution {
+  const resolution = resolvePricingBlobConfig(env)
+  if (resolution.status !== 'configured') return resolution
+  if (!resolution.revalidateSecret || resolution.revalidateSecret.length < 32) {
+    return {
+      status: 'invalid',
+      reason: 'WEBSITE_PRICING_REVALIDATE_SECRET must be at least 32 characters.',
+    }
+  }
+  return {
+    status: 'configured',
+    config: {
+      storeId: resolution.storeId,
+      token: resolution.token,
+      environment: resolution.environment,
+      revalidateSecret: resolution.revalidateSecret,
+    },
+  }
+}
+
 export function getConfiguredPricingBlobConfig(): {
   storeId: string
   token: string
   environment: PricingEnvironment
 } | null {
-  const storeId = process.env.WEBSITE_PRICING_BLOB_STORE_ID?.replace(/^store_/, '').trim()
-  const token = process.env.WEBSITE_PRICING_BLOB_READ_WRITE_TOKEN?.trim()
-  const environment = resolvePricingEnvironment()
-
-  if (
-    !storeId ||
-    !/^[A-Za-z0-9-]+$/.test(storeId) ||
-    !token?.startsWith(`vercel_blob_rw_${storeId}_`) ||
-    !environment
-  ) {
-    return null
+  const resolution = resolvePricingBlobConfig()
+  if (resolution.status !== 'configured') return null
+  return {
+    storeId: resolution.storeId,
+    token: resolution.token,
+    environment: resolution.environment,
   }
-  return { storeId: storeId.toLowerCase(), token, environment }
 }
 
 export function getConfiguredRevalidationConfig(): ConfiguredPricingServerEnv | null {
-  const blob = getConfiguredPricingBlobConfig()
-  const revalidateSecret = process.env.WEBSITE_PRICING_REVALIDATE_SECRET?.trim()
-  if (!blob || !revalidateSecret || revalidateSecret.length < 32) {
-    return null
-  }
-  return { ...blob, revalidateSecret }
+  const resolution = resolveRevalidationConfig()
+  return resolution.status === 'configured' ? resolution.config : null
 }
 
 /**
@@ -152,7 +313,6 @@ export function createVercelPrivateBlobStore(token: string): PrivatePricingBlobS
         })
         return 'created'
       } catch (error) {
-        // @vercel/blob throws BlobError when allowOverwrite:false collides with an existing blob.
         const msg = error instanceof Error ? error.message.toLowerCase() : ''
         if (
           error instanceof BlobPreconditionFailedError ||
@@ -198,16 +358,18 @@ export function createVercelPrivateBlobStore(token: string): PrivatePricingBlobS
 
 /**
  * Local-only read-only fixture store for offline SSR verification & screenshots.
- * Strictly disabled whenever process.env.VERCEL is present or opt-in flag is absent.
+ * Strictly disabled whenever process.env.VERCEL is present or VERCEL_ENV=production.
  */
 export function getLocalFixtureBlobStore(): {
   store: PrivatePricingBlobStore
   environment: PricingEnvironment
 } | null {
-  if (process.env.VERCEL) return null
+  if (process.env.VERCEL || process.env.VERCEL_ENV === 'production') return null
   if (process.env.WEBSITE_PRICING_ALLOW_LOCAL_FIXTURE !== 'true') return null
   const fixturePath = process.env.WEBSITE_PRICING_LOCAL_FIXTURE_FILE?.trim()
-  if (!fixturePath) return null
+  if (!fixturePath) {
+    throw new Error('WEBSITE_PRICING_LOCAL_FIXTURE_FILE must be set when WEBSITE_PRICING_ALLOW_LOCAL_FIXTURE=true')
+  }
   const environment = resolvePricingEnvironment() ?? 'qa'
 
   async function readFixture(): Promise<{

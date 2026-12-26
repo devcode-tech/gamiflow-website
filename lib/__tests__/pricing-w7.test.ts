@@ -13,10 +13,15 @@ import {
   type PricingPointerV1,
   type PricingSnapshot,
 } from '../pricing-snapshot'
-import type { PrivatePricingBlobStore } from '../pricing-blob-client'
+import {
+  resolvePricingBlobConfig,
+  resolveRevalidationConfig,
+  type PrivatePricingBlobStore,
+} from '../pricing-blob-client'
 import {
   PricingSnapshotLoadError,
   computeSha256Hex,
+  loadAuthoritativePricingForPage,
   loadPricingFromStore,
 } from '../pricing-loader'
 import {
@@ -25,6 +30,8 @@ import {
 } from '../pricing-revalidation'
 
 const TEST_SECRET = 'site-w7-test-hmac-secret-minimum-32-chars-8888'
+const VALID_STORE_ID = 'store_w7teststore'
+const VALID_TOKEN = 'vercel_blob_rw_w7teststore_secret_token_payload_123'
 
 class InMemorySharedPrivateBlobStore implements PrivatePricingBlobStore {
   blobs = new Map<string, { text: string; etag: string }>()
@@ -134,7 +141,7 @@ function makeSnapshot(plansOverride?: PricingSnapshot['plans']): PricingSnapshot
         offerGroup: 'recurring',
         recommended: true,
         featured: true,
-        badgeText: 'Most popular',
+        badgeText: 'Recommended',
         displayOrder: 1,
       },
     ],
@@ -210,11 +217,9 @@ test('distinguishes genuinely uninitialized store from missing pointer after pre
   assert.equal(uninit.state, 'uninitialized')
   assert.equal(uninit.snapshot, null)
   assert.equal(uninit.sequence, null)
-  // Pointer read MUST always bypass cache (useCache: false)
   assert.equal(store.readHistory[0]?.pathname, PRICING_POINTER_PATH)
   assert.equal(store.readHistory[0]?.useCache, false)
 
-  // Now place a historical snapshot without current.json -> MUST THROW to preserve last-known-good ISR cache!
   const snap = makeSnapshot()
   store.putDirect(buildPricingSnapshotPathname(snap.snapshotVersion), JSON.stringify(snap))
   await assert.rejects(
@@ -225,12 +230,96 @@ test('distinguishes genuinely uninitialized store from missing pointer after pre
   )
 })
 
+test('R1 CONFIG FAILURE HANDLING: distinguishes pre-launch unconfigured environments from invalid or missing production config', async () => {
+  // 1. Intentionally unconfigured local / preview environment
+  assert.equal(resolvePricingBlobConfig({}).status, 'unconfigured_prelaunch')
+  assert.equal(resolvePricingBlobConfig({ VERCEL_ENV: 'preview' }).status, 'unconfigured_prelaunch')
+
+  // 2. Intentionally unconfigured production deploy requires explicit WEBSITE_PRICING_PRELAUNCH=true
+  assert.equal(
+    resolvePricingBlobConfig({ VERCEL_ENV: 'production', WEBSITE_PRICING_PRELAUNCH: 'true' }).status,
+    'unconfigured_prelaunch'
+  )
+  const prelaunchState = await loadAuthoritativePricingForPage({
+    VERCEL_ENV: 'production',
+    WEBSITE_PRICING_PRELAUNCH: 'true',
+  })
+  assert.equal(prelaunchState.state, 'uninitialized')
+
+  // 3. Production release with missing config -> MUST THROW PRICING_CONFIG_INVALID (never overwrite cached ISR pricing!)
+  assert.equal(resolvePricingBlobConfig({ VERCEL_ENV: 'production' }).status, 'invalid')
+  await assert.rejects(
+    loadAuthoritativePricingForPage({ VERCEL_ENV: 'production' }),
+    (err: unknown) =>
+      err instanceof PricingSnapshotLoadError && err.code === 'PRICING_CONFIG_INVALID'
+  )
+
+  // 4. Configured release missing secret, partial store creds, bad token, mismatched env, or fixture enabled on Vercel -> MUST THROW PRICING_CONFIG_INVALID!
+  for (const badEnv of [
+    { WEBSITE_PRICING_ENABLED: 'true' },
+    { WEBSITE_PRICING_BLOB_STORE_ID: VALID_STORE_ID },
+    {
+      WEBSITE_PRICING_BLOB_STORE_ID: VALID_STORE_ID,
+      WEBSITE_PRICING_BLOB_READ_WRITE_TOKEN: 'vercel_blob_rw_wrongstore_123456789',
+      WEBSITE_PRICING_ENVIRONMENT: 'production',
+      WEBSITE_PRICING_REVALIDATE_SECRET: TEST_SECRET,
+    },
+    {
+      WEBSITE_PRICING_BLOB_STORE_ID: VALID_STORE_ID,
+      WEBSITE_PRICING_BLOB_READ_WRITE_TOKEN: VALID_TOKEN,
+      WEBSITE_PRICING_ENVIRONMENT: 'qa',
+      WEBSITE_PRICING_REVALIDATE_SECRET: TEST_SECRET,
+      VERCEL_ENV: 'production',
+    },
+    {
+      WEBSITE_PRICING_BLOB_STORE_ID: VALID_STORE_ID,
+      WEBSITE_PRICING_BLOB_READ_WRITE_TOKEN: VALID_TOKEN,
+      WEBSITE_PRICING_ENVIRONMENT: 'production',
+      WEBSITE_PRICING_REVALIDATE_SECRET: 'too-short',
+      VERCEL_ENV: 'production',
+    },
+    {
+      WEBSITE_PRICING_BLOB_STORE_ID: VALID_STORE_ID,
+      WEBSITE_PRICING_BLOB_READ_WRITE_TOKEN: VALID_TOKEN,
+      WEBSITE_PRICING_ENVIRONMENT: 'production',
+      VERCEL_ENV: 'production',
+    },
+    {
+      WEBSITE_PRICING_PRELAUNCH: 'true',
+      WEBSITE_PRICING_ENABLED: 'true',
+    },
+    {
+      VERCEL: '1',
+      WEBSITE_PRICING_ALLOW_LOCAL_FIXTURE: 'true',
+    },
+  ]) {
+    assert.equal(resolvePricingBlobConfig(badEnv).status, 'invalid', `Expected invalid for ${JSON.stringify(badEnv)}`)
+    await assert.rejects(
+      loadAuthoritativePricingForPage(badEnv),
+      (err: unknown) =>
+        err instanceof PricingSnapshotLoadError && err.code === 'PRICING_CONFIG_INVALID'
+    )
+  }
+
+  // 5. Valid configured production environment
+  const validProdEnv = {
+    VERCEL_ENV: 'production',
+    WEBSITE_PRICING_ENABLED: 'true',
+    WEBSITE_PRICING_BLOB_STORE_ID: VALID_STORE_ID,
+    WEBSITE_PRICING_BLOB_READ_WRITE_TOKEN: VALID_TOKEN,
+    WEBSITE_PRICING_ENVIRONMENT: 'production',
+    WEBSITE_PRICING_REVALIDATE_SECRET: TEST_SECRET,
+  }
+  const prodRes = resolvePricingBlobConfig(validProdEnv)
+  assert.equal(prodRes.status, 'configured')
+  assert.equal(resolveRevalidationConfig(validProdEnv).status, 'configured')
+})
+
 test('loads verified snapshot, supports empty rollback state, and falls back to uncached read on stale snapshot cache', async () => {
   const store = new InMemorySharedPrivateBlobStore()
   const snap = makeSnapshot()
   const seeded = seedStore(store, snap, { sequence: 3, environment: 'qa' })
 
-  // Simulate stale/corrupt cached snapshot while authoritative private blob is intact
   store.cachedBlobs.set(seeded.pathname, { text: '{"corrupt":true}', etag: '"stale-cache"' })
 
   const loaded = await loadPricingFromStore(store, 'qa')
@@ -239,7 +328,6 @@ test('loads verified snapshot, supports empty rollback state, and falls back to 
   assert.equal(loaded.snapshotSha256, seeded.sha256)
   assert.equal(loaded.snapshot?.plans.length, 2)
 
-  // Verify empty rollback snapshot renders 'empty' state cleanly
   const emptySnap = makeSnapshot([])
   seedStore(store, emptySnap, { sequence: 4, environment: 'qa', kind: 'rollback' })
   const loadedEmpty = await loadPricingFromStore(store, 'qa')
@@ -253,14 +341,12 @@ test('throws PricingSnapshotLoadError on SHA-256 mismatch, environment mismatch,
   const snap = makeSnapshot()
   const seeded = seedStore(store, snap, { sequence: 1, environment: 'qa' })
 
-  // Environment isolation: QA pointer rejected by production website
   await assert.rejects(
     loadPricingFromStore(store, 'production'),
     (err: unknown) =>
       err instanceof PricingSnapshotLoadError && err.code === 'PRICING_POINTER_ENV_MISMATCH'
   )
 
-  // Tampered snapshot fails SHA-256 integrity verification
   const tampered = JSON.stringify({ ...snap, plans: [] })
   store.putDirect(seeded.pathname, tampered)
   await assert.rejects(
@@ -269,7 +355,6 @@ test('throws PricingSnapshotLoadError on SHA-256 mismatch, environment mismatch,
       err instanceof PricingSnapshotLoadError && err.code === 'PRICING_SNAPSHOT_SHA_MISMATCH'
   )
 
-  // Storage outage throws PRICING_STORAGE_UNAVAILABLE
   store.simulateReadError = 'Blob upstream 503'
   await assert.rejects(
     loadPricingFromStore(store, 'qa'),
@@ -287,7 +372,6 @@ test('revalidation enforces durable cross-instance replay protection and durable
   let revalidateCountA = 0
   let revalidateCountB = 0
 
-  // Two completely separate serverless instances (fresh memory, simulating cold starts / scaling)
   const instanceA = createPricingRevalidationHandler({
     store: sharedStore,
     environment: 'qa',
@@ -307,7 +391,6 @@ test('revalidation enforces durable cross-instance replay protection and durable
     now: () => nowMs,
   })
 
-  // 1. Valid request succeeds on Instance A
   const sharedNonce = randomUUID()
   const req1 = buildSignedRevalidationInput(pointer, { timestampMs: nowMs, nonce: sharedNonce })
   const res1 = await instanceA(req1)
@@ -315,19 +398,16 @@ test('revalidation enforces durable cross-instance replay protection and durable
   assert.equal(res1.body.ok, true)
   assert.equal(revalidateCountA, 1)
 
-  // 2. Duplicate callback with SAME nonce sent to brand-new Instance B -> 409 REPLAY_DETECTED!
   const replayOnB = await instanceB(req1)
   assert.equal(replayOnB.status, 409)
   assert.equal(replayOnB.body.code, 'REPLAY_DETECTED')
   assert.equal(revalidateCountB, 0)
 
-  // 3. Durable cross-instance rate limit (10/min total across Instance A + Instance B)
   for (let i = 0; i < 9; i++) {
     const req = buildSignedRevalidationInput(pointer, { timestampMs: nowMs, clientIp: `203.0.113.${20 + i}` })
     const res = i % 2 === 0 ? await instanceB(req) : await instanceA(req)
     assert.equal(res.status, 200, `Request ${i + 2} should succeed`)
   }
-  // 11th request within the same minute on a brand-new cold-started Instance C -> 429 RATE_LIMITED!
   const instanceC = createPricingRevalidationHandler({
     store: sharedStore,
     environment: 'qa',
@@ -342,7 +422,6 @@ test('revalidation enforces durable cross-instance replay protection and durable
   assert.equal(overLimit.body.code, 'RATE_LIMITED')
   assert.ok(Number(overLimit.headers['Retry-After']) >= 1)
 
-  // Advance clock by 61 seconds -> durable rate limit window resets cleanly
   nowMs += 61_000
   const afterWindow = await instanceC(
     buildSignedRevalidationInput(pointer, { timestampMs: nowMs, clientIp: '203.0.113.99' })
@@ -367,21 +446,18 @@ test('revalidation blocks unauthorized requests, expired timestamps, wrong envir
     now: () => nowMs,
   })
 
-  // Missing signature -> 401
   const missingAuth = await handler({
     rawBody: '{}',
     headers: { timestamp: null, nonce: null, signature: null },
   })
   assert.equal(missingAuth.status, 401)
 
-  // Expired timestamp (> 60s skew) -> 401
   const expired = await handler(
     buildSignedRevalidationInput(pointer, { timestampMs: nowMs - 65_000 })
   )
   assert.equal(expired.status, 401)
   assert.equal(expired.body.code, 'TIMESTAMP_EXPIRED')
 
-  // Bad HMAC secret -> 401
   const badSecret = await handler(
     buildSignedRevalidationInput(pointer, {
       timestampMs: nowMs,
@@ -391,21 +467,18 @@ test('revalidation blocks unauthorized requests, expired timestamps, wrong envir
   assert.equal(badSecret.status, 401)
   assert.equal(badSecret.body.code, 'INVALID_SIGNATURE')
 
-  // Cross-environment isolation: QA event sent to production -> 403
   const wrongEnv = await handler(
     buildSignedRevalidationInput(pointer, { timestampMs: nowMs, environmentOverride: 'qa' })
   )
   assert.equal(wrongEnv.status, 403)
   assert.equal(wrongEnv.body.code, 'ENVIRONMENT_MISMATCH')
 
-  // Stale sequence (4 < authoritative 5) -> 409 STALE_SEQUENCE
   const staleSeq = await handler(
     buildSignedRevalidationInput(pointer, { timestampMs: nowMs, sequenceOverride: 4 })
   )
   assert.equal(staleSeq.status, 409)
   assert.equal(staleSeq.body.code, 'STALE_SEQUENCE')
 
-  // Mismatched snapshotVersion at sequence 5 -> 409 POINTER_MISMATCH
   const wrongSnap = await handler(
     buildSignedRevalidationInput(pointer, {
       timestampMs: nowMs,
@@ -415,7 +488,6 @@ test('revalidation blocks unauthorized requests, expired timestamps, wrong envir
   assert.equal(wrongSnap.status, 409)
   assert.equal(wrongSnap.body.code, 'POINTER_MISMATCH')
 
-  // Oversized payload (> 4096 bytes) -> 413
   const huge = await handler({
     rawBody: 'x'.repeat(5000),
     headers: { timestamp: String(nowMs), nonce: randomUUID(), signature: 'v1=00' },
@@ -425,7 +497,7 @@ test('revalidation blocks unauthorized requests, expired timestamps, wrong envir
   assert.equal(called, 0)
 })
 
-test('static architectural invariants: 1-hour ISR fallback, zero mount-time browser pricing fetches, strict validators', () => {
+test('static architectural & R1 polish invariants: 1h ISR fallback, zero browser fetches, Recommended wording, zero visible UUID/Rev leak', () => {
   const pageSrc = readFileSync(resolve(__dirname, '../../app/page.tsx'), 'utf8')
   const pricingComponentSrc = readFileSync(
     resolve(__dirname, '../../components/templates/smm-agency-landing-page-growlio/Pricing Growlio.tsx'),
@@ -435,12 +507,19 @@ test('static architectural invariants: 1-hour ISR fallback, zero mount-time brow
   assert.match(pageSrc, /export const revalidate = 3600/)
   assert.doesNotMatch(pricingComponentSrc, /useEffect/)
   assert.doesNotMatch(pricingComponentSrc, /fetchPricingSnapshot|NEXT_PUBLIC_PRICING_SNAPSHOT_URL/)
+  assert.doesNotMatch(pricingComponentSrc, /Most popular/)
+  assert.doesNotMatch(pricingComponentSrc, /Rev #/)
+  assert.doesNotMatch(pricingComponentSrc, /\{activeSnapshot\.snapshotVersion\}/)
+  assert.match(pricingComponentSrc, /'Recommended'/)
   assert.match(pricingComponentSrc, /data-pricing-version=/)
   assert.match(pricingComponentSrc, /data-pricing-sequence=/)
   assert.match(pricingComponentSrc, /data-pricing-sha256=/)
   assert.match(pricingComponentSrc, /data-pricing-state=/)
-  assert.match(pricingComponentSrc, /data-monthly-minor=/)
-  assert.match(pricingComponentSrc, /data-annual-minor=/)
+  assert.match(pricingComponentSrc, /data-pricing-field="plan-name"/)
+  assert.match(pricingComponentSrc, /data-pricing-field="plan-price"/)
+  assert.match(pricingComponentSrc, /data-pricing-field="plan-billing"/)
+  assert.match(pricingComponentSrc, /data-pricing-field="plan-plays"/)
+  assert.match(pricingComponentSrc, /data-pricing-field="plan-highlights"/)
 
   const snap = makeSnapshot()
   assert.equal(validatePricingSnapshot(snap).ok, true)

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { revalidatePath, revalidateTag } from 'next/cache'
 import {
   createVercelPrivateBlobStore,
-  getConfiguredRevalidationConfig,
+  resolveRevalidationConfig,
 } from '@/lib/pricing-blob-client'
 import {
   createPricingRevalidationHandler,
@@ -15,9 +15,15 @@ export const dynamic = 'force-dynamic'
 let cachedHandlerKey: string | null = null
 let cachedHandler: ReturnType<typeof createPricingRevalidationHandler> | null = null
 
-function getHandler() {
-  const config = getConfiguredRevalidationConfig()
-  if (!config) return null
+function resolveHandler() {
+  const resolution = resolveRevalidationConfig()
+  if (resolution.status === 'unconfigured_prelaunch') {
+    return { status: 'unconfigured' as const }
+  }
+  if (resolution.status === 'invalid') {
+    return { status: 'invalid' as const }
+  }
+  const { config } = resolution
   const key = `${config.storeId}:${config.environment}`
   if (!cachedHandler || cachedHandlerKey !== key) {
     const store = createVercelPrivateBlobStore(config.token)
@@ -32,17 +38,24 @@ function getHandler() {
       },
     })
   }
-  return cachedHandler
+  return { status: 'ready' as const, handler: cachedHandler }
 }
 
 export async function POST(request: Request) {
-  const handler = getHandler()
-  if (!handler) {
+  const resolved = resolveHandler()
+  if (resolved.status === 'unconfigured') {
     return NextResponse.json(
       { ok: false, code: 'PRICING_REVALIDATION_UNCONFIGURED' },
       { status: 503, headers: { 'Cache-Control': 'no-store' } }
     )
   }
+  if (resolved.status === 'invalid') {
+    return NextResponse.json(
+      { ok: false, code: 'PRICING_CONFIG_INVALID' },
+      { status: 500, headers: { 'Cache-Control': 'no-store' } }
+    )
+  }
+  const handler = resolved.handler
 
   const contentLength = Number(request.headers.get('content-length') ?? '0')
   if (Number.isFinite(contentLength) && contentLength > MAX_REVALIDATION_BODY_BYTES) {

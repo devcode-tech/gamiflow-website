@@ -10,12 +10,13 @@ import {
 } from './pricing-snapshot'
 import {
   createVercelPrivateBlobStore,
-  getConfiguredPricingBlobConfig,
   getLocalFixtureBlobStore,
+  resolvePricingBlobConfig,
   type PrivatePricingBlobStore,
 } from './pricing-blob-client'
 
 export type PricingLoadErrorCode =
+  | 'PRICING_CONFIG_INVALID'
   | 'PRICING_POINTER_MISSING_AFTER_PUBLISH'
   | 'PRICING_POINTER_INVALID'
   | 'PRICING_POINTER_ENV_MISMATCH'
@@ -49,7 +50,8 @@ export function computeSha256Hex(rawUtf8: string): string {
  * 3. Verifies `pointer.environment === expectedEnvironment`, SHA-256 digest,
  *    strict v1 schema, and version/timestamp agreement.
  * 4. THROWS `PricingSnapshotLoadError` on ANY corruption, integrity failure,
- *    or storage outage so Next.js 15 ISR preserves the last-known-good cached HTML.
+ *    invalid configuration, or storage outage so Next.js 15 ISR preserves the
+ *    last-known-good cached HTML.
  */
 export async function loadPricingFromStore(
   store: PrivatePricingBlobStore,
@@ -195,18 +197,37 @@ export async function loadPricingFromStore(
 
 /**
  * Server-side loader invoked by app/page.tsx during ISR regeneration.
- * - Throws on failed/corrupt reads when private Blob is configured so Next.js 15 ISR
- *   retains the last-known-good cached HTML.
- * - Returns `uninitialized` when no private Blob store is configured yet.
+ * - Throws `PricingSnapshotLoadError('PRICING_CONFIG_INVALID')` on invalid or missing
+ *   configuration in a configured/production release so Next.js 15 ISR preserves
+ *   last-known-good cached pricing and NEVER silently falls back to `uninitialized`.
+ * - Returns `uninitialized` ONLY when configuration resolves as intentionally
+ *   unconfigured pre-launch.
  */
-export async function loadAuthoritativePricingForPage(): Promise<LoadedPricingState> {
-  const localFixture = getLocalFixtureBlobStore()
-  if (localFixture) {
-    return loadPricingFromStore(localFixture.store, localFixture.environment)
+export async function loadAuthoritativePricingForPage(
+  env: Record<string, string | undefined> = process.env
+): Promise<LoadedPricingState> {
+  if (env.WEBSITE_PRICING_ALLOW_LOCAL_FIXTURE?.trim().toLowerCase() === 'true') {
+    if (env.VERCEL || env.VERCEL_ENV?.trim().toLowerCase() === 'production') {
+      throw new PricingSnapshotLoadError(
+        'PRICING_CONFIG_INVALID',
+        'WEBSITE_PRICING_ALLOW_LOCAL_FIXTURE cannot be enabled in Vercel or production environments.'
+      )
+    }
+    if (env === process.env) {
+      const localFixture = getLocalFixtureBlobStore()
+      if (localFixture) {
+        return loadPricingFromStore(localFixture.store, localFixture.environment)
+      }
+    }
   }
 
-  const config = getConfiguredPricingBlobConfig()
-  if (!config) {
+  const resolution = resolvePricingBlobConfig(env)
+
+  if (resolution.status === 'invalid') {
+    throw new PricingSnapshotLoadError('PRICING_CONFIG_INVALID', resolution.reason)
+  }
+
+  if (resolution.status === 'unconfigured_prelaunch') {
     return {
       state: 'uninitialized',
       snapshot: null,
@@ -216,6 +237,6 @@ export async function loadAuthoritativePricingForPage(): Promise<LoadedPricingSt
     }
   }
 
-  const store = createVercelPrivateBlobStore(config.token)
-  return loadPricingFromStore(store, config.environment)
+  const store = createVercelPrivateBlobStore(resolution.token)
+  return loadPricingFromStore(store, resolution.environment)
 }

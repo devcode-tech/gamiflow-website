@@ -178,7 +178,7 @@ const PlanCard = ({
   effectiveCycle: 'monthly' | 'annual';
 }) => {
   const recommended = isPlanRecommended(plan);
-  const badgeLabel = recommended ? (plan.badgeText?.trim() || 'Most popular') : plan.badgeText?.trim() || null;
+  const badgeLabel = recommended ? (plan.badgeText?.trim() || 'Recommended') : plan.badgeText?.trim() || null;
   const isLifetimeGroup = plan.offerGroup === 'appsumo_ltd';
 
   const monthlyFormatted = formatMinorAmount(plan.monthlyAmountMinor, plan.currency);
@@ -238,6 +238,7 @@ const PlanCard = ({
     >
       {badgeLabel ? (
         <div
+          data-pricing-field="plan-badge"
           className={`absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full px-4 py-1 text-[12px] font-bold tracking-[0.02em] whitespace-nowrap shadow-sm ${
             recommended ? 'bg-[#2563EB] text-white' : 'bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]'
           }`}
@@ -247,29 +248,45 @@ const PlanCard = ({
       ) : null}
 
       <div className="mb-5">
-        <h3 className="m-0 text-[20px] font-bold tracking-[-0.015em] text-[#0F172A]">{plan.planName}</h3>
-        <p className="mt-2 mb-0 text-[14px] leading-[1.55] text-[#475569] min-h-[44px]">{summary}</p>
+        <h3 data-pricing-field="plan-name" className="m-0 text-[20px] font-bold tracking-[-0.015em] text-[#0F172A]">
+          {plan.planName}
+        </h3>
+        <p data-pricing-field="plan-summary" className="mt-2 mb-0 text-[14px] leading-[1.55] text-[#475569] min-h-[44px]">
+          {summary}
+        </p>
       </div>
 
       <div className="mb-5">
         <div className="flex items-baseline gap-1.5">
           {activePrice ? (
             <>
-              <span className="text-[42px] sm:text-[44px] font-extrabold tracking-[-0.03em] leading-none text-[#0F172A] tabular-nums">
+              <span
+                data-pricing-field="plan-price"
+                className="text-[42px] sm:text-[44px] font-extrabold tracking-[-0.03em] leading-none text-[#0F172A] tabular-nums"
+              >
                 {activePrice}
               </span>
               {activePeriod ? (
-                <span className="text-[15px] font-medium text-[#64748B]">{activePeriod}</span>
+                <span data-pricing-field="plan-period" className="text-[15px] font-medium text-[#64748B]">
+                  {activePeriod}
+                </span>
               ) : null}
             </>
           ) : (
-            <span className="text-[22px] font-bold text-[#64748B] leading-tight">Unavailable on this interval</span>
+            <span data-pricing-field="plan-price" className="text-[22px] font-bold text-[#64748B] leading-tight">
+              Unavailable on this interval
+            </span>
           )}
         </div>
-        <p className="mt-1.5 mb-0 text-[13px] font-medium text-[#475569] min-h-[20px]">{billingSub}</p>
+        <p data-pricing-field="plan-billing" className="mt-1.5 mb-0 text-[13px] font-medium text-[#475569] min-h-[20px]">
+          {billingSub}
+        </p>
       </div>
 
-      <div className="mb-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3.5 py-2.5 text-[13.5px] text-[#1E293B]">
+      <div
+        data-pricing-field="plan-plays"
+        className="mb-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3.5 py-2.5 text-[13.5px] text-[#1E293B]"
+      >
         Monthly plays:{' '}
         <strong className="font-bold text-[#0F172A] tabular-nums">{formatPlanLimit(plan.monthlyPlays)}</strong>
       </div>
@@ -280,7 +297,7 @@ const PlanCard = ({
         Key included limits
       </div>
 
-      <ul className="list-none m-0 p-0 flex flex-col gap-2.5 flex-1 mb-7">
+      <ul data-pricing-field="plan-highlights" className="list-none m-0 p-0 flex flex-col gap-2.5 flex-1 mb-7">
         {bullets.map((bullet) => (
           <li key={bullet} className="flex items-start gap-2.5 text-[14px] leading-[1.45] text-[#334155]">
             <span
@@ -301,6 +318,7 @@ const PlanCard = ({
       </ul>
 
       <a
+        data-pricing-field="plan-cta"
         href={ctaHref}
         className={`inline-flex items-center justify-center w-full min-h-[46px] rounded-full px-5 text-[14.5px] font-semibold no-underline transition-colors ${
           recommended
@@ -599,9 +617,7 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
                 className="mt-6 mb-0 text-[12px] text-[#64748B] text-center max-w-[680px]"
                 data-testid="pricing-snapshot-meta"
               >
-                Published {activeSnapshot.publishedAt.slice(0, 10)}
-                {resolvedSequence !== null ? ` · Rev #${resolvedSequence}` : ''} · Version{' '}
-                <code>{activeSnapshot.snapshotVersion}</code> · Plans are provisioned via workspace onboarding or verified AppSumo license redemption.
+                Plans are provisioned via workspace onboarding or verified AppSumo license redemption.
               </p>
             ) : null}
           </>
