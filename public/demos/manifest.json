@@ -1,6 +1,6 @@
 {
   "appCommit": "a6badda6",
-  "builtAt": "2026-12-26T13:59:54.006Z",
+  "builtAt": "2026-12-26T14:04:24.764Z",
   "csp": "default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; base-uri 'none'; form-action 'none'",
   "demos": {
     "spin-wheel": {
@@ -145,9 +145,9 @@
           "brotliBytes": 243
         },
         "demo.js": {
-          "rawBytes": 665891,
-          "gzipBytes": 178773,
-          "brotliBytes": 146290
+          "rawBytes": 665911,
+          "gzipBytes": 178782,
+          "brotliBytes": 146312
         },
         "demo.css": {
           "rawBytes": 56118,
@@ -156,9 +156,9 @@
         }
       },
       "totals": {
-        "rawBytes": 722637,
-        "gzipBytes": 189102,
-        "brotliBytes": 154739
+        "rawBytes": 722657,
+        "gzipBytes": 189111,
+        "brotliBytes": 154761
       },
       "staticSafetyCheck": {
         "passed": true,

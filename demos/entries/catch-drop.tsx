@@ -65,7 +65,7 @@ function CatchDropStaticDemo() {
         <ArcadeGame
           key={roundKey}
           game="catch"
-          config={{ seconds: 20, speed: 1, mode: null }}
+          config={{ difficulty: 'Medium', seconds: 20, speed: 1, mode: null }}
           text={{
             title: 'Catch Drop',
             tagline: 'Roast & Bloom Café',
