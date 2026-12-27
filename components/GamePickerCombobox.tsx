@@ -49,6 +49,7 @@ export function GamePickerCombobox({
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const searchRef = useRef<HTMLInputElement | null>(null);
+  const listRef = useRef<HTMLDivElement | null>(null);
   const listId = useId();
   const dialogLabelId = useId();
 
@@ -56,6 +57,9 @@ export function GamePickerCombobox({
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<GameCategoryId>('all');
   const [highlightedIndex, setHighlightedIndex] = useState(0);
+  const [hasMoreBelow, setHasMoreBelow] = useState(false);
+  const [isScrolling, setIsScrolling] = useState(false);
+  const scrollTimerRef = useRef<number | null>(null);
 
   const activeOption =
     GAME_PICKER_OPTIONS.find((opt) => opt.demoId === activeDemoId) ?? GAME_PICKER_OPTIONS[0];
@@ -81,6 +85,32 @@ export function GamePickerCombobox({
   useEffect(() => {
     setHighlightedIndex(0);
   }, [query, activeCategory, open]);
+
+  useEffect(() => {
+    const el = listRef.current;
+    if (!open || !el) {
+      setHasMoreBelow(false);
+      return;
+    }
+    const check = () => {
+      setHasMoreBelow(el.scrollHeight - el.scrollTop - el.clientHeight > 6);
+    };
+    check();
+    window.addEventListener('resize', check);
+    return () => {
+      window.removeEventListener('resize', check);
+      if (scrollTimerRef.current !== null) window.clearTimeout(scrollTimerRef.current);
+    };
+  }, [open, filteredOptions.length]);
+
+  const handleListScroll = () => {
+    const el = listRef.current;
+    if (!el) return;
+    setHasMoreBelow(el.scrollHeight - el.scrollTop - el.clientHeight > 6);
+    setIsScrolling(true);
+    if (scrollTimerRef.current !== null) window.clearTimeout(scrollTimerRef.current);
+    scrollTimerRef.current = window.setTimeout(() => setIsScrolling(false), 700);
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -243,12 +273,17 @@ export function GamePickerCombobox({
             })}
           </div>
 
-          <div
-            id={listId}
-            role="listbox"
-            aria-label="Playable games"
-            className="flex-1 overflow-y-auto p-1.5"
-          >
+          <div className="relative min-h-0 flex-1 overflow-hidden">
+            <div
+              ref={listRef}
+              id={listId}
+              role="listbox"
+              aria-label="Playable games"
+              onScroll={handleListScroll}
+              data-scrolling={isScrolling ? 'true' : 'false'}
+              style={{ scrollbarGutter: 'stable' }}
+              className="gf-combobox-scroll max-h-[min(300px,calc(100dvh-196px))] overflow-y-auto p-1.5"
+            >
             {filteredOptions.length === 0 ? (
               <div className="px-3 py-6 text-center text-[12px] text-[#64748B]">
                 No playable games match “{query}”.
@@ -304,7 +339,45 @@ export function GamePickerCombobox({
                 );
               })
             )}
+            </div>
+            {hasMoreBelow && (
+              <div
+                aria-hidden="true"
+                data-testid="game-picker-scroll-cue"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-white via-white/80 to-transparent"
+              />
+            )}
           </div>
+          <style>{`
+            .gf-combobox-scroll {
+              scrollbar-width: thin;
+              scrollbar-color: transparent transparent;
+            }
+            .gf-combobox-scroll:hover,
+            .gf-combobox-scroll:focus-within,
+            .gf-combobox-scroll[data-scrolling="true"] {
+              scrollbar-color: rgba(37, 99, 235, 0.38) transparent;
+            }
+            .gf-combobox-scroll::-webkit-scrollbar {
+              width: 5px;
+            }
+            .gf-combobox-scroll::-webkit-scrollbar-track {
+              background: transparent;
+            }
+            .gf-combobox-scroll::-webkit-scrollbar-thumb {
+              background-color: transparent;
+              border-radius: 9999px;
+              transition: background-color 150ms ease;
+            }
+            .gf-combobox-scroll:hover::-webkit-scrollbar-thumb,
+            .gf-combobox-scroll:focus-within::-webkit-scrollbar-thumb,
+            .gf-combobox-scroll[data-scrolling="true"]::-webkit-scrollbar-thumb {
+              background-color: rgba(37, 99, 235, 0.38);
+            }
+            .gf-combobox-scroll::-webkit-scrollbar-thumb:hover {
+              background-color: rgba(37, 99, 235, 0.65);
+            }
+          `}</style>
         </div>
       )}
     </div>
