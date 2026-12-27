@@ -46,17 +46,17 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
   },
   {
     id: 'brand',
-    name: '3. Brand Kits & Themes',
-    title: 'Consistent light & dark styling across every campaign',
+    name: '3. Assets, Brand & Themes',
+    title: 'Shared asset library, brand kits & light/dark themes',
     description:
-      'Set one Workspace Brand Kit (logo, light & dark palettes, typography, button geometry, and surface style) plus Reusable Themes so games and forms stay visually consistent while published campaigns remain safely locked.',
-    metrics: ['Workspace Brand Kit', 'Light & Dark Palettes', 'Reusable Themes'],
-    tag: 'Brand & Themes · Sample Workspace',
+      'Organize workspace logos, gameplay sprites, and backdrops in Assets & Library alongside read-only built-in theme packs (0 MB upload quota). Pair them with one Workspace Brand Kit and Reusable Themes so campaigns stay consistent while published releases remain safely locked.',
+    metrics: ['Assets & Library', '0 MB Built-in Packs', 'Light & Dark Themes'],
+    tag: 'Assets & Brand · Sample Workspace',
     screenshotSrc: '/walkthrough/brand-kits.webp',
     screenshotAlt:
-      'Gamiflow Brand Kits and Reusable Themes screen showing Workspace Brand Kit swatches and saved Espresso Atelier Café theme',
+      'Gamiflow Assets & Library, Brand Kits, and Reusable Themes workspace showing compatible artwork, palette swatches, and saved themes',
     screenshotCaption:
-      'Sample workspace: Workspace Brand Kit paired with reusable light and dark theme presets.',
+      'Sample workspace: Shared Assets & Library and Workspace Brand Kit paired with reusable light and dark theme presets.',
   },
   {
     id: 'experience',
@@ -88,31 +88,31 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
   },
   {
     id: 'rewards',
-    name: '6. Branch Rewards',
-    title: 'Branch-isolated coupon stock & Gamiflow vouchers',
+    name: '6. Rewards & Activations',
+    title: 'Per-activation coupon stock & Gamiflow vouchers',
     description:
-      'Run Gamiflow-managed single-use vouchers alongside your imported POS coupon CSV batches per branch. Cap issuance limits, pause supply on an individual location, and inspect branch readiness without affecting other stores.',
-    metrics: ['Imported POS CSVs', 'Managed Vouchers', 'Per-Branch Caps'],
-    tag: 'Per-Location Rewards · Sample Workspace',
+      'Run Gamiflow-generated single-use vouchers alongside imported POS coupon CSV batches per activation. Map duplicate names safely, cap issuance limits, pause supply per activation, and deliver downloadable coupon cards with recovery links.',
+    metrics: ['Imported POS CSVs', 'Managed Vouchers', 'Per-Activation Caps'],
+    tag: 'Rewards & Activations · Sample Workspace',
     screenshotSrc: '/walkthrough/per-location-rewards.webp',
     screenshotAlt:
-      'Gamiflow Rewards workspace catalog showing imported POS code stock alongside Gamiflow-managed single-use vouchers across locations',
+      'Gamiflow Rewards workspace catalog showing imported POS code stock alongside Gamiflow-generated single-use vouchers across activations',
     screenshotCaption:
-      'Sample workspace: Rewards catalog separating imported POS inventory from Gamiflow-managed vouchers across 2 locations.',
+      'Sample workspace: Rewards catalog displaying activation coverage, imported POS stock, and Gamiflow-generated vouchers.',
   },
   {
     id: 'redemption',
     name: '7. Staff Redemption',
-    title: 'Single-use claim verification & wrong-branch protection',
+    title: 'Single-use claim verification & activation protection',
     description:
-      'Counter staff verify claim codes in seconds with hashed single-use locking and automatic branch checks that reject vouchers issued for another store — paired with live workspace redemption logs.',
-    metrics: ['Hashed Claim Lookup', 'Single-Use Lock', 'Branch Validation'],
+      'Counter staff verify claim codes in seconds with hashed single-use locking and automatic activation checks that reject vouchers issued for another store — paired with live workspace redemption logs.',
+    metrics: ['Hashed Claim Lookup', 'Single-Use Lock', 'Activation Validation'],
     tag: 'Counter Redemption · Sample Workspace',
     screenshotSrc: '/walkthrough/staff-redemption.webp',
     screenshotAlt:
       'Gamiflow Counter Redemption screen showing validated claim code GF-7K9M-2P4X for Downtown Store with single-use confirmation',
     screenshotCaption:
-      'Sample workspace: Counter Redemption validating a location-bound voucher before single-use confirmation.',
+      'Sample workspace: Counter Redemption validating an activation-bound voucher before single-use confirmation.',
   },
 ];
 
