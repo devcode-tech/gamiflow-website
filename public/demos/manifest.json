@@ -1,10 +1,10 @@
 {
-  "pinnedAppCommit": "07ecebbb9b7f44d0f4ec242930977d7b43de5580",
-  "appCommit": "07ecebbb9b7f44d0f4ec242930977d7b43de5580",
-  "appCommitShort": "07ecebbb",
+  "pinnedAppCommit": "2ca2e46c1df043645728a21f2544ae0f77f947bd",
+  "appCommit": "2ca2e46c1df043645728a21f2544ae0f77f947bd",
+  "appCommitShort": "2ca2e46c",
   "appBranch": "feat/r7-creative-studio",
   "appSourceClean": true,
-  "builtAt": "2026-12-27T08:07:09.760Z",
+  "builtAt": "2026-12-27T08:36:38.751Z",
   "csp": "default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; base-uri 'none'; form-action 'none'",
   "architecture": "shared-runtime-multi-entry",
   "sharedStylesheet": "/demos/shared/showcase.a49b361f.css",
@@ -34,30 +34,30 @@
       "gzipBytes": 21399,
       "brotliBytes": 17382
     },
-    "chunks/533.778ea130.js": {
-      "rawBytes": 28036,
-      "gzipBytes": 9178,
-      "brotliBytes": 8144
+    "chunks/533.8bbb336b.js": {
+      "rawBytes": 28031,
+      "gzipBytes": 9176,
+      "brotliBytes": 8132
     },
     "chunks/731.d5f058d5.js": {
       "rawBytes": 88897,
       "gzipBytes": 18322,
       "brotliBytes": 15663
     },
-    "chunks/792.b09c7f05.js": {
-      "rawBytes": 113689,
-      "gzipBytes": 29615,
-      "brotliBytes": 25253
+    "chunks/792.32e004ea.js": {
+      "rawBytes": 113685,
+      "gzipBytes": 29614,
+      "brotliBytes": 25221
     },
     "chunks/861.e69c1f5b.js": {
       "rawBytes": 3993,
       "gzipBytes": 1647,
       "brotliBytes": 1426
     },
-    "chunks/962.669f3419.js": {
-      "rawBytes": 35288,
-      "gzipBytes": 8545,
-      "brotliBytes": 7482
+    "chunks/962.0fda4354.js": {
+      "rawBytes": 35284,
+      "gzipBytes": 8541,
+      "brotliBytes": 7481
     },
     "chunks/979.6fcb7f05.js": {
       "rawBytes": 5462,
@@ -69,15 +69,15 @@
       "gzipBytes": 29641,
       "brotliBytes": 26150
     },
-    "shared/engage-runtime/entry.be9405c3.js": {
-      "rawBytes": 385415,
-      "gzipBytes": 102203,
-      "brotliBytes": 81661
+    "shared/engage-runtime/entry.8da188cf.js": {
+      "rawBytes": 385309,
+      "gzipBytes": 102187,
+      "brotliBytes": 81575
     },
-    "shared/runtime/entry.af155033.js": {
+    "shared/runtime/entry.7e5dcafa.js": {
       "rawBytes": 3103,
       "gzipBytes": 1656,
-      "brotliBytes": 1471
+      "brotliBytes": 1463
     },
     "shared/vendor/entry.6fe27c4d.js": {
       "rawBytes": 198404,
@@ -127,17 +127,17 @@
       "catalogId": "tap_reaction",
       "path": "/demos/tap-reaction/index.html",
       "scripts": [
-        "/demos/shared/runtime/entry.af155033.js",
+        "/demos/shared/runtime/entry.7e5dcafa.js",
         "/demos/shared/vendor/entry.6fe27c4d.js",
-        "/demos/shared/engage-runtime/entry.be9405c3.js",
+        "/demos/shared/engage-runtime/entry.8da188cf.js",
         "/demos/shared/common/entry.1975dd55.js",
         "/demos/tap-reaction/entry.9fad9c3f.js"
       ],
       "files": {
         "index.html": {
           "rawBytes": 1022,
-          "gzipBytes": 516,
-          "brotliBytes": 353
+          "gzipBytes": 514,
+          "brotliBytes": 351
         },
         "tap-reaction/entry.9fad9c3f.js": {
           "rawBytes": 236,
@@ -147,25 +147,25 @@
       },
       "incrementalEntryBytes": {
         "rawBytes": 1258,
-        "gzipBytes": 709,
-        "brotliBytes": 523
+        "gzipBytes": 707,
+        "brotliBytes": 521
       }
     },
     "catch-drop": {
       "catalogId": "arcade:catch",
       "path": "/demos/catch-drop/index.html",
       "scripts": [
-        "/demos/shared/runtime/entry.af155033.js",
+        "/demos/shared/runtime/entry.7e5dcafa.js",
         "/demos/shared/vendor/entry.6fe27c4d.js",
-        "/demos/shared/engage-runtime/entry.be9405c3.js",
+        "/demos/shared/engage-runtime/entry.8da188cf.js",
         "/demos/shared/common/entry.1975dd55.js",
         "/demos/catch-drop/entry.dbb1c61a.js"
       ],
       "files": {
         "index.html": {
           "rawBytes": 1012,
-          "gzipBytes": 512,
-          "brotliBytes": 348
+          "gzipBytes": 510,
+          "brotliBytes": 346
         },
         "catch-drop/entry.dbb1c61a.js": {
           "rawBytes": 234,
@@ -175,25 +175,25 @@
       },
       "incrementalEntryBytes": {
         "rawBytes": 1246,
-        "gzipBytes": 706,
-        "brotliBytes": 525
+        "gzipBytes": 704,
+        "brotliBytes": 523
       }
     },
     "brand-quiz": {
       "catalogId": "brand_quiz",
       "path": "/demos/brand-quiz/index.html",
       "scripts": [
-        "/demos/shared/runtime/entry.af155033.js",
+        "/demos/shared/runtime/entry.7e5dcafa.js",
         "/demos/shared/vendor/entry.6fe27c4d.js",
-        "/demos/shared/engage-runtime/entry.be9405c3.js",
+        "/demos/shared/engage-runtime/entry.8da188cf.js",
         "/demos/shared/common/entry.1975dd55.js",
         "/demos/brand-quiz/entry.53b6380b.js"
       ],
       "files": {
         "index.html": {
           "rawBytes": 1014,
-          "gzipBytes": 519,
-          "brotliBytes": 351
+          "gzipBytes": 518,
+          "brotliBytes": 347
         },
         "brand-quiz/entry.53b6380b.js": {
           "rawBytes": 232,
@@ -203,25 +203,25 @@
       },
       "incrementalEntryBytes": {
         "rawBytes": 1246,
-        "gzipBytes": 711,
-        "brotliBytes": 514
+        "gzipBytes": 710,
+        "brotliBytes": 510
       }
     },
     "lane-dash": {
       "catalogId": "arcade:dash",
       "path": "/demos/lane-dash/index.html",
       "scripts": [
-        "/demos/shared/runtime/entry.af155033.js",
+        "/demos/shared/runtime/entry.7e5dcafa.js",
         "/demos/shared/vendor/entry.6fe27c4d.js",
-        "/demos/shared/engage-runtime/entry.be9405c3.js",
+        "/demos/shared/engage-runtime/entry.8da188cf.js",
         "/demos/shared/common/entry.1975dd55.js",
         "/demos/lane-dash/entry.d19001d6.js"
       ],
       "files": {
         "index.html": {
           "rawBytes": 1013,
-          "gzipBytes": 516,
-          "brotliBytes": 357
+          "gzipBytes": 514,
+          "brotliBytes": 355
         },
         "lane-dash/entry.d19001d6.js": {
           "rawBytes": 232,
@@ -231,25 +231,25 @@
       },
       "incrementalEntryBytes": {
         "rawBytes": 1245,
-        "gzipBytes": 708,
-        "brotliBytes": 531
+        "gzipBytes": 706,
+        "brotliBytes": 529
       }
     },
     "spin-wheel": {
       "catalogId": "spin_wheel",
       "path": "/demos/spin-wheel/index.html",
       "scripts": [
-        "/demos/shared/runtime/entry.af155033.js",
+        "/demos/shared/runtime/entry.7e5dcafa.js",
         "/demos/shared/vendor/entry.6fe27c4d.js",
-        "/demos/shared/engage-runtime/entry.be9405c3.js",
+        "/demos/shared/engage-runtime/entry.8da188cf.js",
         "/demos/shared/common/entry.1975dd55.js",
         "/demos/spin-wheel/entry.048402f9.js"
       ],
       "files": {
         "index.html": {
           "rawBytes": 1015,
-          "gzipBytes": 514,
-          "brotliBytes": 351
+          "gzipBytes": 512,
+          "brotliBytes": 347
         },
         "spin-wheel/entry.048402f9.js": {
           "rawBytes": 232,
@@ -259,25 +259,25 @@
       },
       "incrementalEntryBytes": {
         "rawBytes": 1247,
-        "gzipBytes": 704,
-        "brotliBytes": 525
+        "gzipBytes": 702,
+        "brotliBytes": 521
       }
     },
     "scratch-card": {
       "catalogId": "scratch_card",
       "path": "/demos/scratch-card/index.html",
       "scripts": [
-        "/demos/shared/runtime/entry.af155033.js",
+        "/demos/shared/runtime/entry.7e5dcafa.js",
         "/demos/shared/vendor/entry.6fe27c4d.js",
-        "/demos/shared/engage-runtime/entry.be9405c3.js",
+        "/demos/shared/engage-runtime/entry.8da188cf.js",
         "/demos/shared/common/entry.1975dd55.js",
         "/demos/scratch-card/entry.ba82cab7.js"
       ],
       "files": {
         "index.html": {
           "rawBytes": 1022,
-          "gzipBytes": 519,
-          "brotliBytes": 356
+          "gzipBytes": 518,
+          "brotliBytes": 365
         },
         "scratch-card/entry.ba82cab7.js": {
           "rawBytes": 236,
@@ -287,25 +287,25 @@
       },
       "incrementalEntryBytes": {
         "rawBytes": 1258,
-        "gzipBytes": 710,
-        "brotliBytes": 532
+        "gzipBytes": 709,
+        "brotliBytes": 541
       }
     },
     "mystery-box": {
       "catalogId": "mystery_box",
       "path": "/demos/mystery-box/index.html",
       "scripts": [
-        "/demos/shared/runtime/entry.af155033.js",
+        "/demos/shared/runtime/entry.7e5dcafa.js",
         "/demos/shared/vendor/entry.6fe27c4d.js",
-        "/demos/shared/engage-runtime/entry.be9405c3.js",
+        "/demos/shared/engage-runtime/entry.8da188cf.js",
         "/demos/shared/common/entry.1975dd55.js",
         "/demos/mystery-box/entry.d1ef586c.js"
       ],
       "files": {
         "index.html": {
           "rawBytes": 1026,
-          "gzipBytes": 524,
-          "brotliBytes": 357
+          "gzipBytes": 521,
+          "brotliBytes": 356
         },
         "mystery-box/entry.d1ef586c.js": {
           "rawBytes": 234,
@@ -315,25 +315,25 @@
       },
       "incrementalEntryBytes": {
         "rawBytes": 1260,
-        "gzipBytes": 716,
-        "brotliBytes": 532
+        "gzipBytes": 713,
+        "brotliBytes": 531
       }
     },
     "perfect-stack": {
       "catalogId": "arcade:stack",
       "path": "/demos/perfect-stack/index.html",
       "scripts": [
-        "/demos/shared/runtime/entry.af155033.js",
+        "/demos/shared/runtime/entry.7e5dcafa.js",
         "/demos/shared/vendor/entry.6fe27c4d.js",
-        "/demos/shared/engage-runtime/entry.be9405c3.js",
+        "/demos/shared/engage-runtime/entry.8da188cf.js",
         "/demos/shared/common/entry.1975dd55.js",
         "/demos/perfect-stack/entry.189494b9.js"
       ],
       "files": {
         "index.html": {
           "rawBytes": 1016,
-          "gzipBytes": 515,
-          "brotliBytes": 350
+          "gzipBytes": 513,
+          "brotliBytes": 345
         },
         "perfect-stack/entry.189494b9.js": {
           "rawBytes": 234,
@@ -343,25 +343,25 @@
       },
       "incrementalEntryBytes": {
         "rawBytes": 1250,
-        "gzipBytes": 709,
-        "brotliBytes": 524
+        "gzipBytes": 707,
+        "brotliBytes": 519
       }
     },
     "match-matrix": {
       "catalogId": "match_matrix",
       "path": "/demos/match-matrix/index.html",
       "scripts": [
-        "/demos/shared/runtime/entry.af155033.js",
+        "/demos/shared/runtime/entry.7e5dcafa.js",
         "/demos/shared/vendor/entry.6fe27c4d.js",
-        "/demos/shared/engage-runtime/entry.be9405c3.js",
+        "/demos/shared/engage-runtime/entry.8da188cf.js",
         "/demos/shared/common/entry.1975dd55.js",
         "/demos/match-matrix/entry.6375fa48.js"
       ],
       "files": {
         "index.html": {
           "rawBytes": 1011,
-          "gzipBytes": 515,
-          "brotliBytes": 342
+          "gzipBytes": 512,
+          "brotliBytes": 345
         },
         "match-matrix/entry.6375fa48.js": {
           "rawBytes": 236,
@@ -371,25 +371,25 @@
       },
       "incrementalEntryBytes": {
         "rawBytes": 1247,
-        "gzipBytes": 708,
-        "brotliBytes": 505
+        "gzipBytes": 705,
+        "brotliBytes": 508
       }
     },
     "flip-match": {
       "catalogId": "arcade:flip",
       "path": "/demos/flip-match/index.html",
       "scripts": [
-        "/demos/shared/runtime/entry.af155033.js",
+        "/demos/shared/runtime/entry.7e5dcafa.js",
         "/demos/shared/vendor/entry.6fe27c4d.js",
-        "/demos/shared/engage-runtime/entry.be9405c3.js",
+        "/demos/shared/engage-runtime/entry.8da188cf.js",
         "/demos/shared/common/entry.1975dd55.js",
         "/demos/flip-match/entry.ca4e138c.js"
       ],
       "files": {
         "index.html": {
           "rawBytes": 1013,
-          "gzipBytes": 513,
-          "brotliBytes": 333
+          "gzipBytes": 511,
+          "brotliBytes": 340
         },
         "flip-match/entry.ca4e138c.js": {
           "rawBytes": 233,
@@ -399,25 +399,25 @@
       },
       "incrementalEntryBytes": {
         "rawBytes": 1246,
-        "gzipBytes": 707,
-        "brotliBytes": 510
+        "gzipBytes": 705,
+        "brotliBytes": 517
       }
     },
     "guess-word": {
       "catalogId": "guess_word",
       "path": "/demos/guess-word/index.html",
       "scripts": [
-        "/demos/shared/runtime/entry.af155033.js",
+        "/demos/shared/runtime/entry.7e5dcafa.js",
         "/demos/shared/vendor/entry.6fe27c4d.js",
-        "/demos/shared/engage-runtime/entry.be9405c3.js",
+        "/demos/shared/engage-runtime/entry.8da188cf.js",
         "/demos/shared/common/entry.1975dd55.js",
         "/demos/guess-word/entry.ffc0783c.js"
       ],
       "files": {
         "index.html": {
           "rawBytes": 1015,
-          "gzipBytes": 516,
-          "brotliBytes": 339
+          "gzipBytes": 515,
+          "brotliBytes": 346
         },
         "guess-word/entry.ffc0783c.js": {
           "rawBytes": 232,
@@ -427,25 +427,25 @@
       },
       "incrementalEntryBytes": {
         "rawBytes": 1247,
-        "gzipBytes": 706,
-        "brotliBytes": 504
+        "gzipBytes": 705,
+        "brotliBytes": 511
       }
     },
     "product-finder": {
       "catalogId": "product_finder",
       "path": "/demos/product-finder/index.html",
       "scripts": [
-        "/demos/shared/runtime/entry.af155033.js",
+        "/demos/shared/runtime/entry.7e5dcafa.js",
         "/demos/shared/vendor/entry.6fe27c4d.js",
-        "/demos/shared/engage-runtime/entry.be9405c3.js",
+        "/demos/shared/engage-runtime/entry.8da188cf.js",
         "/demos/shared/common/entry.1975dd55.js",
         "/demos/product-finder/entry.13b2c43b.js"
       ],
       "files": {
         "index.html": {
           "rawBytes": 1022,
-          "gzipBytes": 518,
-          "brotliBytes": 338
+          "gzipBytes": 516,
+          "brotliBytes": 340
         },
         "product-finder/entry.13b2c43b.js": {
           "rawBytes": 240,
@@ -455,24 +455,24 @@
       },
       "incrementalEntryBytes": {
         "rawBytes": 1262,
-        "gzipBytes": 714,
-        "brotliBytes": 510
+        "gzipBytes": 712,
+        "brotliBytes": 512
       }
     },
     "poll-battle": {
       "catalogId": "poll_battle",
       "path": "/demos/poll-battle/index.html",
       "scripts": [
-        "/demos/shared/runtime/entry.af155033.js",
+        "/demos/shared/runtime/entry.7e5dcafa.js",
         "/demos/shared/vendor/entry.6fe27c4d.js",
-        "/demos/shared/engage-runtime/entry.be9405c3.js",
+        "/demos/shared/engage-runtime/entry.8da188cf.js",
         "/demos/shared/common/entry.1975dd55.js",
         "/demos/poll-battle/entry.1917a623.js"
       ],
       "files": {
         "index.html": {
           "rawBytes": 1017,
-          "gzipBytes": 515,
+          "gzipBytes": 514,
           "brotliBytes": 339
         },
         "poll-battle/entry.1917a623.js": {
@@ -483,7 +483,7 @@
       },
       "incrementalEntryBytes": {
         "rawBytes": 1250,
-        "gzipBytes": 706,
+        "gzipBytes": 705,
         "brotliBytes": 512
       }
     },
@@ -491,17 +491,17 @@
       "catalogId": "swipe_it",
       "path": "/demos/swipe-it/index.html",
       "scripts": [
-        "/demos/shared/runtime/entry.af155033.js",
+        "/demos/shared/runtime/entry.7e5dcafa.js",
         "/demos/shared/vendor/entry.6fe27c4d.js",
-        "/demos/shared/engage-runtime/entry.be9405c3.js",
+        "/demos/shared/engage-runtime/entry.8da188cf.js",
         "/demos/shared/common/entry.1975dd55.js",
         "/demos/swipe-it/entry.6e2398fc.js"
       ],
       "files": {
         "index.html": {
           "rawBytes": 1013,
-          "gzipBytes": 514,
-          "brotliBytes": 342
+          "gzipBytes": 511,
+          "brotliBytes": 341
         },
         "swipe-it/entry.6e2398fc.js": {
           "rawBytes": 228,
@@ -511,25 +511,25 @@
       },
       "incrementalEntryBytes": {
         "rawBytes": 1241,
-        "gzipBytes": 703,
-        "brotliBytes": 511
+        "gzipBytes": 700,
+        "brotliBytes": 510
       }
     },
     "advent-calendar": {
       "catalogId": "advent_calendar",
       "path": "/demos/advent-calendar/index.html",
       "scripts": [
-        "/demos/shared/runtime/entry.af155033.js",
+        "/demos/shared/runtime/entry.7e5dcafa.js",
         "/demos/shared/vendor/entry.6fe27c4d.js",
-        "/demos/shared/engage-runtime/entry.be9405c3.js",
+        "/demos/shared/engage-runtime/entry.8da188cf.js",
         "/demos/shared/common/entry.1975dd55.js",
         "/demos/advent-calendar/entry.c956a92f.js"
       ],
       "files": {
         "index.html": {
           "rawBytes": 1025,
-          "gzipBytes": 519,
-          "brotliBytes": 347
+          "gzipBytes": 516,
+          "brotliBytes": 346
         },
         "advent-calendar/entry.c956a92f.js": {
           "rawBytes": 242,
@@ -539,8 +539,8 @@
       },
       "incrementalEntryBytes": {
         "rawBytes": 1267,
-        "gzipBytes": 714,
-        "brotliBytes": 519
+        "gzipBytes": 711,
+        "brotliBytes": 518
       }
     }
   }

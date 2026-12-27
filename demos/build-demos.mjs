@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url);
 const SITE_ROOT = path.resolve(import.meta.dirname, '..');
 
 // Pinned clean committed App W8B/R7 preview-only source revision (never build from a dirty or stale tree)
-const PINNED_APP_COMMIT = '07ecebbb9b7f44d0f4ec242930977d7b43de5580';
+const PINNED_APP_COMMIT = '2ca2e46c1df043645728a21f2544ae0f77f947bd';
 
 const configuredAppDir = process.env.GAMIFLOW_APP_DIR?.trim();
 if (!configuredAppDir) {
