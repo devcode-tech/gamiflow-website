@@ -411,9 +411,9 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
             data-testid="pricing-coming-soon"
             className="w-full max-w-[560px] mt-10 rounded-[24px] bg-white border border-[#BFDBFE] px-7 py-10 text-center shadow-[0_8px_28px_rgba(37,99,235,0.06)]"
           >
-            <h3 className="m-0 text-[22px] font-bold text-[#0F172A]">Plan details unavailable</h3>
+            <h3 className="m-0 text-[22px] font-bold text-[#0F172A]">Commercial plans &amp; access</h3>
             <p className="mt-2.5 mb-5 text-[15px] leading-[1.6] text-[#475569]">
-              Pricing plans are not currently published on this website. Self-serve online checkout is not active here; workspace plans are provisioned directly by our team or through verified AppSumo license redemption.
+              Public recurring plans are being finalized. Self-serve card checkout is not active on this site yet; workspace plans are activated through direct onboarding or verified AppSumo license redemption.
             </p>
             <a
               href="mailto:support@gamiflow.com"
