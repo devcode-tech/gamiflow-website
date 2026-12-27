@@ -9,8 +9,8 @@ import { pathToFileURL } from 'node:url';
 const require = createRequire(import.meta.url);
 const SITE_ROOT = path.resolve(import.meta.dirname, '..');
 
-// Pinned clean committed App W8B preview-only source revision (never build from a dirty or stale tree)
-const PINNED_APP_COMMIT = 'a37bc1af83cf4e677e44b1b79ee63f356ed0bc54';
+// Pinned clean committed App W8B/R7 preview-only source revision (never build from a dirty or stale tree)
+const PINNED_APP_COMMIT = '07ecebbb9b7f44d0f4ec242930977d7b43de5580';
 
 const configuredAppDir = process.env.GAMIFLOW_APP_DIR?.trim();
 if (!configuredAppDir) {

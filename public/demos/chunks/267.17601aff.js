@@ -1,0 +1,1 @@
+(globalThis.webpackChunkgami_web=globalThis.webpackChunkgami_web||[]).push([[267],{7267:()=>{}}]);
