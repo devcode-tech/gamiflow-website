@@ -92,9 +92,12 @@ export function DemoPlayerFrame({
   useEffect(() => {
     setStatus('loading');
     setBridgeConnected(false);
+  }, [resolvedInitialSrc]);
+
+  useEffect(() => {
     const iframe = iframeRef.current;
     return () => {
-      // Explicitly release iframe document, timers, rAF loops, and WebAudio on close/switch
+      // Explicitly release iframe document, timers, rAF loops, and WebAudio strictly on unmount
       if (iframe) {
         try {
           iframe.src = 'about:blank';
@@ -103,7 +106,7 @@ export function DemoPlayerFrame({
         }
       }
     };
-  }, [resolvedInitialSrc]);
+  }, []);
 
   const postCommand = useCallback(
     (cmd: Record<string, unknown>) => {

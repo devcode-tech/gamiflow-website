@@ -401,6 +401,7 @@ export function GameShowcaseModal({
                 style={{ backgroundColor: activeDemo.pageBg }}
               >
                 <DemoPlayerFrame
+                  key={activeDemo.demoId}
                   demoId={activeDemo.demoId}
                   iframeSrc={activeDemo.iframeSrc}
                   title={`${activeDemo.campaignTitle} — ${activePreset?.label ?? activeDemo.presetLabel}`}
