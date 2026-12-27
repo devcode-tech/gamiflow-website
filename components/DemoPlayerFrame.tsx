@@ -92,6 +92,17 @@ export function DemoPlayerFrame({
   useEffect(() => {
     setStatus('loading');
     setBridgeConnected(false);
+    const iframe = iframeRef.current;
+    return () => {
+      // Explicitly release iframe document, timers, rAF loops, and WebAudio on close/switch
+      if (iframe) {
+        try {
+          iframe.src = 'about:blank';
+        } catch {
+          // Ignore cross-origin or detached iframe errors
+        }
+      }
+    };
   }, [resolvedInitialSrc]);
 
   const postCommand = useCallback(

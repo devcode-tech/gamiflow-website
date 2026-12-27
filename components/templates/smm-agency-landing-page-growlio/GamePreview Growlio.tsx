@@ -1,8 +1,14 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { GameShowcaseModal, type ShowcaseModalState } from '@/components/GameShowcaseModal';
+import dynamic from 'next/dynamic';
+import type { ShowcaseModalState } from '@/components/GameShowcaseModal';
 import { GAME_CARD_FOCUS_KEY } from '@/components/StaticDemoView';
+
+const GameShowcaseModal = dynamic(
+  () => import('@/components/GameShowcaseModal').then((mod) => mod.GameShowcaseModal),
+  { ssr: false }
+);
 import {
   GAME_CATALOG,
   GAME_CATEGORIES,
@@ -206,7 +212,7 @@ const GamePreviewSection = () => {
 
                   {isPlayable && (
                     <>
-                      <span className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 inline-flex items-center gap-1 sm:gap-1.5 rounded-full bg-white/95 backdrop-blur-sm px-2 sm:px-2.5 py-0.5 sm:py-1 text-[9.5px] sm:text-[11px] font-bold text-[#15803D] shadow-sm">
+                      <span className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 inline-flex items-center gap-1 sm:gap-1.5 rounded-full bg-white/95 px-2 sm:px-2.5 py-0.5 sm:py-1 text-[9.5px] sm:text-[11px] font-bold text-[#15803D] shadow-sm">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" aria-hidden="true" />
                         <span className="sm:hidden">Playable</span>
                         <span className="hidden sm:inline">Playable demo</span>

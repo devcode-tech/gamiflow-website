@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useReducedMotion } from 'framer-motion';
 import {
   DemoPlayerFrame,
   type DemoLuckOutcomeMode,
@@ -43,7 +44,9 @@ export function GameShowcaseModal({
 }: GameShowcaseModalProps) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
   const savedScrollYRef = useRef<number>(0);
+  const prefersReducedMotion = useReducedMotion();
 
   const isOpen = state !== null;
   const activeDemoId = state?.mode === 'play' ? state.demoId : null;
@@ -52,7 +55,7 @@ export function GameShowcaseModal({
   const [presetSelection, setPresetSelection] = useState<{ demoId: PlayableDemoId; presetId: string } | null>(null);
   const [viewportMode, setViewportMode] = useState<DemoViewportMode>('mobile');
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [showInspector, setShowInspector] = useState(true);
+  const [showInspector, setShowInspector] = useState(false);
   const [mobileDetailsOpen, setMobileDetailsOpen] = useState(false);
   const [luckOutcomeMode, setLuckOutcomeMode] = useState<DemoLuckOutcomeMode>('win');
   const [restartNonce, setRestartNonce] = useState(0);
@@ -81,6 +84,7 @@ export function GameShowcaseModal({
     if (!isOpen) return;
 
     savedScrollYRef.current = window.scrollY;
+    previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
@@ -125,6 +129,12 @@ export function GameShowcaseModal({
       window.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = prevOverflow;
       window.scrollTo({ top: savedScrollYRef.current, behavior: 'instant' });
+      const prevFocus = previousFocusRef.current;
+      if (prevFocus && prevFocus.isConnected && typeof prevFocus.focus === 'function') {
+        window.requestAnimationFrame(() => {
+          prevFocus.focus({ preventScroll: true });
+        });
+      }
     };
   }, [isOpen, isFullscreen, onClose]);
 
@@ -149,7 +159,9 @@ export function GameShowcaseModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className={`fixed inset-0 z-[100] bg-[#0F172A]/72 backdrop-blur-sm flex items-stretch sm:items-center justify-center ${
+      className={`fixed inset-0 z-[100] bg-[#0F172A]/65 flex items-stretch sm:items-center justify-center ${
+        prefersReducedMotion ? '' : 'transition-opacity duration-150'
+      } ${
         isFullscreen ? 'p-0' : 'p-0 sm:p-3'
       }`}
     >
@@ -399,18 +411,23 @@ export function GameShowcaseModal({
         {/* Playable Demo Viewport + Optional Collapsible Spec Rail */}
         {isPlay && activeDemo && (
           <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
-            {/* Unobstructed Game Stage — Zero nested scroll, minimal framing */}
+            {/* Unobstructed Game Stage — Game Studio dot-grid reference, zero nested scroll */}
             <div
               className="flex-1 min-h-0 flex items-center justify-center overflow-hidden relative"
-              style={{
-                backgroundColor:
-                  viewportMode === 'mobile' && !isFullscreen ? '#0B1120' : activeDemo.pageBg,
-              }}
+              style={
+                viewportMode === 'mobile' && !isFullscreen
+                  ? {
+                      backgroundColor: '#F8FAFC',
+                      backgroundImage: 'radial-gradient(#cbd5e1 1px, transparent 1px)',
+                      backgroundSize: '18px 18px',
+                    }
+                  : { backgroundColor: activeDemo.pageBg }
+              }
             >
               <div
                 className={
                   viewportMode === 'mobile' && !isFullscreen
-                    ? 'h-full w-full sm:w-[416px] sm:max-h-[736px] sm:my-2 sm:rounded-[22px] sm:shadow-[0_24px_60px_-16px_rgba(0,0,0,0.65)] sm:ring-1 sm:ring-white/15 overflow-hidden'
+                    ? 'h-full w-full sm:w-[416px] sm:max-h-[736px] sm:my-2 sm:rounded-[22px] sm:border sm:border-[#E2E8F0] sm:shadow-[0_20px_50px_-16px_rgba(15,23,42,0.18)] overflow-hidden'
                     : 'h-full w-full overflow-hidden'
                 }
               >
