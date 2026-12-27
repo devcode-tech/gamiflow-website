@@ -535,3 +535,14 @@ test('static architectural & R1 polish invariants: 1h ISR fallback, zero browser
   })
   assert.equal(ptrCheck.ok, true)
 })
+
+test('rejects invalid mixed or AppSumo LTD-labelled public pricing snapshot to preserve last-known-good ISR', async () => {
+  const store = new InMemorySharedPrivateBlobStore()
+  const basePlans = makeSnapshot().plans
+  const ltdSnap = makeSnapshot([{ ...basePlans[0], offerGroup: 'appsumo_ltd' }, basePlans[1]])
+  seedStore(store, ltdSnap, { sequence: 2, environment: 'qa', kind: 'publish' })
+  await assert.rejects(
+    () => loadPricingFromStore(store, 'qa'),
+    (err: unknown) => err instanceof PricingSnapshotLoadError && err.code === 'PRICING_SNAPSHOT_INVALID'
+  )
+})

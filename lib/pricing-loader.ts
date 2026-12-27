@@ -176,6 +176,12 @@ export async function loadPricingFromStore(
   }
 
   const { snapshot } = snapshotValidation
+  if (snapshot.plans.some((plan) => plan.offerGroup === 'appsumo_ltd')) {
+    throw new PricingSnapshotLoadError(
+      'PRICING_SNAPSHOT_INVALID',
+      'Public website pricing accepts recurring plans only.'
+    )
+  }
   if (
     snapshot.snapshotVersion !== pointer.snapshotVersion ||
     snapshot.publishedAt !== pointer.publishedAt
