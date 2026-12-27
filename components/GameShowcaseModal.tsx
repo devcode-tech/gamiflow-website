@@ -98,7 +98,7 @@ export function GameShowcaseModal({
     setRuntimeState(null);
   }, [activeDemo]);
 
-  // Body scroll lock, Escape layering (fullscreen -> specs -> close), Tab focus trap, and focus restoration
+  // Body scroll lock, initial close-button focus, and focus restoration ONLY on modal open/close
   useEffect(() => {
     if (!isOpen) return;
 
@@ -111,6 +111,23 @@ export function GameShowcaseModal({
     const focusTimer = window.setTimeout(() => {
       closeBtnRef.current?.focus({ preventScroll: true });
     }, 0);
+
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.body.style.overflow = prevOverflow;
+      window.scrollTo({ top: savedScrollYRef.current, behavior: 'instant' });
+      const prevFocus = previousFocusRef.current;
+      if (prevFocus && prevFocus.isConnected && typeof prevFocus.focus === 'function') {
+        window.requestAnimationFrame(() => {
+          prevFocus.focus({ preventScroll: true });
+        });
+      }
+    };
+  }, [isOpen]);
+
+  // Escape layering (fullscreen -> specs -> close) and Tab focus trap
+  useEffect(() => {
+    if (!isOpen) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -148,16 +165,7 @@ export function GameShowcaseModal({
 
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      window.clearTimeout(focusTimer);
       window.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = prevOverflow;
-      window.scrollTo({ top: savedScrollYRef.current, behavior: 'instant' });
-      const prevFocus = previousFocusRef.current;
-      if (prevFocus && prevFocus.isConnected && typeof prevFocus.focus === 'function') {
-        window.requestAnimationFrame(() => {
-          prevFocus.focus({ preventScroll: true });
-        });
-      }
     };
   }, [isOpen, isFullscreen, showSpecs, onClose]);
 
@@ -192,7 +200,7 @@ export function GameShowcaseModal({
     ? ''
     : 'transition-[width,height,border-radius] duration-200 ease-out';
 
-  const renderDetailsContent = () => {
+  const renderDetailsContent = (includePrimaryCta: boolean) => {
     if (!activeDemo) return null;
     return (
       <>
@@ -231,13 +239,15 @@ export function GameShowcaseModal({
         </div>
 
         <div className="flex flex-col gap-2 pt-3">
-          <a
-            href="#pricing"
-            onClick={onClose}
-            className="inline-flex min-h-[38px] w-full items-center justify-center rounded-full bg-[#2563EB] px-4 text-[12.5px] font-bold text-white no-underline transition-colors hover:bg-[#1D4ED8]"
-          >
-            Use this format →
-          </a>
+          {includePrimaryCta && (
+            <a
+              href="#pricing"
+              onClick={onClose}
+              className="inline-flex min-h-[38px] w-full items-center justify-center rounded-full bg-[#2563EB] px-4 text-[12.5px] font-bold text-white no-underline transition-colors hover:bg-[#1D4ED8]"
+            >
+              Use this format →
+            </a>
+          )}
           <Link
             href={activeDemo.sharePath}
             className="inline-flex min-h-[34px] w-full items-center justify-center rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-[11.5px] font-semibold text-[#0F172A] no-underline transition-colors hover:bg-[#F1F5F9]"
@@ -417,6 +427,8 @@ export function GameShowcaseModal({
                       {activeDemo.presets.map((preset) => {
                         const isSelected = preset.presetId === presetId;
                         const swatch = PRESET_SWATCHES[preset.presetId] ?? '#2563EB';
+                        const chipLabel =
+                          preset.presetId === 'clean_default' ? 'Clean' : preset.shortLabel;
                         return (
                           <button
                             key={preset.presetId}
@@ -424,7 +436,7 @@ export function GameShowcaseModal({
                             aria-pressed={isSelected}
                             data-testid={`preset-btn-${preset.presetId}`}
                             onClick={() => setPresetId(preset.presetId)}
-                            className={`inline-flex h-[26px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border px-2 text-[11px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#2563EB] ${
+                            className={`inline-flex h-[26px] shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border px-2 text-[10.5px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#2563EB] ${
                               isSelected
                                 ? 'border-[#2563EB] bg-[#2563EB] text-white'
                                 : 'border-[#CBD5E1] bg-white text-[#334155] hover:border-[#94A3B8]'
@@ -435,11 +447,11 @@ export function GameShowcaseModal({
                               style={{ backgroundColor: swatch }}
                               aria-hidden="true"
                             />
-                            <span>{preset.shortLabel}</span>
+                            <span>{chipLabel}</span>
                             {preset.previewOnly && (
                               <span
                                 data-testid={`preset-preview-only-${preset.presetId}`}
-                                className={`rounded-full px-1 py-0.2 text-[9px] font-bold ${
+                                className={`rounded-full px-1 py-0.2 text-[8.5px] font-bold ${
                                   isSelected
                                     ? 'bg-[#FDE68A] text-[#0F172A]'
                                     : 'bg-[#FEF3C7] text-[#92400E]'
@@ -452,12 +464,14 @@ export function GameShowcaseModal({
                         );
                       })}
                     </div>
+                  </div>
 
-                    {activeDemo.supportsOutcomeMode && (
+                  <div className="flex items-center justify-between gap-2">
+                    {activeDemo.supportsOutcomeMode ? (
                       <div
                         role="group"
                         aria-label="Simulated outcome"
-                        className="hidden shrink-0 items-center gap-0.5 rounded-full border border-[#E2E8F0] bg-[#F1F5F9] p-0.5 sm:inline-flex"
+                        className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-[#E2E8F0] bg-[#F1F5F9] p-0.5"
                       >
                         {(['win', 'no_win', 'weighted'] as const).map((mode) => (
                           <button
@@ -466,7 +480,7 @@ export function GameShowcaseModal({
                             aria-pressed={luckOutcomeMode === mode}
                             data-testid={`luck-outcome-${mode}`}
                             onClick={() => setLuckOutcomeMode(mode)}
-                            className={`h-5 cursor-pointer rounded-full border-0 px-2 text-[10px] font-bold transition-colors ${
+                            className={`h-6 cursor-pointer rounded-full border-0 px-2 text-[10.5px] font-bold transition-colors ${
                               luckOutcomeMode === mode
                                 ? 'bg-[#0F172A] text-white'
                                 : 'bg-transparent text-[#475569] hover:text-[#0F172A]'
@@ -476,19 +490,15 @@ export function GameShowcaseModal({
                           </button>
                         ))}
                       </div>
-                    )}
-                  </div>
-
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex min-w-0 items-center gap-1.5 truncate text-[10.5px] font-semibold text-[#64748B]">
-                      <span
-                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#16A34A]"
-                        aria-hidden="true"
-                      />
-                      <span className="truncate">
-                        Simulated · No real rewards
+                    ) : (
+                      <span className="inline-flex min-w-0 items-center gap-1.5 truncate text-[10.5px] font-semibold text-[#64748B]">
+                        <span
+                          className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#16A34A]"
+                          aria-hidden="true"
+                        />
+                        <span className="truncate">Simulated · No real rewards</span>
                       </span>
-                    </span>
+                    )}
 
                     <div className="flex shrink-0 items-center gap-1.5">
                       <button
@@ -556,7 +566,7 @@ export function GameShowcaseModal({
                         <X className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
                     </div>
-                    {renderDetailsContent()}
+                    {renderDetailsContent(false)}
                   </>
                 )}
               </aside>
@@ -624,7 +634,7 @@ export function GameShowcaseModal({
                     </div>
                   )}
 
-                  {renderDetailsContent()}
+                  {renderDetailsContent(true)}
                 </div>
               </div>
             )}
