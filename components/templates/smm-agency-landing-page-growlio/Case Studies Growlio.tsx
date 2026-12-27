@@ -26,9 +26,9 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     tag: 'Game Studio · Sample Workspace',
     screenshotSrc: '/walkthrough/game-studio.webp',
     screenshotAlt:
-      'Gamiflow Game Studio showing Tap Reaction customization tabs, sample brand pack, difficulty controls, and live mobile preview',
+      'Gamiflow Game Studio showing compact icon rail, Rules, Style, and Assets inspector tabs, Forno Viva Pizzeria theme pack, and live mobile preview for Forno Oven Rush',
     screenshotCaption:
-      'Sample workspace: Game Studio customizing Coffee Rush with a live mobile participant preview.',
+      'Example campaign: Game Studio customizing Forno Oven Rush with a compact icon rail, tabbed inspector, and live mobile preview.',
   },
   {
     id: 'forms',
@@ -40,9 +40,9 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     tag: 'Form Builder · Sample Workspace',
     screenshotSrc: '/walkthrough/form-builder.webp',
     screenshotAlt:
-      'Gamiflow Form Builder showing two-column First Name and Email section, conditional field rule, and theme customizer',
+      'Gamiflow Form Builder showing Copper Kettle Feedback Form with translated field palette, live editing canvas, and theme color settings',
     screenshotCaption:
-      'Sample workspace: Reusable Form Builder with two-column layout, conditional field visibility, and versioned publishing.',
+      'Example campaign: Reusable Form Builder configuring Copper Kettle Feedback Form with live preview and brand styling.',
   },
   {
     id: 'brand',
@@ -54,9 +54,9 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     tag: 'Assets & Brand · Sample Workspace',
     screenshotSrc: '/walkthrough/brand-kits.webp',
     screenshotAlt:
-      'Gamiflow Assets & Library, Brand Kits, and Reusable Themes workspace showing compatible artwork, palette swatches, and saved themes',
+      'Gamiflow Assets & Library showing Collections rail, 0 MB built-in Theme Packs, compatible Catch Drop sprites, and Alpha, Dark, and Light transparency preview inspector',
     screenshotCaption:
-      'Sample workspace: Shared Assets & Library and Workspace Brand Kit paired with reusable light and dark theme presets.',
+      'Example campaign: Shared Assets & Library with Collections rail, 0 MB built-in theme packs, and transparency preview inspector.',
   },
   {
     id: 'experience',
@@ -96,9 +96,9 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     tag: 'Rewards & Activations · Sample Workspace',
     screenshotSrc: '/walkthrough/per-location-rewards.webp',
     screenshotAlt:
-      'Gamiflow Rewards workspace catalog showing imported POS code stock alongside Gamiflow-generated single-use vouchers across activations',
+      'Gamiflow Rewards catalog filtered to Copper Kettle showing Your existing codes and Gamiflow-generated vouchers with the Activations column and +1 more coverage popover',
     screenshotCaption:
-      'Sample workspace: Rewards catalog displaying activation coverage, imported POS stock, and Gamiflow-generated vouchers.',
+      'Example campaign: Rewards catalog showing activation names, coverage counts, stock health, and imported vs generated codes.',
   },
   {
     id: 'redemption',
