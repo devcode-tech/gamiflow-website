@@ -35,7 +35,7 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     name: '2. Form Builder',
     title: 'Reusable forms, conditional rules & pinned versions',
     description:
-      'Build reusable lead and preference forms with multi-column sections, 10-operator show/hide rules, field validation, and separate service or marketing consent. Supported fields include text, email, phone, URL, number, postal, dropdown, radio, checkbox, multi-select, date/time, terms, signature, and color (file uploads, rating, and range sliders are excluded in Engage).',
+      'Build reusable lead and preference forms with multi-column sections, smart show/hide rules, field validation, and separate service or marketing consent. Include text, email, phone, URL, number, postal, dropdown, radio, checkbox, multi-select, date/time, terms, signature, and color fields.',
     metrics: ['Multi-Column Grids', 'Show / Hide Rules', 'Before & Compatible After Flows'],
     tag: 'Form Builder · Sample Workspace',
     screenshotSrc: '/walkthrough/form-builder.webp',
@@ -77,8 +77,8 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     name: '5. QR, Links & Embeds',
     title: 'One live Experience per location — permanent touchpoints',
     description:
-      'Assign each branch or digital channel its live Experience. Permanent QR codes, shareable direct links, custom player domains, and origin-locked website embeds automatically reflect updates without reprinting signage.',
-    metrics: ['Permanent QR Codes', 'Custom Player Domains', 'Origin-Locked Embeds'],
+      'Assign each store or digital channel its live Experience. Permanent QR codes, shareable direct links, custom player domains, and approved website embeds update automatically without reprinting signage.',
+    metrics: ['Permanent QR Codes', 'Custom Player Domains', 'Approved Embeds'],
     tag: 'Activations & Touchpoints · Sample Workspace',
     screenshotSrc: '/walkthrough/activations-touchpoints.webp',
     screenshotAlt:
@@ -105,8 +105,8 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     name: '7. Staff Redemption',
     title: 'Single-use claim verification & activation protection',
     description:
-      'Counter staff verify claim codes in seconds with hashed single-use locking and automatic activation checks that reject vouchers issued for another store — paired with live workspace redemption logs.',
-    metrics: ['Hashed Claim Lookup', 'Single-Use Lock', 'Activation Validation'],
+      'Counter staff verify claim codes in seconds with single-use protection and automatic activation checks that prevent redemptions at the wrong store — paired with live redemption history.',
+    metrics: ['Instant Claim Lookup', 'Single-Use Protection', 'Activation Validation'],
     tag: 'Counter Redemption · Sample Workspace',
     screenshotSrc: '/walkthrough/staff-redemption.webp',
     screenshotAlt:
@@ -126,8 +126,8 @@ const INTEGRITY_CONTROLS = [
     body: 'Enforce server-checked attempt limits, timing bounds, staff visit codes, and server-graded quizzes.',
   },
   {
-    title: 'Single-use reward locking',
-    body: 'Claim and visit codes use hashed single-use locking and automatic branch validation.',
+    title: 'Single-use reward protection',
+    body: 'Claim and visit codes support single-use verification and automatic activation checks.',
   },
   {
     title: 'Consent & retention controls',
@@ -182,10 +182,10 @@ const CaseStudy = () => {
             </span>
           </div>
           <h2 className="m-0 font-bold text-[#0F172A] tracking-[-0.025em] leading-[1.1] text-[clamp(30px,4vw,48px)]">
-            Every workspace workflow, shown truthfully.
+            See Gamiflow in action
           </h2>
           <p className="mt-4 mb-0 text-[15.5px] sm:text-[16.5px] leading-[1.6] text-[#334155]">
-            Inspect actual screens from Gamiflow Engage using controlled Roast &amp; Bloom Café demonstration fixtures — from Game Studio and Form Builder to QR touchpoints and counter redemption.
+            Explore real workflows from Gamiflow using example campaigns for Roast &amp; Bloom Café — from customizing a branded game to verifying rewards at the counter.
           </p>
         </div>
 
