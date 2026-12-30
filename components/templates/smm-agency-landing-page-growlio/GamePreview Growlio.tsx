@@ -21,11 +21,11 @@ import {
 
 const PLATFORM_STRENGTHS = [
   'Reusable games, themes & forms',
-  'Permanent QR codes',
-  'Multi-location rewards',
-  'Branch inventory controls',
-  'Staff redemption locking',
-  'Website embeds & analytics',
+  'QR codes, links & website embeds',
+  'Managed vouchers & imported coupons',
+  'Activation-specific reward supply',
+  'Staff-verified redemption',
+  'Engagement & reward reporting',
 ];
 
 const GamePreviewSection = () => {
@@ -138,7 +138,7 @@ const GamePreviewSection = () => {
             Play a <span className="text-[#2563EB]">campaign.</span> Explore every format.
           </h2>
           <p className="mt-4 mb-0 text-[15.5px] sm:text-[16.5px] leading-[1.6] text-[#475569]">
-            Browse all 38 selectable formats across 6 collections — 18 reusable presets customizable in Game Studio plus 20 configured directly in Experience Builder. Select any <strong className="text-[#0F172A] font-semibold">Play demo</strong> card to test 15 isolated browser simulations with zero sign-up or live data.
+            Explore 38 formats across 6 collections — 18 reusable presets customizable in Game Studio and 20 configured directly in Experience Builder (plan and release availability apply). Select any <strong className="text-[#0F172A] font-semibold">Play demo</strong> card to try 15 isolated sample simulations with zero sign-up or live rewards.
           </p>
         </div>
 

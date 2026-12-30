@@ -213,7 +213,7 @@ const BentoFeaturesSection = () => {
 
             <CardFooter
               title="Website Embeds & Analytics"
-              description="Embed experiences on authorized HTTPS origins and track funnel and reward analytics by Activation or Touchpoint — daily on Starter, real-time on Growth and Scale, with CSV export."
+              description="Embed experiences on authorized HTTPS origins and track participation, completions, and reward activity by Activation or Touchpoint — daily or real-time by plan, with CSV export. (Illustrative chart; not external checkout attribution.)"
             />
           </div>
 
@@ -269,8 +269,8 @@ const BentoFeaturesSection = () => {
             </div>
 
             <CardFooter
-              title="Permanent QR & Touchpoints"
-              description="Reuse saved games, themes, and forms across locations. Permanent QR codes, links, and embeds inherit each branch's live experience automatically."
+              title="Activations, QR & Touchpoints"
+              description="Reuse saved games, themes, and forms across physical and digital channels. Permanent QR codes and links keep working when you swap the live experience."
             />
           </div>
 
@@ -361,8 +361,8 @@ const BentoFeaturesSection = () => {
               </div>
 
               <CardFooter
-                title="Multi-Location & Branch Inventory"
-                description="Import coupon codes from CSV, set issuance limits, and pause reward supply without breaking printed QR codes."
+                title="Reusable Rewards & Local Supply"
+                description="Define rewards once and manage shared or activation-specific supply. Offer Gamiflow-managed vouchers or import external coupon codes you already use — reviewed before adding codes to inventory."
               />
             </div>
 
@@ -384,7 +384,7 @@ const BentoFeaturesSection = () => {
                     </div>
                     <div>
                       <div className="text-[14px] font-semibold text-[#0F172A]">Sample Claim Lookup</div>
-                      <div className="text-[11px] text-[#64748B]">Hashed single-use lookup</div>
+                      <div className="text-[11px] text-[#64748B]">Managed voucher verification</div>
                     </div>
                   </div>
 
@@ -400,25 +400,25 @@ const BentoFeaturesSection = () => {
                         transition={{ duration: 0.3, delay: 0.5 }}
                         className="w-2 h-2 rounded-full bg-[#2563EB]"
                       />
-                      Single-use
+                      Ready
                     </span>
                   </div>
                 </div>
 
                 <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-3.5">
                   <div className="flex items-center gap-2 text-[11px] text-[#475569] font-semibold">
-                    <span className="text-[#1D4ED8]">✓</span> Location-checked
+                    <span className="text-[#1D4ED8]">✓</span> Activation checked
                   </div>
                   <div className="flex items-center justify-between mt-1">
-                    <span className="text-[14px] font-bold text-[#0F172A]">Wrong branch rejected</span>
-                    <Badge>Safe</Badge>
+                    <span className="text-[14px] font-bold text-[#0F172A]">Wrong location blocked</span>
+                    <Badge>Verified</Badge>
                   </div>
                 </div>
               </div>
 
               <CardFooter
-                title="Staff Redemption"
-                description="Verify and redeem Gamiflow-managed vouchers in-store with SHA-256 lookup, single-use locking, and branch validation."
+                title="Staff-Verified Redemption"
+                description="Verify and redeem Gamiflow-managed vouchers in person with activation checks and status tracking. External imported coupons are redeemed in your own POS or checkout system."
               />
             </div>
 
@@ -448,7 +448,7 @@ const BentoFeaturesSection = () => {
                   38
                 </div>
                 <p className="text-white text-[15px] font-normal opacity-90 max-w-[290px] m-0 leading-snug">
-                  Selectable formats across 6 collections — 18 customizable in Game Studio plus 20 Experience-configured formats, with 15 interactive browser demos.
+                  Formats across 6 collections — 18 reusable in Game Studio and 20 configured in Experience Builder (availability varies by plan and release). Try 15 isolated sample demos.
                 </p>
               </div>
             </div>

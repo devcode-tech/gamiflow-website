@@ -19,119 +19,119 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
   {
     id: 'studio',
     name: '1. Game Studio',
-    title: 'Customize games, visuals & audio without coding',
+    title: 'Customize reusable games & return straight to your draft',
     description:
-      'Build and save reusable branded games from 18 Game Studio formats (alongside 20 additional formats configured directly inside Experience Builder, 38 total). Customize mechanics, object sprites, layered backdrops, particle bursts, audio cues, and all 8 participant screens.',
-    metrics: ['18 Studio Formats', '38 Total Formats', 'Saved Game Presets'],
-    tag: 'Game Studio · Sample Workspace',
+      'Discover formats from an integrated, searchable catalog, then customize and save reusable games across the 18 Game Studio formats (Tap Reaction, Brand Quiz, and 16 Arcade formats). The other 20 formats are configured directly inside Experience Builder, and exact visual, audio, and screen controls vary by format. Save your draft before editing in Studio, then return with your chosen revision pinned.',
+    metrics: ['18 Reusable Studio Formats', '20 Builder Formats', 'Pinned Revisions'],
+    tag: 'Game Studio · Sample Workflow',
     screenshotSrc: '/walkthrough/game-studio.webp',
     screenshotAlt:
       'Gamiflow Game Studio showing compact icon rail, Rules, Style, and Assets inspector tabs, Forno Viva Pizzeria theme pack, and live mobile preview for Forno Oven Rush',
     screenshotCaption:
-      'Example campaign: Game Studio customizing Forno Oven Rush with a compact icon rail, tabbed inspector, and live mobile preview.',
+      'Historical capture (sample workspace): Game Studio customizing Forno Oven Rush. Updated visual captures will follow final integrated release acceptance.',
   },
   {
     id: 'forms',
     name: '2. Form Builder',
-    title: 'Reusable forms, conditional rules & pinned versions',
+    title: 'Reusable forms, separate consent & version selection',
     description:
-      'Build reusable lead and preference forms with multi-column sections, smart show/hide rules, field validation, and separate service or marketing consent. Include text, email, phone, URL, number, postal, dropdown, radio, checkbox, multi-select, date/time, terms, signature, and color fields.',
-    metrics: ['Multi-Column Grids', 'Show / Hide Rules', 'Before & Compatible After Flows'],
-    tag: 'Form Builder · Sample Workspace',
+      'Create and publish reusable participant forms with multi-column sections, validation, show/hide rules, and distinct service consent and optional marketing opt-in. Pin the intended form version inside Experience Builder. Before-play forms work in eligible flows; after-play forms are format-dependent rather than available on every game.',
+    metrics: ['Versioned Forms', 'Separate Consent', 'Format-Dependent Timing'],
+    tag: 'Form Builder · Sample Workflow',
     screenshotSrc: '/walkthrough/form-builder.webp',
     screenshotAlt:
       'Gamiflow Form Builder showing Copper Kettle Feedback Form with translated field palette, live editing canvas, and theme color settings',
     screenshotCaption:
-      'Example campaign: Reusable Form Builder configuring Copper Kettle Feedback Form with live preview and brand styling.',
+      'Historical capture (sample workspace): Reusable Form Builder configuring Copper Kettle Feedback Form. Updated captures will follow final visual acceptance.',
   },
   {
     id: 'brand',
     name: '3. Assets, Brand & Themes',
-    title: 'Shared asset library, brand kits & light/dark themes',
+    title: 'Brand Kit defaults, searchable themes & reusable artwork',
     description:
-      'Organize workspace logos, gameplay sprites, and backdrops in Assets & Library alongside read-only built-in theme packs (0 MB upload quota). Pair them with one Workspace Brand Kit and Reusable Themes so campaigns stay consistent while published releases remain safely locked.',
-    metrics: ['Assets & Library', '0 MB Built-in Packs', 'Light & Dark Themes'],
-    tag: 'Assets & Brand · Sample Workspace',
+      'Keep campaigns consistent with a Workspace Brand Kit, searchable Reusable Themes, and uploaded assets compatible with supported player formats. Built-in theme packs and merchant uploads have separate storage treatment. Apply compatible packs confidently with undo, remove-pack artwork, and restore-defaults actions without losing unrelated custom assets.',
+    metrics: ['Workspace Brand Kit', 'Searchable Themes', 'Undo & Reset Controls'],
+    tag: 'Assets & Brand · Sample Workflow',
     screenshotSrc: '/walkthrough/brand-kits.webp',
     screenshotAlt:
       'Gamiflow Assets & Library showing Collections rail, 0 MB built-in Theme Packs, compatible Catch Drop sprites, and Alpha, Dark, and Light transparency preview inspector',
     screenshotCaption:
-      'Example campaign: Shared Assets & Library with Collections rail, 0 MB built-in theme packs, and transparency preview inspector.',
+      'Historical capture (sample workspace): Shared Assets & Library with built-in theme packs and transparency preview inspector.',
   },
   {
     id: 'experience',
     name: '4. Experience Builder',
-    title: 'Compose game, forms, rewards & player surface',
+    title: 'Six guided steps from game choice to publish',
     description:
-      'Step through Game, Appearance, Flow & Rewards, Activations & Touchpoints, and Review & Publish across all 38 selectable formats. Pair optional before-play forms with any format, or add after-play forms on supported formats (Tap Reaction, Brand Quiz, Personality Test, Product Finder, Swipe It, Poll & Battle, Advent Calendar, and Social & Contest Hub).',
-    metrics: ['Modern & Classic Player', '4 Surface Modes', 'Locked Releases'],
-    tag: 'Experience Builder · Sample Workspace',
+      'Build campaigns across six clear steps: 1. Game (browse entitled formats or saved games with inline preview), 2. Appearance (branding, compatible theme, and supported controls), 3. Flow & Forms (participant journey and published consent forms), 4. Activations (search and check eligible locations), 5. Rewards (policy, shared or per-activation offers, and supply), and 6. Review & Publish (save, resolve readiness checks, and publish). Live participants keep seeing the last published version until you intentionally republish.',
+    metrics: ['6 Builder Steps', 'Inline Live Preview', 'Readiness Checks'],
+    tag: 'Experience Builder · Six-Step Workflow',
     screenshotSrc: '/walkthrough/experience-builder.webp',
     screenshotAlt:
-      'Gamiflow Experience Builder Appearance step showing player style, backdrop scrim, display surface modes, and live phone preview',
+      'Historical Gamiflow Experience Builder Appearance step showing player style, backdrop scrim, display surface modes, and live phone preview',
     screenshotCaption:
-      'Sample workspace: Experience Builder configuring Display Surface, Backdrop Scrim, and live participant frame.',
+      'Historical capture (shows earlier 5-step header layout): Experience Builder Appearance controls. Replacement capture covering the six-step workflow is scheduled after release acceptance.',
   },
   {
     id: 'activations',
-    name: '5. QR, Links & Embeds',
-    title: 'One live Experience per location — permanent touchpoints',
+    name: '5. Activations & Channels',
+    title: 'Connect physical locations & authorized digital channels',
     description:
-      'Assign each store or digital channel its live Experience. Permanent QR codes, shareable direct links, and approved website embeds follow the live Experience without reprinting signage. Ask support about paid custom player domain add-on eligibility and availability.',
-    metrics: ['Permanent QR Codes', 'Shareable Links', 'Approved Embeds'],
-    tag: 'Activations & Touchpoints · Sample Workspace',
+      'Organize physical venues and digital channels as Activations, then search and check eligible locations with live availability status. QR codes and short permanent links stay usable across promotions when touchpoint identity is retained. Share via platform-hosted smart links that fall back to the permanent link if a branded domain is unhealthy; direct branded links depend on DNS/TLS. Website embeds require an eligible plan and approved HTTPS origins. Ask support about paid custom player domain add-on eligibility and availability.',
+    metrics: ['Permanent QR & Links', 'Smart Share Fallback', 'Authorized Embeds'],
+    tag: 'Activations & Touchpoints · Sample Workflow',
     screenshotSrc: '/walkthrough/activations-touchpoints.webp',
     screenshotAlt:
       'Gamiflow Activation detail for Downtown Store showing QR touchpoint, download controls, and approved website embed origins',
     screenshotCaption:
-      'Sample workspace: Downtown Store location managing permanent QR touchpoints and origin-locked website embeds.',
+      'Historical capture (sample workspace): Downtown Store activation managing QR touchpoints and approved website embed origins.',
   },
   {
     id: 'rewards',
-    name: '6. Rewards & Activations',
-    title: 'Per-activation coupon stock & Gamiflow vouchers',
+    name: '6. Rewards & Fulfillment',
+    title: 'Reusable offers, local supply & two fulfillment models',
     description:
-      'Run Gamiflow-generated single-use vouchers alongside external POS coupon codes imported from CSV. Cap issuance limits, pause supply per activation, and deliver downloadable coupon cards with recovery links.',
-    metrics: ['Imported POS CSVs', 'Managed Vouchers', 'Per-Activation Caps'],
-    tag: 'Rewards & Activations · Sample Workspace',
+      'Define a reward once — percentage or fixed discount, free product or service, gift voucher, or custom prize — and manage shared or activation-specific supply. Choose Gamiflow-managed vouchers (verified by staff in Gamiflow) or merchant-imported external coupon codes from CSV (used in your own store or online checkout; not a native POS sync or automatic external reconciliation). Select the activation before uploading CSVs to review grouped matches, duplicates skipped, and items needing attention before confirming.',
+    metrics: ['Reusable Definitions', 'Managed & Imported Modes', 'Reviewed CSV Imports'],
+    tag: 'Rewards & Supply · QA-Aligned Workflow',
     screenshotSrc: '/walkthrough/per-location-rewards.webp',
     screenshotAlt:
       'Gamiflow Rewards catalog filtered to Copper Kettle showing Your existing codes and Gamiflow-generated vouchers with the Activations column and +1 more coverage popover',
     screenshotCaption:
-      'Example campaign: Rewards catalog showing activation names, coverage counts, stock health, and imported vs generated codes.',
+      'Historical capture (sample workspace): Rewards catalog showing activation coverage and fulfillment modes. Updated R8L reviewed CSV import capture will follow release acceptance.',
   },
   {
     id: 'redemption',
     name: '7. Staff Redemption',
-    title: 'Single-use claim verification & activation protection',
+    title: 'Verify managed vouchers at the counter with confidence',
     description:
-      'Counter staff verify claim codes in seconds with single-use protection and automatic activation checks that prevent redemptions at the wrong store — paired with live redemption history.',
-    metrics: ['Instant Claim Lookup', 'Single-Use Protection', 'Activation Validation'],
-    tag: 'Counter Redemption · Sample Workspace',
+      'Authorized staff check a participant’s Gamiflow-managed claim reference, confirm activation eligibility and status (ready, already redeemed, or expired), and record redemption when handing over the offer. Wrong-activation and repeat-redemption checks help keep physical store fulfillment accurate. External imported coupons are redeemed under your originating POS or checkout system rules.',
+    metrics: ['Staff-Verifiable Vouchers', 'Wrong-Location Checks', 'Repeat-Use Protection'],
+    tag: 'Counter Redemption · Sample Workflow',
     screenshotSrc: '/walkthrough/staff-redemption.webp',
     screenshotAlt:
-      'Gamiflow Counter Redemption screen showing validated claim code GF-7K9M-2P4X for Downtown Store with single-use confirmation',
+      'Gamiflow Counter Redemption screen showing validated claim code GF-7K9M-2P4X for Downtown Store with ready-to-redeem status',
     screenshotCaption:
-      'Sample workspace: Counter Redemption validating an activation-bound voucher before single-use confirmation.',
+      'Historical capture (sample workspace): Counter Redemption checking a managed voucher before confirming fulfillment.',
   },
 ];
 
 const INTEGRITY_CONTROLS = [
   {
     title: 'Optional bot protection',
-    body: 'Enable Turnstile verification on participant form submissions and security-sensitive flows.',
+    body: 'Add Turnstile verification on participant form submissions and security-sensitive flows where configured.',
   },
   {
     title: 'Configured participation rules',
-    body: 'Enforce server-checked attempt limits, timing bounds, staff visit codes, and server-graded quizzes.',
+    body: 'Apply attempt limits, timing bounds, staff visit codes, and server-graded quizzes on supported formats.',
   },
   {
-    title: 'Single-use reward protection',
-    body: 'Claim and visit codes support single-use verification and automatic activation checks.',
+    title: 'Responsible reward fulfillment',
+    body: 'Managed vouchers track status (ready, redeemed, expired), enforce claim windows, and verify the issuing activation.',
   },
   {
     title: 'Consent & retention controls',
-    body: 'Separate required service consent from opt-in marketing consent plus configurable 30–365 day anonymization.',
+    body: 'Keep required service consent separate from optional marketing opt-in, with configurable 30–365 day anonymization.',
   },
 ] as const;
 
@@ -155,7 +155,7 @@ const CaseStudy = () => {
             See Gamiflow in action
           </h2>
           <p className="mt-4 mb-0 text-[15.5px] sm:text-[16.5px] leading-[1.6] text-[#334155]">
-            Explore real workflows from Gamiflow using example campaigns for Roast &amp; Bloom Café — from customizing a branded game to verifying rewards at the counter.
+            Walk through how merchants configure a promotional experience — from customizing a reusable game and defining rewards to verifying redemptions at the counter. Screenshots shown below are historical sample-workspace captures; updated visuals will follow final release acceptance.
           </p>
         </div>
 

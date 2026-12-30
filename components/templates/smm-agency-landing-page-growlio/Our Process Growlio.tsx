@@ -60,16 +60,16 @@ const ProcessRewardsDesign = () => (
   <div style={{ width: '100%', height: '100%', padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px', boxSizing: 'border-box' }}>
     <div style={{ flex: 1, backgroundColor: '#F8FAFC', borderRadius: '16px', padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: '14px', justifyContent: 'center' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <h4 style={{ margin: 0, fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#0F172A' }}>Flexible Reward Management</h4>
-        <span style={{ fontSize: '11px', fontWeight: 700, color: '#1D4ED8', backgroundColor: '#EFF6FF', padding: '4px 10px', borderRadius: '999px' }}>Step 02</span>
+        <h4 style={{ margin: 0, fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#0F172A' }}>Illustrative Offer Mix</h4>
+        <span style={{ fontSize: '11px', fontWeight: 700, color: '#1D4ED8', backgroundColor: '#EFF6FF', padding: '4px 10px', borderRadius: '999px' }}>Rewards Step</span>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
         {[
-          { label: '10% OFF Welcome Code', pct: 45, color: '#1D4ED8' },
+          { label: '10% Off Discount', pct: 45, color: '#1D4ED8' },
           { label: 'Free Add-On Voucher', pct: 25, color: '#3B82F6' },
-          { label: '15% OFF Next Order', pct: 20, color: '#60A5FA' },
-          { label: 'Mystery Gift Prize', pct: 10, color: '#93C5FD' }
+          { label: 'Gift Voucher Offer', pct: 20, color: '#60A5FA' },
+          { label: 'Custom Prize Entry', pct: 10, color: '#93C5FD' }
         ].map(item => (
           <div key={item.label} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <span style={{ width: '140px', fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontSize: '12px', color: '#0F172A', fontWeight: 600 }}>{item.label}</span>
@@ -84,14 +84,14 @@ const ProcessRewardsDesign = () => (
 
     <div style={{ display: 'flex', gap: '16px', height: '130px' }}>
       <div style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: '16px', border: '1px solid #E2E8F0', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-        <span style={{ fontSize: '11px', color: '#64748B', fontWeight: 600 }}>Upload Your Coupons</span>
-        <span style={{ fontSize: '14px', fontWeight: 800, color: '#1D4ED8' }}>Bulk CSV Import</span>
-        <span style={{ fontSize: '10px', color: '#475569' }}>Unique code per player</span>
+        <span style={{ fontSize: '11px', color: '#64748B', fontWeight: 600 }}>External Coupons</span>
+        <span style={{ fontSize: '14px', fontWeight: 800, color: '#1D4ED8' }}>Reviewed CSV Import</span>
+        <span style={{ fontSize: '10px', color: '#475569' }}>Duplicates flagged before save</span>
       </div>
       <div style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: '16px', border: '1px solid #E2E8F0', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-        <span style={{ fontSize: '11px', color: '#64748B', fontWeight: 600 }}>Reward Inventory</span>
-        <span style={{ fontSize: '14px', fontWeight: 800, color: '#1D4ED8' }}>Controlled Distribution</span>
-        <span style={{ fontSize: '10px', color: '#475569' }}>Expiration & probability rules</span>
+        <span style={{ fontSize: '11px', color: '#64748B', fontWeight: 600 }}>Managed Vouchers</span>
+        <span style={{ fontSize: '14px', fontWeight: 800, color: '#1D4ED8' }}>Staff-Verified Supply</span>
+        <span style={{ fontSize: '10px', color: '#475569' }}>Shared or per-activation limits</span>
       </div>
     </div>
   </div>
@@ -103,7 +103,7 @@ const ProcessActivationDesign = () => (
     <div style={{ flex: 1, backgroundColor: '#F8FAFC', borderRadius: '16px', padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: '14px', justifyContent: 'center' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <h4 style={{ margin: 0, fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '18px', color: '#0F172A' }}>Activations & Touchpoints</h4>
-        <span style={{ fontSize: '11px', fontWeight: 700, color: '#1D4ED8', backgroundColor: '#EFF6FF', padding: '4px 10px', borderRadius: '999px' }}>Step 03</span>
+        <span style={{ fontSize: '11px', fontWeight: 700, color: '#1D4ED8', backgroundColor: '#EFF6FF', padding: '4px 10px', borderRadius: '999px' }}>Channels</span>
       </div>
 
       <div style={{ backgroundColor: '#FFFFFF', borderRadius: '12px', border: '1px solid #E2E8F0', padding: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -151,7 +151,7 @@ const ProcessShareDesign = () => (
       </div>
 
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        <span style={{ fontSize: '11px', fontWeight: 700, color: '#1D4ED8', textTransform: 'uppercase' }}>Step 04 • Publish Anywhere</span>
+        <span style={{ fontSize: '11px', fontWeight: 700, color: '#1D4ED8', textTransform: 'uppercase' }}>Publish &amp; Share</span>
         <h4 style={{ margin: 0, fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: '18px', color: '#0F172A' }}>QR, Link or Embed Code</h4>
         <div style={{ padding: '8px 12px', backgroundColor: '#FFFFFF', borderRadius: '8px', border: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <span style={{ fontSize: '11px', color: '#334154', fontFamily: 'monospace' }}>app.gamiflow.com/p/brand</span>
@@ -182,10 +182,10 @@ const ProcessDeliverDesign = () => (
   <div style={{ width: '100%', height: '100%', padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px', boxSizing: 'border-box' }}>
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px' }}>
       {[
-        { label: 'Example Views', val: 'Sample', grow: 'By Branch' },
-        { label: 'Example Plays', val: 'Sample', grow: 'By Game' },
-        { label: 'Redemption', val: 'SHA-256', grow: 'Single-use' },
-        { label: 'CSV Exports', val: '3 Types', grow: '90-Day Cap' }
+        { label: 'Example Views', val: 'Sample', grow: 'By Activation' },
+        { label: 'Example Plays', val: 'Sample', grow: 'By Format' },
+        { label: 'Fulfillment', val: 'Verified', grow: 'Managed Vouchers' },
+        { label: 'Exports', val: 'CSV', grow: 'Plan-Dependent' }
       ].map((stat, i) => (
         <div key={i} style={{ backgroundColor: '#FFFFFF', borderRadius: '12px', border: '1px solid #E2E8F0', padding: '12px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
           <span style={{ fontSize: '9px', color: '#64748B', fontWeight: 600 }}>{stat.label}</span>
@@ -198,7 +198,7 @@ const ProcessDeliverDesign = () => (
     <div style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: '16px', border: '1px solid #E2E8F0', padding: '16px', display: 'flex', flexDirection: 'column' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
         <h5 style={{ margin: 0, fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '14px', color: '#0F172A' }}>Activation Performance</h5>
-        <span style={{ fontSize: '10px', color: '#1D4ED8', fontWeight: 600, backgroundColor: '#EFF6FF', padding: '2px 8px', borderRadius: '999px' }}>Step 05 • Funnel &amp; CSV</span>
+        <span style={{ fontSize: '10px', color: '#1D4ED8', fontWeight: 600, backgroundColor: '#EFF6FF', padding: '2px 8px', borderRadius: '999px' }}>Illustrative • Funnel &amp; CSV</span>
       </div>
 
       <div style={{ flex: 1, position: 'relative' }}>
@@ -227,44 +227,44 @@ const Process = () => {
 
   const steps = [
     {
-      name: '01 — Games & Experience Builder',
-      title: 'Games & Experience Builder',
-      desc: 'Pick from 38 selectable formats across 6 collections (18 customizable in Game Studio, 20 configured in Experience Builder). Apply Brand Kit, themes, and optional consent-aware forms.',
+      name: '01 — Choose Game & Appearance',
+      title: 'Steps 1–2: Game & Appearance',
+      desc: 'Select from entitled formats or reusable Game Studio presets (18 Studio, 20 Experience Builder), then apply your Brand Kit, compatible theme, and supported visual controls.',
       design: <ProcessCreateDesign />,
     },
     {
-      name: '02 — Activations & Touchpoints',
-      title: 'Activations & Touchpoints',
-      desc: 'One Experience can run at multiple locations; each location has one live Experience. QR codes, direct links, and embeds inherit that assignment.',
+      name: '02 — Forms & Activations',
+      title: 'Steps 3–4: Flow & Forms + Activations',
+      desc: 'Attach a published consent-aware form where supported, then search and check eligible physical locations or digital channels with live availability status.',
       design: <ProcessActivationDesign />,
     },
     {
-      name: '03 — Per-Location Rewards',
-      title: 'Per-Location Rewards',
-      desc: 'Import coupon codes from CSV, set issuance limits, and pause reward supply by branch.',
+      name: '03 — Configure Rewards & Supply',
+      title: 'Step 5: Rewards',
+      desc: 'Create reusable offers with shared or activation-specific supply. Choose staff-verified Gamiflow vouchers or import external coupon codes from CSV with reviewed duplicate handling.',
       design: <ProcessRewardsDesign />,
     },
     {
-      name: '04 — Publish & Share',
-      title: 'Publish & Share',
-      desc: 'Publish an immutable Experience version and deploy permanent QR codes, direct links, or origin-locked website embeds.',
+      name: '04 — Review, Publish & Share',
+      title: 'Step 6: Review & Publish',
+      desc: 'Save, resolve readiness checks, and publish. Distribute through permanent QR codes, shareable links, and authorized website embeds without affecting prior published versions mid-edit.',
       design: <ProcessShareDesign />,
     },
     {
-      name: '05 — Staff Redemption & Reports',
-      title: 'Staff Redemption & Reports',
-      desc: 'Staff redeem codes with SHA-256 lookup, single-use locking, and branch checks. Filter funnel and reward reports by Activation or Touchpoint.',
+      name: '05 — Fulfill & Measure',
+      title: 'Staff Verification & Reporting',
+      desc: 'Authorized staff verify managed vouchers against issuing activation and claim status. Review participation, reward activity, and available CSV reports by Activation or Touchpoint.',
       design: <ProcessDeliverDesign />,
     },
   ];
 
   const metrics = [
-    { value: '38', label: 'Selectable Formats' },
-    { value: '6', label: 'Game Collections' },
+    { value: '6 Steps', label: 'Guided Experience Builder' },
+    { value: '38', label: 'Portfolio Formats (Plan-Scoped)' },
+    { value: '2 Modes', label: 'Managed & Imported Rewards' },
     { value: '0', label: 'App Installs Needed' },
-    { value: '1 Live', label: 'Experience Per Location' },
     { value: 'Permanent', label: 'QR Code Links' },
-    { value: 'SHA-256', label: 'Staff Redemption' },
+    { value: 'Staff-Verified', label: 'Managed Redemption' },
   ];
 
   const activeStep = steps[activeStepIndex];
@@ -302,7 +302,7 @@ const Process = () => {
             How Gamiflow works
           </h2>
           <p className="mt-4 mb-0 text-[16px] sm:text-[17.5px] leading-[1.6] text-[#EFF6FF]/90">
-            Getting started doesn&apos;t require a development team or a complicated setup.
+            An end-to-end overview of the six-step Experience Builder — plus fulfillment and reporting in one calm workspace.
           </p>
         </div>
 

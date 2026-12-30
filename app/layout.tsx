@@ -14,11 +14,11 @@ const isProduction = process.env.VERCEL_ENV === 'production';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Gamiflow | Turn Everyday Interactions into Playable Experiences',
+    default: 'Gamiflow | Interactive Promotional Experiences & Rewards Platform',
     template: '%s',
   },
   description:
-    'Create interactive mini-games across 38 formats that engage your audience, distribute rewards per location, and connect QR codes, links, and embeds with Gamiflow.',
+    'Create branded interactive promotions, collect consented participant information, manage vouchers and imported coupon codes, and publish across QR codes, links, and authorized websites with Gamiflow.',
   alternates: {
     canonical: '/',
   },
@@ -41,23 +41,23 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: SITE_URL,
     siteName: 'Gamiflow',
-    title: 'Gamiflow | Turn Everyday Interactions into Playable Experiences',
+    title: 'Gamiflow | Interactive Promotional Experiences & Rewards Platform',
     description:
-      'Create interactive mini-games across 38 formats that engage your audience, distribute rewards per location, and connect QR codes, links, and embeds with Gamiflow.',
+      'Create branded interactive promotions, collect consented participant information, manage vouchers and imported coupon codes, and publish across QR codes, links, and authorized websites with Gamiflow.',
     images: [
       {
         url: '/brands/gamiflow/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Gamiflow playable customer engagement experiences platform',
+        alt: 'Gamiflow interactive promotional experiences and rewards platform',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Gamiflow | Turn Everyday Interactions into Playable Experiences',
+    title: 'Gamiflow | Interactive Promotional Experiences & Rewards Platform',
     description:
-      'Create interactive mini-games across 38 formats that engage your audience, distribute rewards per location, and connect QR codes, links, and embeds with Gamiflow.',
+      'Create branded interactive promotions, collect consented participant information, manage vouchers and imported coupon codes, and publish across QR codes, links, and authorized websites with Gamiflow.',
     images: ['/brands/gamiflow/og-image.png'],
   },
   robots: isProduction

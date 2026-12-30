@@ -4,34 +4,25 @@ import React from 'react';
 
 const DIFFERENTIATORS = [
   {
-    step: '01 · REUSABLE BUILDING BLOCKS',
-    title: 'Games, Themes & Forms Built Once',
-    body: 'Customize 18 reusable presets in Game Studio or configure all 38 formats in Experience Builder alongside Brand Kits, light/dark themes, and conditional forms.',
+    step: '01 · REUSABLE EXPERIENCES',
+    title: 'Games, Brand Kits & Forms Built Once',
+    body: 'Save reusable presets across 18 Game Studio formats or configure all 38 formats in the six-step Experience Builder (plan availability applies) with shared Brand Kits, themes, and consent-aware forms.',
   },
   {
     step: '02 · PHYSICAL + DIGITAL BRIDGE',
-    title: 'Permanent QR Codes & Approved Embeds',
-    body: 'Map one live Experience per Activation so countertop QR codes, shareable links, and origin-locked website embeds update automatically with zero reprinting.',
+    title: 'QR Codes, Links & Authorized Embeds',
+    body: 'Organize venues and digital channels as Activations so permanent QR codes, shareable links, and authorized website embeds follow each promotion without reprinting signage.',
   },
   {
-    step: '03 · OPERATIONAL REWARDS',
-    title: 'Branch Stock & Counter Redemption',
-    body: 'Pair external POS coupon codes imported from CSV with Gamiflow-managed single-use vouchers verified at the counter.',
+    step: '03 · CONTROLLED REWARD ENGINE',
+    title: 'Reusable Offers & Two Fulfillment Modes',
+    body: 'Define a reward once with shared or activation-specific supply. Issue Gamiflow-managed vouchers verified by staff, or distribute external coupon codes you already use — without replacing your checkout.',
   },
 ];
 
 const APPROACH_ITEMS = [
   {
-    text: '38 Selectable Formats Across 6 Collections',
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" aria-hidden="true">
-        <rect x="2" y="6" width="20" height="12" rx="2" />
-        <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01" />
-      </svg>
-    ),
-  },
-  {
-    text: 'Upload POS Coupon CSVs or Issue Managed Vouchers',
+    text: 'Reusable Reward Definitions & Activation-Specific Supply',
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" aria-hidden="true">
         <polyline points="20 12 20 22 4 22 4 12" />
@@ -41,7 +32,25 @@ const APPROACH_ITEMS = [
     ),
   },
   {
-    text: 'Permanent QR Codes, Links & Origin-Locked Embeds',
+    text: 'Staff-Verified Vouchers & Imported External Coupons',
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" aria-hidden="true">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+        <polyline points="22 4 12 14.01 9 11.01" />
+      </svg>
+    ),
+  },
+  {
+    text: '38 Formats Across 6 Collections (Plan-Scoped)',
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" aria-hidden="true">
+        <rect x="2" y="6" width="20" height="12" rx="2" />
+        <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01" />
+      </svg>
+    ),
+  },
+  {
+    text: 'Permanent QR Codes, Links & Authorized Website Embeds',
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" aria-hidden="true">
         <rect x="3" y="3" width="7" height="7" rx="1" />
@@ -52,16 +61,7 @@ const APPROACH_ITEMS = [
     ),
   },
   {
-    text: 'Consent-Aware Forms & Conditional Logic',
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" aria-hidden="true">
-        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-        <polyline points="22 4 12 14.01 9 11.01" />
-      </svg>
-    ),
-  },
-  {
-    text: 'Funnel Analytics & CSV Export (Daily or Real-Time by Plan)',
+    text: 'Participation & Reward Reporting (Daily or Real-Time by Plan)',
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2" aria-hidden="true">
         <path d="M3 3v18h18" />
@@ -74,27 +74,27 @@ const APPROACH_ITEMS = [
 const COMPARISON_ROWS = [
   {
     dimension: 'Physical & digital bridge',
-    gamiflow: 'Permanent QR codes, share links & embeds in one Activation model',
-    staticPopups: 'Web-only popups; no in-store QR or counter redemption',
-    customBuild: 'Requires separate web, QR routing & POS tooling',
+    gamiflow: 'Permanent QR codes, share links & authorized embeds in one Activation model',
+    staticPopups: 'Web-only popups; no in-store QR or counter verification workflow',
+    customBuild: 'Requires separate web, QR routing & counter tooling',
   },
   {
-    dimension: 'Reward & branch control',
-    gamiflow: 'Per-branch stock, POS CSV imports & SHA-256 single-use redemption',
-    staticPopups: 'Single static promo code shared across visitors',
-    customBuild: 'Custom backend validation & fraud locking needed',
+    dimension: 'Rewards & fulfillment',
+    gamiflow: 'Reusable definitions, local supply, staff-verified vouchers & reviewed CSV coupon imports',
+    staticPopups: 'Often relies on a single static promo code shared across visitors',
+    customBuild: 'Custom inventory limits, expiry & redemption engineering needed',
   },
   {
     dimension: 'Time to launch',
-    gamiflow: 'Configurable in minutes from 38 formats & reusable presets',
-    staticPopups: 'Fast, but limited to basic form or wheel overlays',
-    customBuild: 'Weeks of design, QA & security engineering',
+    gamiflow: 'Guided six-step builder with reusable games, themes & versioned forms',
+    staticPopups: 'Fast, but narrower format variety and limited operational control',
+    customBuild: 'Weeks of design, QA & security engineering per campaign',
   },
   {
     dimension: 'Best fit',
-    gamiflow: 'Venues, retail, ecommerce & agencies running repeatable campaigns',
-    staticPopups: 'Simple single-coupon newsletter capture on one site',
-    customBuild: 'Bespoke native game mechanics or deep ERP loyalty systems',
+    gamiflow: 'Venues, retail, ecommerce & agencies running repeatable promotions',
+    staticPopups: 'Simple single-coupon newsletter capture on one website',
+    customBuild: 'Bespoke native games or deep ERP / native POS loyalty sync',
   },
 ] as const;
 
@@ -137,7 +137,7 @@ const Whychooseus = () => {
               Built for repeatable campaigns — not one-off widgets.
             </h2>
             <p className="mt-4 mb-0 text-[16px] leading-[1.6] text-[#334155] max-w-[540px]">
-              Most popup tools stop at a single website discount wheel, while custom mini-games require engineering for every promotion. Gamiflow gives physical and digital teams reusable games, themes, forms, branch-scoped rewards, and counter verification in one system.
+              A basic game builder gives you an interactive page. Gamiflow brings reusable branded experiences, multi-location distribution, and disciplined reward fulfillment together — so you can run promotions without replacing your existing checkout or counter process.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a

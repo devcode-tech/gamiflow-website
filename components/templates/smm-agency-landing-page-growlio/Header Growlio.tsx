@@ -284,17 +284,17 @@ const Header = () => {
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/65 border border-[#2563EB]/20 mb-5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
               <span className="text-[11.5px] sm:text-[12px] font-bold uppercase tracking-[0.08em] text-[#1D4ED8]">
-                Playable Customer Engagement Platform
+                Interactive Promotional Experiences Platform
               </span>
             </div>
 
             <h1 className="m-0 font-extrabold text-[#1D4ED8] tracking-[-0.03em] leading-[1.06] text-[clamp(34px,4.8vw,58px)]">
-              Turn everyday interactions into{' '}
-              <span className="text-[#0F172A]">playable experiences.</span>
+              Turn customer engagement into{' '}
+              <span className="text-[#0F172A]">rewarding branded experiences.</span>
             </h1>
 
             <p className="mt-5 mb-0 text-[16px] sm:text-[17.5px] leading-[1.6] text-[#1E3A8A] max-w-[540px]">
-              Create branded mini-games across 38 formats for physical venues and digital channels. Capture optional consent-aware participant data, distribute per-location rewards, and publish via permanent QR codes, links, or website embeds.
+              Create interactive promotions, collect consented participant information, and manage rewards across stores, QR codes, and authorized websites — all in one workspace.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5 w-full sm:w-auto">
@@ -330,7 +330,7 @@ const Header = () => {
                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                 <polyline points="22 4 12 14.01 9 11.01" />
               </svg>
-              <span>No complicated development. No complex integrations. Just create, publish, and play.</span>
+              <span>Create once, activate across channels, reward responsibly, and track engagement.</span>
             </div>
           </div>
 
