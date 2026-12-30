@@ -138,7 +138,7 @@ const GamePreviewSection = () => {
             Play a <span className="text-[#2563EB]">campaign.</span> Explore every format.
           </h2>
           <p className="mt-4 mb-0 text-[15.5px] sm:text-[16.5px] leading-[1.6] text-[#475569]">
-            Browse one unified catalog across luck, arcade, puzzles, quizzes, and seasonal campaigns. Select any <strong className="text-[#0F172A] font-semibold">Play demo</strong> card to launch an isolated browser simulation right on this page — zero sign-up, zero live data.
+            Browse all 38 selectable formats across 6 collections — 18 reusable presets customizable in Game Studio plus 20 configured directly in Experience Builder. Select any <strong className="text-[#0F172A] font-semibold">Play demo</strong> card to test 15 isolated browser simulations with zero sign-up or live data.
           </p>
         </div>
 

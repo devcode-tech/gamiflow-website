@@ -154,8 +154,8 @@ const ProcessShareDesign = () => (
         <span style={{ fontSize: '11px', fontWeight: 700, color: '#1D4ED8', textTransform: 'uppercase' }}>Step 04 • Publish Anywhere</span>
         <h4 style={{ margin: 0, fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: '18px', color: '#0F172A' }}>QR, Link or Embed Code</h4>
         <div style={{ padding: '8px 12px', backgroundColor: '#FFFFFF', borderRadius: '8px', border: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <span style={{ fontSize: '11px', color: '#334154', fontFamily: 'monospace' }}>play.gamiflow.io/brand</span>
-          <span style={{ fontSize: '10px', fontWeight: 700, color: '#1D4ED8', cursor: 'pointer' }}>Copy Link</span>
+          <span style={{ fontSize: '11px', color: '#334154', fontFamily: 'monospace' }}>app.gamiflow.com/p/brand</span>
+          <span style={{ fontSize: '10px', fontWeight: 700, color: '#1D4ED8' }}>Copy Link</span>
         </div>
       </div>
     </div>
@@ -198,7 +198,7 @@ const ProcessDeliverDesign = () => (
     <div style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: '16px', border: '1px solid #E2E8F0', padding: '16px', display: 'flex', flexDirection: 'column' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
         <h5 style={{ margin: 0, fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: '14px', color: '#0F172A' }}>Activation Performance</h5>
-        <span style={{ fontSize: '10px', color: '#1D4ED8', fontWeight: 600, backgroundColor: '#EFF6FF', padding: '2px 8px', borderRadius: '999px' }}>Step 05 • Real-time</span>
+        <span style={{ fontSize: '10px', color: '#1D4ED8', fontWeight: 600, backgroundColor: '#EFF6FF', padding: '2px 8px', borderRadius: '999px' }}>Step 05 • Funnel &amp; CSV</span>
       </div>
 
       <div style={{ flex: 1, position: 'relative' }}>
@@ -229,7 +229,7 @@ const Process = () => {
     {
       name: '01 — Games & Experience Builder',
       title: 'Games & Experience Builder',
-      desc: 'Pick from 38 selectable formats across 6 collections. Customize themes, Brand Kit, and optional before/after forms with consent fields.',
+      desc: 'Pick from 38 selectable formats across 6 collections (18 customizable in Game Studio, 20 configured in Experience Builder). Apply Brand Kit, themes, and optional consent-aware forms.',
       design: <ProcessCreateDesign />,
     },
     {
@@ -241,7 +241,7 @@ const Process = () => {
     {
       name: '03 — Per-Location Rewards',
       title: 'Per-Location Rewards',
-      desc: 'Import CSV coupon batches per location, set issuance limits, and pause supply by branch without affecting other locations.',
+      desc: 'Import CSV coupon batches directly into a selected Activation (with automatic duplicate skipping), set issuance limits, and pause supply by branch without affecting other locations.',
       design: <ProcessRewardsDesign />,
     },
     {
@@ -376,226 +376,5 @@ const Process = () => {
   );
 };
 
-const styles = {
-  fullWidthWrapper: {
-    width: '100%',
-    height: '460vh',
-    position: 'relative',
-  },
-  stickyWindow: {
-    position: 'sticky',
-    top: 0,
-    width: '100%',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'flex-start',
-    overflow: 'hidden',
-  },
-  container: {
-    width: '1600px',
-    height: '1077px',
-    position: 'relative',
-    transformOrigin: 'top center',
-    flexShrink: 0,
-  },
-  topGreenArea: {
-    position: 'absolute',
-    height: '976px',
-    top: '0px',
-    backgroundColor: '#1D4ED8',
-  },
-  headerFrame: {
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: '20px',
-    position: 'absolute',
-    width: '844px',
-    height: '210px',
-    left: '50%',
-    transform: 'translateX(-50%)',
-    top: '80px',
-    zIndex: 10,
-  },
-  pillRow: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: '6px',
-    width: 'auto',
-    height: '24px',
-  },
-  pillSquare: {
-    width: '8px',
-    height: '8px',
-    backgroundColor: '#93C5FD',
-    borderRadius: '2px',
-  },
-  pillText: {
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 500,
-    fontSize: '18px',
-    lineHeight: '24px',
-    textAlign: 'center',
-    color: '#FEFFFF',
-  },
-  titleGroup: {
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: '16px',
-    width: '844px',
-  },
-  mainTitle: {
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 700,
-    fontSize: '58px',
-    lineHeight: '64px',
-    textAlign: 'center',
-    letterSpacing: '-0.02em',
-    color: '#FEFFFF',
-    margin: 0,
-    width: '820px',
-  },
-  subTitle: {
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 400,
-    fontSize: '16px',
-    lineHeight: '26px',
-    textAlign: 'center',
-    color: '#FEFFFF',
-    margin: 0,
-    width: '600px',
-    opacity: 0.9,
-  },
-  leftNavContainer: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: '20px',
-    position: 'absolute',
-    width: '360px',
-    left: '90px',
-    top: '360px',
-    zIndex: 10,
-  },
-  navTrack: {
-    width: '3px',
-    height: '256px',
-    backgroundColor: 'rgba(255, 255, 255, 0.18)',
-    borderRadius: '2px',
-    position: 'relative',
-    marginTop: '6px',
-  },
-  navIndicator: {
-    width: '3px',
-    height: '40px',
-    backgroundColor: '#93C5FD',
-    borderRadius: '2px',
-    position: 'absolute',
-    left: 0,
-    transition: 'top 0.3s cubic-bezier(0.22, 1, 0.36, 1)',
-  },
-  navTextList: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '26px',
-  },
-  navItem: {
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 600,
-    fontSize: '20px',
-    lineHeight: '28px',
-    userSelect: 'none',
-    whiteSpace: 'nowrap',
-  },
-  rightContentArea: {
-    position: 'absolute',
-    left: '480px',
-    top: '340px',
-    width: '1000px',
-    display: 'flex',
-    flexDirection: 'row',
-    gap: '40px',
-    alignItems: 'flex-start',
-    zIndex: 10,
-  },
-  rightTextGroup: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '16px',
-    width: '380px',
-    paddingTop: '20px',
-  },
-  rightTitle: {
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 700,
-    fontSize: '36px',
-    lineHeight: '42px',
-    color: '#FEFFFF',
-    margin: 0,
-  },
-  rightDesc: {
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 400,
-    fontSize: '16px',
-    lineHeight: '26px',
-    color: '#FFFFFF',
-    margin: 0,
-  },
-  screenPreviewWrapper: {
-    width: '580px',
-    height: '470px',
-    backgroundColor: '#FFFFFF',
-    borderRadius: '24px',
-    overflow: 'hidden',
-    boxShadow: '0 20px 50px rgba(0,0,0,0.15)',
-  },
-  bottomMetricsBar: {
-    position: 'absolute',
-    height: '101px',
-    top: '976px',
-    backgroundColor: '#ddebfb',
-    display: 'flex',
-    alignItems: 'center',
-    overflow: 'hidden',
-    zIndex: 10,
-  },
-  metricsMarqueeScroller: {
-    display: 'flex',
-    width: 'max-content',
-    animation: 'processMarquee 25s linear infinite',
-  },
-  metricsTrack: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-    gap: '60px',
-    paddingRight: '60px',
-    width: 'max-content',
-    flexShrink: 0,
-  },
-  metricGroup: {
-    display: 'flex',
-    alignItems: 'baseline',
-    gap: '6px',
-  },
-  metricValue: {
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 700,
-    fontSize: '36px',
-    color: '#1D4ED8',
-  },
-  metricLabel: {
-    fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 500,
-    fontSize: '16px',
-    color: '#1D4ED8',
-  }
-} satisfies Record<string, React.CSSProperties>;
 
 export default Process;

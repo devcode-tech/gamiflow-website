@@ -1,6 +1,5 @@
 import HeaderGrowlio from '@/components/templates/smm-agency-landing-page-growlio/Header Growlio';
 import GamePreviewGrowlio from '@/components/templates/smm-agency-landing-page-growlio/GamePreview Growlio';
-import OurServicesGrowlio from '@/components/templates/smm-agency-landing-page-growlio/Our Services Growlio';
 import BentoFeaturesGrowlio from '@/components/templates/smm-agency-landing-page-growlio/BentoFeatures Growlio';
 import CaseStudiesGrowlio from '@/components/templates/smm-agency-landing-page-growlio/Case Studies Growlio';
 import WhyChooseUsGrowlio from '@/components/templates/smm-agency-landing-page-growlio/Why Choose Us Growlio';
@@ -49,13 +48,13 @@ const STRUCTURED_DATA = {
       url: 'https://gamiflow.com/',
       publisher: { '@id': 'https://gamiflow.com/#organization' },
       description:
-        'Browser-based playable engagement platform featuring 38 game and interactive formats, Brand Kits, reusable Form Builder, per-location coupon inventories, QR codes, direct links, and origin-locked website embeds.',
+        'Playable customer engagement platform for physical and digital businesses featuring 38 game and interactive formats, Brand Kits, reusable Form Builder, per-location coupon inventories, QR codes, direct links, and origin-locked website embeds.',
       featureList: [
-        '38 selectable game and interactive formats across 6 collections',
-        'Game Studio object, backdrop, audio, and 8-screen customization',
-        'Reusable Form Builder with multi-column CSS grids and conditional rules',
-        'Permanent QR codes, shareable links, custom player domains, and origin-locked embeds',
-        'Branch-isolated POS coupon CSV imports, Gamiflow vouchers, and SHA-256 counter redemption',
+        '38 selectable game and interactive formats across 6 collections (18 in Game Studio, 20 in Experience Builder)',
+        '15 isolated interactive website demos with zero backend calls',
+        'Reusable Form Builder with multi-column grids, consent separation, and conditional rules',
+        'Permanent QR codes, shareable links, custom player domains (on eligible plans), and origin-locked embeds',
+        'Activation-scoped POS coupon CSV imports, Gamiflow-managed vouchers, and SHA-256 counter redemption',
       ],
     },
   ],
@@ -73,11 +72,10 @@ export default async function Home() {
       <HeaderGrowlio />
       <main id="main-content" tabIndex={-1}>
         <GamePreviewGrowlio />
-        <OurServicesGrowlio />
-        <BentoFeaturesGrowlio />
         <CaseStudiesGrowlio />
-        <WhyChooseUsGrowlio />
+        <BentoFeaturesGrowlio />
         <OurProcessGrowlio />
+        <WhyChooseUsGrowlio />
         <UseCasesGrowlio />
         <PricingGrowlio pricingState={pricingState} />
         <FAQGrowlio />

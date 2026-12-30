@@ -236,19 +236,25 @@ const Footer = () => {
                 <li>
                   <a href="#game-preview" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
                     <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
-                    <span>Play a campaign</span>
+                    <span>Playable Catalog</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#product-walkthrough" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                    <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
+                    <span>Platform Walkthrough</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#why-gamiflow" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                    <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
+                    <span>Why Gamiflow</span>
                   </a>
                 </li>
                 <li>
                   <a href="#use-cases" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
                     <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
                     <span>Use Cases</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="#how-it-works" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
-                    <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
-                    <span>How It Works</span>
                   </a>
                 </li>
                 <li>

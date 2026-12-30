@@ -6,10 +6,10 @@ import { GamiflowLogo } from '@/components/GamiflowLogo';
 
 const NAV_ITEMS = [
   { label: 'Preview', target: 'game-preview' },
-  { label: 'Experiences', target: 'experiences' },
-  { label: 'Use Cases', target: 'use-cases' },
-  { label: 'Features', target: 'bento-features' },
+  { label: 'Walkthrough', target: 'product-walkthrough' },
+  { label: 'Capabilities', target: 'bento-features' },
   { label: 'How It Works', target: 'how-it-works' },
+  { label: 'Use Cases', target: 'use-cases' },
   { label: 'Pricing', target: 'pricing' },
 ] as const;
 
@@ -284,7 +284,7 @@ const Header = () => {
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/65 border border-[#2563EB]/20 mb-5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
               <span className="text-[11.5px] sm:text-[12px] font-bold uppercase tracking-[0.08em] text-[#1D4ED8]">
-                Playable Experiences Platform
+                Playable Customer Engagement Platform
               </span>
             </div>
 
@@ -294,7 +294,7 @@ const Header = () => {
             </h1>
 
             <p className="mt-5 mb-0 text-[16px] sm:text-[17.5px] leading-[1.6] text-[#1E3A8A] max-w-[540px]">
-              Create interactive mini-games that engage your audience, reward participation, and make every interaction more memorable. Whether you&apos;re a business, agency, or creator, Gamiflow turns engagement into play.
+              Create branded mini-games across 38 formats for physical venues and digital channels. Capture optional consent-aware participant data, distribute per-location rewards, and publish via permanent QR codes, links, or website embeds.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5 w-full sm:w-auto">
@@ -321,7 +321,7 @@ const Header = () => {
                 href="#game-preview"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-white/80 hover:bg-white border border-[#1D4ED8]/30 text-[#1D4ED8] text-[15.5px] font-semibold px-6 min-h-[54px] no-underline transition-colors w-full sm:w-auto whitespace-nowrap"
               >
-                <span>Explore Experiences →</span>
+                <span>Try 15 Live Demos →</span>
               </a>
             </div>
 

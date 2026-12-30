@@ -77,7 +77,7 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     name: '5. QR, Links & Embeds',
     title: 'One live Experience per location — permanent touchpoints',
     description:
-      'Assign each store or digital channel its live Experience. Permanent QR codes, shareable direct links, custom player domains, and approved website embeds update automatically without reprinting signage.',
+      'Assign each store or digital channel its live Experience. Permanent QR codes, shareable direct links, custom player domains (on eligible plans), and approved website embeds update automatically without reprinting signage.',
     metrics: ['Permanent QR Codes', 'Custom Player Domains', 'Approved Embeds'],
     tag: 'Activations & Touchpoints · Sample Workspace',
     screenshotSrc: '/walkthrough/activations-touchpoints.webp',
@@ -91,7 +91,7 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     name: '6. Rewards & Activations',
     title: 'Per-activation coupon stock & Gamiflow vouchers',
     description:
-      'Run Gamiflow-generated single-use vouchers alongside imported POS coupon CSV batches per activation. Map duplicate names safely, cap issuance limits, pause supply per activation, and deliver downloadable coupon cards with recovery links.',
+      'Run Gamiflow-generated single-use vouchers alongside external POS coupon CSV batches imported directly into a selected Activation (with automatic duplicate skipping). Cap issuance limits, pause supply per activation, and deliver downloadable coupon cards with recovery links.',
     metrics: ['Imported POS CSVs', 'Managed Vouchers', 'Per-Activation Caps'],
     tag: 'Rewards & Activations · Sample Workspace',
     screenshotSrc: '/walkthrough/per-location-rewards.webp',
@@ -135,18 +135,6 @@ const INTEGRITY_CONTROLS = [
   },
 ] as const;
 
-const AUDIENCE_LABELS = [
-  'RETAIL STORES',
-  'RESTAURANTS & CAFES',
-  'ECOMMERCE',
-  'CONTENT CREATORS',
-  'LIVE STREAMERS',
-  'NEWSLETTERS',
-  'AGENCIES',
-  'EVENTS & EXPOS',
-  'SAAS & DIGITAL',
-];
-
 const CaseStudy = () => {
   const [activeStudyIndex, setActiveStudyIndex] = useState(0);
   const prefersReducedMotion = useReducedMotion();
@@ -154,24 +142,6 @@ const CaseStudy = () => {
 
   return (
     <section id="product-walkthrough" className="w-full bg-[#ddebfb] gf-section overflow-x-clip">
-      <style>{`
-        @keyframes gfMarquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        .gf-marquee-track {
-          display: flex;
-          align-items: center;
-          width: max-content;
-          animation: gfMarquee 28s linear infinite;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .gf-marquee-track {
-            animation: none;
-          }
-        }
-      `}</style>
-
       <div className="gf-container">
         {/* Header */}
         <div className="flex flex-col items-center text-center max-w-[760px] mx-auto mb-10 md:mb-12">
@@ -293,20 +263,6 @@ const CaseStudy = () => {
                 <h4 className="m-0 text-[14px] font-bold text-[#0F172A]">{ctrl.title}</h4>
                 <p className="m-0 text-[13px] leading-[1.5] text-[#475569]">{ctrl.body}</p>
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Audience Marquee Strip */}
-        <div className="mt-8 rounded-2xl bg-white/80 border border-[#BFDBFE]/80 overflow-hidden py-4">
-          <div className="gf-marquee-track gap-10 px-6">
-            {[...AUDIENCE_LABELS, ...AUDIENCE_LABELS].map((label, idx) => (
-              <span
-                key={`${label}-${idx}`}
-                className="text-[14px] sm:text-[15px] font-bold tracking-[0.04em] text-[#1D4ED8] whitespace-nowrap"
-              >
-                {label}
-              </span>
             ))}
           </div>
         </div>

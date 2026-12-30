@@ -131,7 +131,7 @@ const BentoFeaturesSection = () => {
                 {['Activation', 'Touchpoint', 'Experience'].map((tab, idx) => (
                   <span
                     key={tab}
-                    className={`px-2.5 py-1 rounded-md cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-md ${
                       idx === 0 ? 'bg-[#1D4ED8] text-white shadow-sm' : 'text-[#475569]'
                     }`}
                   >
@@ -213,7 +213,7 @@ const BentoFeaturesSection = () => {
 
             <CardFooter
               title="Website Embeds & Analytics"
-              description="Embed experiences on any page and filter funnel, progression, and reward analytics by Activation, Touchpoint, or Location — with CSV export."
+              description="Embed experiences on authorized HTTPS origins and track funnel and reward analytics by Activation or Touchpoint — daily on Starter, real-time on Growth and Scale, with CSV export."
             />
           </div>
 
@@ -362,7 +362,7 @@ const BentoFeaturesSection = () => {
 
               <CardFooter
                 title="Multi-Location & Branch Inventory"
-                description="Import coupon CSV batches per location, enforce branch-level issuance limits, and pause supply without breaking printed QR codes."
+                description="Import coupon CSV batches directly into a selected Activation (with automatic duplicate skipping), cap issuance limits, and pause supply without breaking printed QR codes."
               />
             </div>
 
@@ -418,7 +418,7 @@ const BentoFeaturesSection = () => {
 
               <CardFooter
                 title="Staff Redemption"
-                description="Verify and redeem rewards in-store with single-use locking and branch checks."
+                description="Verify and redeem Gamiflow-managed vouchers in-store with SHA-256 lookup, single-use locking, and branch validation."
               />
             </div>
 
@@ -448,7 +448,7 @@ const BentoFeaturesSection = () => {
                   38
                 </div>
                 <p className="text-white text-[15px] font-normal opacity-90 max-w-[290px] m-0 leading-snug">
-                  Selectable formats across 6 collections — 18 customizable in Game Studio plus 20 Experience-configured formats.
+                  Selectable formats across 6 collections — 18 customizable in Game Studio plus 20 Experience-configured formats, with 15 interactive browser demos.
                 </p>
               </div>
             </div>
