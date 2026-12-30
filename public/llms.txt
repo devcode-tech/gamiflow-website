@@ -1,6 +1,6 @@
 # Gamiflow
 
-> Playable customer engagement platform for businesses, venues, agencies, and creators.
+> Playable customer engagement platform for physical and digital businesses, agencies, and creators.
 
 ## Canonical Public Pages
 - Homepage: https://gamiflow.com/
@@ -10,11 +10,12 @@
 - Security Overview: https://gamiflow.com/security
 
 ## Verified Product Scope
-- Formats: 38 selectable game and interactive formats across 6 collections (Luck & Rewards, Arcade & Reflex, Puzzles & Memory, Quizzes & Discovery, Interactive Experiences, Seasonal & Social).
-- Customization: Workspace Brand Kits (light & dark palettes, typography, button styles), Reusable Themes, and Game Studio customization (objects, backdrops, FX, audio cues, 8 participant screen states).
-- Distribution: Permanent QR codes, shareable direct links, custom player domains, and origin-locked (`frame-ancestors 'none'`) website embeds.
-- Rewards & Redemption: Imported POS coupon CSV batches and Gamiflow-managed vouchers per location, with SHA-256 claim lookup, single-use locking, and branch verification.
-- Browser Demos: Five isolated static browser simulations (`spin-wheel`, `scratch-card`, `tap-reaction`, `brand-quiz`, `catch-drop`) under `/play/*` with `connect-src 'none'` CSP and zero backend requests or real coupon issuance.
+- Formats: 38 selectable game and interactive formats across 6 collections (Luck & Rewards, Arcade & Reflex, Puzzles & Memory, Quizzes & Discovery, Interactive Experiences, Seasonal & Social): 18 reusable formats customizable in Game Studio plus 20 formats configured directly in Experience Builder.
+- Customization: Workspace Brand Kits (light & dark palettes, typography, button styles), Reusable Themes, 0 MB built-in Theme Packs in Assets & Library, and Game Studio customization (objects, backdrops, FX, audio cues, 8 participant screen states).
+- Distribution: Permanent QR codes, shareable direct links, custom player domains (on eligible plans), and origin-locked (`frame-ancestors 'none'`) website embeds.
+- Rewards & Redemption: Activation-scoped imported POS coupon CSV batches (with automatic duplicate skipping) and Gamiflow-managed vouchers per location, with SHA-256 claim lookup, single-use locking, and branch verification.
+- Analytics: Funnel views, gameplays, completions, and reward metrics filtered by Activation or Touchpoint (daily or real-time cadence depending on plan), plus formula-safe CSV exports.
+- Browser Demos: 15 isolated static browser simulations (`tap-reaction`, `catch-drop`, `brand-quiz`, `lane-dash`, `spin-wheel`, `scratch-card`, `mystery-box`, `perfect-stack`, `match-matrix`, `flip-match`, `guess-word`, `product-finder`, `poll-battle`, `swipe-it`, `advent-calendar`) under `/play/*` with `connect-src 'none'` CSP and zero backend requests or real coupon issuance.
 
 ## Contact
-- Support & Inquiries: support@gamiflow.com
+- Support & Onboarding Inquiries: support@gamiflow.com

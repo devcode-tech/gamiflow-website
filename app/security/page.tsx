@@ -25,7 +25,7 @@ export default function SecurityPage() {
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-[#0F172A] m-0">1. Isolated Website Demos</h2>
         <p className="m-0">
-          The Spin Wheel, Scratch Card, Tap Reaction, Brand Quiz, and Catch Drop demos on this website are static client-side bundles served from sandboxed iframes with a strict <code>connect-src &apos;none&apos;</code> Content Security Policy. The browser blocks network requests from inside each demo frame, ensuring gameplay cannot reach the Gamiflow app, database, or external APIs.
+          The 15 interactive demos on this website (under <code>/play/*</code> and in the catalog preview modal) are static client-side bundles served from sandboxed iframes with a strict <code>connect-src &apos;none&apos;</code> Content Security Policy. The browser blocks network requests from inside each demo frame, ensuring gameplay cannot reach the Gamiflow app, database, or external APIs.
         </p>
       </section>
 

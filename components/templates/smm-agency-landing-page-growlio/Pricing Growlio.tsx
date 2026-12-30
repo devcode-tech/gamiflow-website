@@ -179,8 +179,6 @@ const PlanCard = ({
 }) => {
   const recommended = isPlanRecommended(plan);
   const badgeLabel = recommended ? (plan.badgeText?.trim() || 'Recommended') : plan.badgeText?.trim() || null;
-  const isLifetimeGroup = plan.offerGroup === 'appsumo_ltd';
-
   const monthlyFormatted = formatMinorAmount(plan.monthlyAmountMinor, plan.currency);
   const annualFormatted = formatMinorAmount(plan.annualAmountMinor, plan.currency);
   const annualMonthlyEquiv =
@@ -189,25 +187,12 @@ const PlanCard = ({
       : null;
   const planDiscount = computePlanAnnualDiscountPercent(plan);
 
-  const activePrice = isLifetimeGroup
-    ? monthlyFormatted ?? annualFormatted
-    : effectiveCycle === 'annual'
-      ? annualMonthlyEquiv
-      : monthlyFormatted;
+  const activePrice = effectiveCycle === 'annual' ? annualMonthlyEquiv : monthlyFormatted;
 
-  const activePeriod = isLifetimeGroup
-    ? 'one-time'
-    : effectiveCycle === 'annual'
-      ? activePrice
-        ? '/ month'
-        : ''
-      : activePrice
-        ? '/ month'
-        : '';
+  const activePeriod = activePrice ? '/ month' : '';
 
-  const billingSub = isLifetimeGroup
-    ? `Lifetime access (${plan.currency.toUpperCase()})`
-    : effectiveCycle === 'annual'
+  const billingSub =
+    effectiveCycle === 'annual'
       ? annualFormatted
         ? `Billed ${annualFormatted}/year${planDiscount ? ` · Save ${planDiscount}%` : ''}`
         : 'Annual billing unavailable for this plan'
@@ -353,10 +338,6 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
     () => plans.filter((p) => (p.offerGroup ?? 'recurring') === 'recurring'),
     [plans]
   );
-  const ltdPlans = useMemo(
-    () => plans.filter((p) => p.offerGroup === 'appsumo_ltd'),
-    [plans]
-  );
 
   const recurringHasMonthly = useMemo(
     () => snapshotHasMonthlyBilling(recurringPlans),
@@ -411,12 +392,12 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
             data-testid="pricing-coming-soon"
             className="w-full max-w-[560px] mt-10 rounded-[24px] bg-white border border-[#BFDBFE] px-7 py-10 text-center shadow-[0_8px_28px_rgba(37,99,235,0.06)]"
           >
-            <h3 className="m-0 text-[22px] font-bold text-[#0F172A]">Commercial plans &amp; access</h3>
+            <h3 className="m-0 text-[22px] font-bold text-[#0F172A]">Commercial plans &amp; onboarding</h3>
             <p className="mt-2.5 mb-5 text-[15px] leading-[1.6] text-[#475569]">
-              Public recurring plans are being finalized. Self-serve card checkout is not active on this site yet; workspace plans are activated through direct onboarding or verified AppSumo license redemption.
+              Published subscription plans are currently unavailable on this page. Self-serve online card checkout is not active on this website; workspace plans are provisioned through direct onboarding with our team.
             </p>
             <a
-              href="mailto:support@gamiflow.com"
+              href="mailto:support@gamiflow.com?subject=Gamiflow%20Plan%20Onboarding"
               className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-[#1D4ED8] text-[14px] font-semibold no-underline transition-colors"
             >
               Contact support@gamiflow.com
@@ -493,26 +474,6 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
                   ))}
                 </div>
               </>
-            )}
-
-            {ltdPlans.length > 0 && (
-              <div className="w-full mt-12 pt-10 border-t border-[#1D4ED8]/15 flex flex-col items-center">
-                <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#1D4ED8] mb-2">
-                  Lifetime Offer
-                </span>
-                <h3 className="m-0 mb-7 text-[24px] sm:text-[28px] font-bold text-[#0F172A] text-center">
-                  One-time lifetime tiers
-                </h3>
-                <div className={resolveGridClass(ltdPlans.length)}>
-                  {ltdPlans.map((plan) => (
-                    <PlanCard
-                      key={`${plan.planKey}-v${plan.planVersion}`}
-                      plan={plan}
-                      effectiveCycle={effectiveCycle}
-                    />
-                  ))}
-                </div>
-              </div>
             )}
 
             <div className="mt-9 flex flex-col items-center w-full">
@@ -614,10 +575,14 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
 
             {activeSnapshot ? (
               <p
-                className="mt-6 mb-0 text-[12px] text-[#64748B] text-center max-w-[680px]"
+                className="mt-6 mb-0 text-[12.5px] text-[#475569] text-center max-w-[680px]"
                 data-testid="pricing-snapshot-meta"
               >
-                Plans are provisioned via workspace onboarding or verified AppSumo license redemption.
+                Workspaces are provisioned through guided onboarding with our team. Self-serve card checkout is not operated directly on this marketing site; select a plan above or email{' '}
+                <a href="mailto:support@gamiflow.com" className="font-semibold text-[#1D4ED8] underline">
+                  support@gamiflow.com
+                </a>{' '}
+                to activate a workspace.
               </p>
             ) : null}
           </>

@@ -26,7 +26,7 @@ export default function TermsPage() {
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-[#0F172A] m-0">1. Website &amp; Interactive Demos</h2>
         <p className="m-0">
-          Content on this website is provided for general product information. The interactive Spin Wheel, Scratch Card, Tap Reaction, Brand Quiz, and Catch Drop demos use sample rewards only—playing a demo does not enter a sweepstakes, create an account, reserve inventory, or issue a redeemable coupon or discount.
+          Content on this website is provided for general product information. The 15 interactive browser demos on this site (under <code>/play/*</code> and in the homepage catalog modal) use sample rewards only—playing a demo does not enter a sweepstakes, create an account, reserve inventory, or issue a redeemable coupon or discount.
         </p>
       </section>
 

@@ -7,32 +7,37 @@ const FAQS = [
   {
     question: 'What is Gamiflow?',
     answer:
-      'Gamiflow is a gamified engagement platform that lets businesses, agencies, creators, and publishers create branded mini-games, distribute rewards, and engage their audiences through interactive experiences.',
+      'Gamiflow is a playable customer engagement platform that lets physical and digital businesses, marketing agencies, and creators build branded mini-games, collect optional participant data with consent, distribute rewards, and publish across QR codes, links, and website embeds.',
   },
   {
-    question: 'Do I need coding skills to create games?',
+    question: 'How many game formats and interactive demos are available?',
     answer:
-      'No. Gamiflow provides ready-to-use game formats and customization options so you can create and publish experiences without developing games yourself.',
+      'Gamiflow includes 38 selectable formats across 6 collections: 18 reusable formats customizable in Game Studio (Rules, Style, Assets, Effects, and Audio) plus 20 additional formats configured directly inside Experience Builder. You can try 15 isolated interactive demos right on this website.',
   },
   {
-    question: 'Can I use my own coupons and discount codes?',
+    question: 'Do I need coding skills to create and launch campaigns?',
     answer:
-      'Yes. You can upload your existing coupon codes and configure their distribution through your experiences.',
+      'No. Choose an existing format, apply your Workspace Brand Kit or a Reusable Theme, attach optional published forms, connect rewards, and publish without writing game code.',
   },
   {
-    question: 'How can I distribute my games?',
+    question: 'Can I use my own POS or ecommerce coupon codes?',
     answer:
-      'You can publish experiences through QR codes, shareable links, and website embeds, allowing you to reach audiences across digital and physical channels.',
+      'Yes. You can import external coupon codes via CSV directly into a selected Activation (with automatic duplicate skipping and expiry tracking) or let Gamiflow generate single-use claim codes for staff counter redemption.',
   },
   {
-    question: 'Can I use Gamiflow for multiple businesses or clients?',
+    question: 'How do reward odds and allocation work?',
     answer:
-      'Yes. Agencies can use Gamiflow to create and manage branded experiences for different clients and distribution contexts.',
+      'Depending on the format, experiences support Everyone wins, Target score (on supported numeric-score formats), or Random chance. On luck formats such as Spin Wheel, Slot Machine, Roll Dice, Spin Bottle, and Lucky Number, odds are derived mathematically from your configured sectors, reels, faces, or rules.',
   },
   {
-    question: 'Can I embed games on my website?',
+    question: 'How can I distribute experiences across physical and digital channels?',
     answer:
-      'Yes. You can use the embed functionality to integrate experiences into supported websites and pages.',
+      'Map each location or channel as an Activation with permanent QR codes, shareable links, custom player domains (on eligible plans), and origin-locked website embeds. Updating an Activation’s live Experience automatically updates its inherited touchpoints without reprinting signage.',
+  },
+  {
+    question: 'Can I embed games safely on my website?',
+    answer:
+      'Yes. Website touchpoints generate a <gamiflow-player> embed snippet restricted exclusively to HTTPS origins you authorize in Workspace Settings → Sites, using an isolated iframe handshake.',
   },
   {
     question: 'Do participants need to install an app?',
@@ -42,27 +47,22 @@ const FAQS = [
   {
     question: 'When can I show lead or consent forms around gameplay?',
     answer:
-      'Optional published forms can run before play on any format. After-play forms are supported on Tap Reaction, Brand Quiz, Personality Test, Product Finder, Swipe It, Poll & Battle, Advent Calendar, and Social & Contest Hub. Service and optional marketing consent are tracked separately.',
+      'Optional published forms can run before play on any format. After-play forms are supported on Tap Reaction, Brand Quiz, Personality Test, Product Finder, Swipe It, Poll & Battle, Advent Calendar, and Social & Contest Hub. Service consent and optional marketing consent are tracked separately.',
   },
   {
-    question: 'How are plans and workspace licenses activated?',
+    question: 'How are subscription plans and workspace onboarding handled?',
     answer:
-      'Public plan details are published from workspace billing configuration when live. Workspaces are provisioned through onboarding or verified AppSumo license redemption inside the application rather than direct checkout on this marketing page. Contact support@gamiflow.com with licensing questions.',
+      'Public recurring plans and usage limits are shown in the Pricing section above. Paid workspaces are currently activated through direct onboarding with our team rather than self-serve card checkout on this marketing page. Select a plan or email support@gamiflow.com to get started.',
   },
   {
-    question: 'Where can I get documentation or help?',
+    question: 'Can I track campaign performance and export results?',
     answer:
-      'Visit gamiflow.com/support for workflow documentation or email support@gamiflow.com to reach the team directly.',
+      'Yes. Gamiflow tracks qualified views, gameplays, completions, and reward issuance by Activation and Touchpoint, with CSV exports (up to 10,000 rows and 90 days per request). Analytics update on a daily or real-time cadence depending on your plan.',
   },
   {
-    question: 'Can I track how my games perform?',
+    question: 'Where can I find documentation or contact support?',
     answer:
-      'Yes. Gamiflow provides analytics to help you understand participation and engagement across your experiences and activations.',
-  },
-  {
-    question: 'Who can use Gamiflow?',
-    answer:
-      'Gamiflow is designed for businesses, ecommerce brands, marketing agencies, creators, influencers, newsletter publishers, streamers, event organizers, and other organizations looking for interactive ways to engage their audiences.',
+      'Read our step-by-step platform guide at gamiflow.com/support or email support@gamiflow.com for onboarding, technical questions, or workspace assistance.',
   },
 ];
 
