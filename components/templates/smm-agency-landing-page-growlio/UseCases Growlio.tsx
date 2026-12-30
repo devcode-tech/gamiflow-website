@@ -65,7 +65,7 @@ const PRIMARY_USE_CASES: ReadonlyArray<PrimaryUseCase> = [
     channel:
       'Origin-locked <gamiflow-player> website embeds on landing pages or post-purchase Thank You pages.',
     reward:
-      'Unique imported ecommerce coupon CSV batches matched to your checkout system with automatic duplicate skipping.',
+      'Import coupon codes issued by your ecommerce checkout system from CSV.',
     outcome:
       'Guide shoppers to matching products or reward completed orders with unique single-use checkout codes.',
     sampleGame: 'Post-Purchase Scratch Card',
@@ -81,7 +81,7 @@ const PRIMARY_USE_CASES: ReadonlyArray<PrimaryUseCase> = [
     configuration:
       'Reusable Game Studio presets, saved visual themes, and version-pinned forms customized per client campaign.',
     channel:
-      'Multi-location Activations spanning event QR codes, shareable links, custom player domains, and client site embeds.',
+      'Multi-location Activations spanning event QR codes, shareable links, and approved client site embeds.',
     reward:
       'Client-supplied POS code imports or Gamiflow-managed vouchers with per-location analytics and CSV exports.',
     outcome:

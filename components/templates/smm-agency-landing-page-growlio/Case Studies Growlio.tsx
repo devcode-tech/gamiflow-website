@@ -77,8 +77,8 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     name: '5. QR, Links & Embeds',
     title: 'One live Experience per location — permanent touchpoints',
     description:
-      'Assign each store or digital channel its live Experience. Permanent QR codes, shareable direct links, custom player domains (on eligible plans), and approved website embeds update automatically without reprinting signage.',
-    metrics: ['Permanent QR Codes', 'Custom Player Domains', 'Approved Embeds'],
+      'Assign each store or digital channel its live Experience. Permanent QR codes, shareable direct links, and approved website embeds follow the live Experience without reprinting signage. Ask support about paid custom player domain add-on eligibility and availability.',
+    metrics: ['Permanent QR Codes', 'Shareable Links', 'Approved Embeds'],
     tag: 'Activations & Touchpoints · Sample Workspace',
     screenshotSrc: '/walkthrough/activations-touchpoints.webp',
     screenshotAlt:
@@ -91,7 +91,7 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     name: '6. Rewards & Activations',
     title: 'Per-activation coupon stock & Gamiflow vouchers',
     description:
-      'Run Gamiflow-generated single-use vouchers alongside external POS coupon CSV batches imported directly into a selected Activation (with automatic duplicate skipping). Cap issuance limits, pause supply per activation, and deliver downloadable coupon cards with recovery links.',
+      'Run Gamiflow-generated single-use vouchers alongside external POS coupon codes imported from CSV. Cap issuance limits, pause supply per activation, and deliver downloadable coupon cards with recovery links.',
     metrics: ['Imported POS CSVs', 'Managed Vouchers', 'Per-Activation Caps'],
     tag: 'Rewards & Activations · Sample Workspace',
     screenshotSrc: '/walkthrough/per-location-rewards.webp',

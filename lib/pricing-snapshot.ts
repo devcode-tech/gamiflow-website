@@ -213,15 +213,34 @@ const SHA256_HEX_RE = /^[a-f0-9]{64}$/
 const UTC_ISO_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/
 const CURRENCY_RE = /^[A-Z]{3}$/
 const CONTROL_OR_HTML_RE = /[\u0000-\u001F\u007F<>]/
-const HASH_HREF_RE = /^#[a-z][a-z0-9-]{0,40}$/i
-const MAILTO_HREF_RE = /^mailto:[a-z0-9._+-]+@gamiflow\.com(?:\?subject=[a-z0-9%._+ -]{1,80})?$/i
+const MAILTO_HREF_RE = /^mailto:support@gamiflow\.com(?:\?subject=([a-z0-9%._+ -]{1,80}))?$/i
+const PRICING_CTA_ANCHORS = new Set(['#pricing', '#contact', '#game-preview'])
+const MARKETING_CTA_ORIGINS = new Set(['https://gamiflow.com', 'https://www.gamiflow.com'])
+const ACCOUNT_CTA_PATHS = new Set(['/auth/signup', '/auth/login'])
 
-const APPROVED_CTA_HOSTS = new Set([
-  'app.gamiflow.com',
-  'gamiflow.com',
-  'www.gamiflow.com',
-  'dev.gamiflow.com',
-])
+const PUBLIC_PLAN_TEXT_FIELDS = [
+  'planKey',
+  'planName',
+  'planDescription',
+  'badgeText',
+  'marketingSummary',
+  'ctaLabel',
+] as const
+
+const MARKETPLACE_PRICING_PATTERNS = [
+  /\b(?:app ?sumo|l ?t ?d|life ?time|perpetual access|(?:access|use) for life)\b/,
+  /\b(?:pay once|buy once|one time (?:payment|purchase|fee|price|offer|deal))\b/,
+  /\bmarketplace (?:deal|offer|licen[cs]e|redemption|voucher)s?\b/,
+]
+
+function hasMarketplacePricingCopy(value: string): boolean {
+  const normalized = value
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+  return MARKETPLACE_PRICING_PATTERNS.some((pattern) => pattern.test(normalized))
+}
 
 export function buildPricingSnapshotPathname(snapshotVersion: string): string {
   return `${PRICING_SNAPSHOT_PREFIX}${snapshotVersion.toLowerCase()}.json`
@@ -230,16 +249,26 @@ export function buildPricingSnapshotPathname(snapshotVersion: string): string {
 export function isValidWebsiteCtaHref(value: string): boolean {
   const trimmed = value.trim()
   if (trimmed.length === 0 || trimmed.length > 300 || CONTROL_OR_HTML_RE.test(trimmed)) return false
-  if (/\s/.test(trimmed) && !trimmed.startsWith('mailto:')) return false
-  if (HASH_HREF_RE.test(trimmed)) return true
-  if (MAILTO_HREF_RE.test(trimmed)) return true
-  if (trimmed.startsWith('//')) return false
-  if (trimmed.includes('..') || trimmed.includes('\\')) return false
+  if (PRICING_CTA_ANCHORS.has(trimmed)) return true
+
+  const mailto = MAILTO_HREF_RE.exec(trimmed)
   try {
-    const parsed = new URL(trimmed)
-    if (parsed.protocol !== 'https:') return false
-    if (parsed.username || parsed.password) return false
-    return APPROVED_CTA_HOSTS.has(parsed.hostname.toLowerCase())
+    if (mailto) {
+      const subject = decodeURIComponent(mailto[1] ?? '').replace(/\+/g, ' ')
+      return !CONTROL_OR_HTML_RE.test(subject) && !hasMarketplacePricingCopy(subject)
+    }
+
+    if (!/^https:\/\//i.test(trimmed) || /\s|\\|\.\.|\?/.test(trimmed)) return false
+    const url = new URL(trimmed)
+    if (url.username || url.password) return false
+
+    if (url.origin === 'https://app.gamiflow.com') {
+      return !url.hash && ACCOUNT_CTA_PATHS.has(url.pathname)
+    }
+
+    if (!MARKETING_CTA_ORIGINS.has(url.origin)) return false
+    if (!url.hash) return url.pathname === '/' || url.pathname === '/support'
+    return url.pathname === '/' && PRICING_CTA_ANCHORS.has(url.hash)
   } catch {
     return false
   }
@@ -612,6 +641,15 @@ export function validatePricingSnapshot(input: unknown): ValidationResult {
       typeof raw.offerGroup === 'string' && OFFER_GROUP_SET.has(raw.offerGroup)
         ? (raw.offerGroup as WebsiteOfferGroup)
         : 'recurring'
+    if (offerGroup === 'recurring') {
+      for (const field of PUBLIC_PLAN_TEXT_FIELDS) {
+        const value = raw[field]
+        if (typeof value === 'string' && hasMarketplacePricingCopy(value)) {
+          return { ok: false, reason: `plans[${i}].${field} contains marketplace or lifetime offer copy.` }
+        }
+      }
+    }
+
     const isRecommended = raw.recommended === true || raw.featured === true
     if (isRecommended) {
       if (recommendedByGroup.has(offerGroup)) {

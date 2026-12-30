@@ -333,11 +333,11 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
   const resolvedSha256 = pricingState?.snapshotSha256 ?? null;
 
   const plans = activeSnapshot?.plans ?? [];
-  const hasPlans = plans.length > 0;
   const recurringPlans = useMemo(
     () => plans.filter((p) => (p.offerGroup ?? 'recurring') === 'recurring'),
     [plans]
   );
+  const hasPlans = recurringPlans.length > 0;
 
   const recurringHasMonthly = useMemo(
     () => snapshotHasMonthlyBilling(recurringPlans),
@@ -394,7 +394,7 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
           >
             <h3 className="m-0 text-[22px] font-bold text-[#0F172A]">Commercial plans &amp; onboarding</h3>
             <p className="mt-2.5 mb-5 text-[15px] leading-[1.6] text-[#475569]">
-              Published subscription plans are currently unavailable on this page. Self-serve online card checkout is not active on this website; workspace plans are provisioned through direct onboarding with our team.
+              Published subscription plans are currently unavailable on this page. Contact support to ask about plan availability and workspace access.
             </p>
             <a
               href="mailto:support@gamiflow.com?subject=Gamiflow%20Plan%20Onboarding"
@@ -520,7 +520,7 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
                             >
                               Capability
                             </th>
-                            {plans.map((p) => (
+                            {recurringPlans.map((p) => (
                               <th
                                 key={`${p.planKey}-th`}
                                 scope="col"
@@ -538,7 +538,7 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
                                 <tr key={row.label}>
                                   <th
                                     scope="colgroup"
-                                    colSpan={plans.length + 1}
+                                    colSpan={recurringPlans.length + 1}
                                     className="bg-[#F1F5F9] px-5 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[0.05em] text-[#334155]"
                                   >
                                     {row.label}
@@ -554,7 +554,7 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
                                 >
                                   {row.label}
                                 </th>
-                                {plans.map((p) => (
+                                {recurringPlans.map((p) => (
                                   <td
                                     key={`${p.planKey}-${row.label}`}
                                     className="px-5 py-3.5 text-center text-[#334155]"
@@ -578,11 +578,10 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
                 className="mt-6 mb-0 text-[12.5px] text-[#475569] text-center max-w-[680px]"
                 data-testid="pricing-snapshot-meta"
               >
-                Workspaces are provisioned through guided onboarding with our team. Self-serve card checkout is not operated directly on this marketing site; select a plan above or email{' '}
+                Signup creates a Gamiflow account. To ask about paid plan availability and workspace access, email{' '}
                 <a href="mailto:support@gamiflow.com" className="font-semibold text-[#1D4ED8] underline">
                   support@gamiflow.com
-                </a>{' '}
-                to activate a workspace.
+                </a>.
               </p>
             ) : null}
           </>

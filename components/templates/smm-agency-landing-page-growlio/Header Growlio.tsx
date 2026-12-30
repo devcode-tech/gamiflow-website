@@ -136,7 +136,7 @@ const Header = () => {
               href="#pricing"
               className="inline-flex items-center justify-center rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[14px] font-semibold px-5 min-h-[42px] no-underline whitespace-nowrap transition-colors shadow-sm"
             >
-              Start Creating
+              View Plans
             </a>
           </div>
 
@@ -205,7 +205,7 @@ const Header = () => {
                   onClick={() => setIsMenuOpen(false)}
                   className="inline-flex items-center justify-center rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[15px] font-semibold px-6 min-h-[46px] no-underline w-full sm:w-auto"
                 >
-                  Start Creating
+                  View Plans
                 </a>
               </div>
             </div>
@@ -313,7 +313,7 @@ const Header = () => {
                   </svg>
                 </span>
                 <span className="h-[46px] px-7 rounded-full bg-[#2563EB] group-hover:bg-[#1D4ED8] text-white text-[16px] sm:text-[17px] font-bold flex items-center justify-center whitespace-nowrap transition-colors flex-1 sm:flex-initial">
-                  Start Creating
+                  View Plans
                 </span>
               </a>
 

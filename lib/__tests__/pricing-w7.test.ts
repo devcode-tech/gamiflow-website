@@ -7,6 +7,7 @@ import {
   PRICING_POINTER_PATH,
   PRICING_SNAPSHOT_PREFIX,
   buildPricingSnapshotPathname,
+  isValidWebsiteCtaHref,
   validatePricingPointer,
   validatePricingSnapshot,
   type PricingEnvironment,
@@ -545,4 +546,99 @@ test('rejects invalid mixed or AppSumo LTD-labelled public pricing snapshot to p
     () => loadPricingFromStore(store, 'qa'),
     (err: unknown) => err instanceof PricingSnapshotLoadError && err.code === 'PRICING_SNAPSHOT_INVALID'
   )
+})
+
+test('rejects marketplace copy in recurring plan fields, including legacy rows without an offer group', () => {
+  const [starter] = makeSnapshot().plans
+  const blockedCopy = [
+    ['planKey', 'starter_appsumo'],
+    ['planName', 'Starter — ＡｐｐＳｕｍｏ'],
+    ['planDescription', 'One-time payment for full access'],
+    ['marketingSummary', 'Lifetime access via AppSumo'],
+    ['badgeText', 'L.T.D.'],
+    ['ctaLabel', 'Redeem Marketplace License'],
+    ['marketingSummary', 'Perpetual access'],
+  ] as const
+
+  for (const [field, value] of blockedCopy) {
+    const plan = { ...starter, [field]: value }
+    const result = validatePricingSnapshot(makeSnapshot([plan]))
+    assert.equal(result.ok, false, field)
+    if (result.ok === false) assert.match(result.reason, new RegExp(field))
+
+    delete plan.offerGroup
+    assert.equal(validatePricingSnapshot(makeSnapshot([plan])).ok, false, `legacy ${field}`)
+  }
+
+  const conventionalPlan = {
+    ...starter,
+    planName: 'Retail Starter',
+    marketingSummary: 'For marketplace sellers. Distribute rewards and redeem coupons at the counter.',
+    ctaLabel: 'Request Retail Starter access',
+  }
+  assert.equal(validatePricingSnapshot(makeSnapshot([conventionalPlan])).ok, true)
+})
+
+test('pricing CTA destinations allow conventional paths and safe support inquiries', () => {
+  const allowed = [
+    'mailto:support@gamiflow.com',
+    'mailto:support@gamiflow.com?subject=Growth%20Plan%20Onboarding',
+    'https://app.gamiflow.com/auth/signup',
+    'https://app.gamiflow.com/auth/login',
+    'https://gamiflow.com/support',
+    'https://www.gamiflow.com/#pricing',
+    '#contact',
+    '#game-preview',
+  ]
+
+  for (const href of allowed) assert.equal(isValidWebsiteCtaHref(href), true, href)
+
+  const blocked = [
+    'https://app.gamiflow.com/redeem/appsumo',
+    'https://app.gamiflow.com/%72edeem/appsumo',
+    'https://app.gamiflow.com/auth/signup?redirect=%2Fredeem%2Fappsumo',
+    'https://app.gamiflow.com/auth/signup#lifetime',
+    'https://app.gamiflow.com:8443/auth/signup',
+    'https://gamiflow.com/marketplace',
+    'https://gamiflow.com/support?next=https%3A%2F%2Fexample.invalid',
+    'https://dev.gamiflow.com/auth/signup',
+    'https://example.invalid/auth/signup',
+    'https://app.gamiflow.com@evil.example/auth/signup',
+    '#lifetime-offer',
+    'mailto:marketplace@gamiflow.com',
+    'mailto:support@gamiflow.com?subject=App%53umo%20Offer',
+    'mailto:support@gamiflow.com?subject=Growth%0d%0aBcc',
+    'mailto:support@gamiflow.com?subject=Growth&body=body',
+    'mailto:support@gamiflow.com?subject=bad%ZZ',
+  ]
+
+  for (const href of blocked) assert.equal(isValidWebsiteCtaHref(href), false, href)
+})
+
+test('invalid content in a verified recurring publication throws to preserve last-known-good ISR', async () => {
+  const store = new InMemorySharedPrivateBlobStore()
+  const good = makeSnapshot()
+  seedStore(store, good, { environment: 'production' })
+  const first = await loadPricingFromStore(store, 'production')
+  assert.equal(first.state, 'live')
+  assert.equal(first.snapshot?.snapshotVersion, good.snapshotVersion)
+
+  const [starter, growth] = good.plans
+  const badRows = [
+    { ...starter, marketingSummary: 'Lifetime access via AppSumo', ctaLabel: 'Redeem AppSumo license' },
+    { ...starter, ctaHref: 'https://app.gamiflow.com/redeem/appsumo' },
+  ]
+  for (const row of badRows) {
+    seedStore(store, makeSnapshot([row, growth]), { environment: 'production', sequence: 2 })
+    await assert.rejects(
+      () => loadPricingFromStore(store, 'production'),
+      (error: unknown) =>
+        error instanceof PricingSnapshotLoadError && error.code === 'PRICING_SNAPSHOT_INVALID'
+    )
+  }
+
+  seedStore(store, good, { environment: 'production', sequence: 3, kind: 'rollback' })
+  const rolledBack = await loadPricingFromStore(store, 'production')
+  assert.equal(rolledBack.state, 'live')
+  assert.equal(rolledBack.snapshot?.snapshotVersion, good.snapshotVersion)
 })

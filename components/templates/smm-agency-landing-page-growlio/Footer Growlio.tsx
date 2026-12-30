@@ -143,10 +143,10 @@ const Footer = () => {
           transition={{ duration: 0.5, delay: 0.15 }}
           className="mt-5 mb-0 text-[15.5px] sm:text-[18px] leading-[1.6] text-[#EFF6FF]/90 max-w-[580px]"
         >
-          Ready to make engagement more interesting? Give people something to play and start creating your first experience with Gamiflow.
+          Ready to make engagement more interesting? Give people something to play and explore Gamiflow’s plans for your first experience.
         </motion.p>
 
-        {/* Original Signature White Pill-in-Ring Get Started CTA */}
+        {/* Original Signature White Pill-in-Ring Pricing CTA */}
         <motion.a
           href="#pricing"
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
@@ -156,7 +156,7 @@ const Footer = () => {
           className="group mt-8 inline-flex items-center gap-2 p-1.5 rounded-full border-[1.5px] border-white hover:border-[#DBEAFE] no-underline transition-colors"
         >
           <span className="px-7 min-h-[48px] rounded-full bg-white group-hover:bg-[#EFF6FF] text-[#1D4ED8] text-[17px] sm:text-[19px] font-bold flex items-center justify-center transition-colors">
-            Get Started
+            View Plans
           </span>
           <span
             aria-hidden="true"

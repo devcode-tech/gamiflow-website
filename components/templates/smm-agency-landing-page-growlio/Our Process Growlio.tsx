@@ -241,7 +241,7 @@ const Process = () => {
     {
       name: '03 — Per-Location Rewards',
       title: 'Per-Location Rewards',
-      desc: 'Import CSV coupon batches directly into a selected Activation (with automatic duplicate skipping), set issuance limits, and pause supply by branch without affecting other locations.',
+      desc: 'Import coupon codes from CSV, set issuance limits, and pause reward supply by branch.',
       design: <ProcessRewardsDesign />,
     },
     {

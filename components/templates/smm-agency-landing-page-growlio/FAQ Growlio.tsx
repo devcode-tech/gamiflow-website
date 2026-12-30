@@ -22,7 +22,7 @@ const FAQS = [
   {
     question: 'Can I use my own POS or ecommerce coupon codes?',
     answer:
-      'Yes. You can import external coupon codes via CSV directly into a selected Activation (with automatic duplicate skipping and expiry tracking) or let Gamiflow generate single-use claim codes for staff counter redemption.',
+      'Yes. Import external POS or ecommerce coupon codes from CSV, or let Gamiflow generate single-use claim codes for staff counter redemption.',
   },
   {
     question: 'How do reward odds and allocation work?',
@@ -32,7 +32,7 @@ const FAQS = [
   {
     question: 'How can I distribute experiences across physical and digital channels?',
     answer:
-      'Map each location or channel as an Activation with permanent QR codes, shareable links, custom player domains (on eligible plans), and origin-locked website embeds. Updating an Activation’s live Experience automatically updates its inherited touchpoints without reprinting signage.',
+      'Map each location or channel as an Activation with permanent QR codes, shareable links, and origin-locked website embeds. Updating an Activation’s live Experience updates its touchpoints without reprinting signage. Ask support about paid custom player domain add-on eligibility and availability.',
   },
   {
     question: 'Can I embed games safely on my website?',
@@ -52,7 +52,7 @@ const FAQS = [
   {
     question: 'How are subscription plans and workspace onboarding handled?',
     answer:
-      'Public recurring plans and usage limits are shown in the Pricing section above. Paid workspaces are currently activated through direct onboarding with our team rather than self-serve card checkout on this marketing page. Select a plan or email support@gamiflow.com to get started.',
+      'The Pricing section shows published recurring plans and usage limits. Email support@gamiflow.com to ask about paid plan availability and workspace access. Signup creates a Gamiflow account.',
   },
   {
     question: 'Can I track campaign performance and export results?',

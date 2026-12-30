@@ -50,7 +50,7 @@ export default function SupportPage() {
         <ul className="list-disc pl-5 space-y-1.5 m-0">
           <li><strong>Reward modes:</strong> Use <strong>Gamiflow-managed vouchers</strong> (generated automatically and redeemed by staff at your counter) or <strong>Imported POS / checkout codes</strong> (distributed from your uploaded CSV batches for redemption in your online checkout or POS).</li>
           <li><strong>Allocation rules:</strong> Configure <strong>Everyone wins</strong>, <strong>Target score</strong> (on supported numeric-score games), or <strong>Random chance</strong> (on luck formats such as Spin Wheel, Slot Machine, Roll Dice, Spin Bottle, and Lucky Number, where odds derive mathematically from your configured sectors, reels, faces, or rules).</li>
-          <li><strong>Bulk CSV import workflow:</strong> Open <strong>Rewards → Import</strong> and select the target <strong>Activation</strong>. For a single Imported POS reward, upload a CSV with a <code>code</code> header and select the reward; for multiple rewards, include <code>reward</code> and <code>code</code> headers (plus optional <code>expires_at</code>) without a <code>location</code> column—all codes import into the selected Activation. Duplicate codes within the file or already in workspace inventory are skipped automatically while valid unique codes commit atomically.</li>
+          <li><strong>Coupon CSV imports:</strong> Use the import tool in <strong>Rewards</strong> to upload external coupon codes. Follow the CSV template and review the validation results before confirming the import.</li>
           <li><strong>Counter redemption:</strong> Staff verify Gamiflow-managed claim codes in <strong>Redemption</strong> using SHA-256 hashed lookup, single-use transactional locking, and activation checks that prevent redemptions at the wrong location.</li>
         </ul>
       </section>
@@ -59,7 +59,7 @@ export default function SupportPage() {
         <h2 className="text-xl font-bold text-[#0F172A] m-0">4. Publishing via QR Codes, Links &amp; Website Embeds</h2>
         <ul className="list-disc pl-5 space-y-1.5 m-0">
           <li><strong>Activations &amp; permanent QR touchpoints:</strong> Each physical or digital Activation holds one live Experience. Printed QR codes and permanent links keep their placement identity when you swap the live Experience, updating new participant sessions without reprinting signage.</li>
-          <li><strong>Custom player domains:</strong> Workspaces on eligible plans can configure a branded subdomain (for example, <code>play.yourbrand.com</code>) in <strong>Workspace Settings → Domains</strong> with guided DNS and HTTPS verification alongside Gamiflow&apos;s fallback share links.</li>
+          <li><strong>Custom player domains:</strong> A branded player domain requires a paid add-on. Ask support about eligibility, availability, and DNS setup for your workspace. You can also distribute experiences using Gamiflow share links.</li>
           <li><strong>Website embeds:</strong> Add approved HTTPS origins in <strong>Workspace Settings → Sites</strong>, then paste the generated <code>&lt;gamiflow-player&gt;</code> Web Component snippet into your webpage. Embeds enforce strict cross-origin framing controls (<code>frame-ancestors &apos;none&apos;</code> for non-authorized origins).</li>
         </ul>
       </section>
@@ -76,7 +76,7 @@ export default function SupportPage() {
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-[#0F172A] m-0">6. Workspace Onboarding &amp; Support</h2>
         <p className="m-0">
-          Need help configuring an activation, embed origin, coupon CSV import, or plan onboarding? Email our support team directly at{' '}
+          Need help configuring an activation, embed origin, or coupon CSV import, or have a question about a plan? Email our support team directly at{' '}
           <a href="mailto:support@gamiflow.com" className="text-[#1D4ED8] font-semibold underline">
             support@gamiflow.com
           </a>
@@ -86,8 +86,8 @@ export default function SupportPage() {
           Existing workspace members can sign in at{' '}
           <a href="https://app.gamiflow.com/auth/login" className="text-[#1D4ED8] font-semibold underline">
             app.gamiflow.com/auth/login
-          </a>{' '}
-          or register an account at{' '}
+          </a>.
+          To create an account, register at{' '}
           <a href="https://app.gamiflow.com/auth/signup" className="text-[#1D4ED8] font-semibold underline">
             app.gamiflow.com/auth/signup
           </a>
@@ -95,7 +95,7 @@ export default function SupportPage() {
           <Link href="/#pricing" className="text-[#1D4ED8] font-semibold underline">
             Pricing section
           </Link>
-          ; paid workspaces are currently provisioned through guided onboarding rather than self-serve card checkout on this website.
+          . Contact support to ask about paid plan availability and workspace access.
         </p>
       </section>
     </LegalPageShell>

@@ -16,7 +16,7 @@ const DIFFERENTIATORS = [
   {
     step: '03 · OPERATIONAL REWARDS',
     title: 'Branch Stock & Counter Redemption',
-    body: 'Pair external POS coupon CSV batches (imported per Activation with duplicate skipping) with Gamiflow-managed single-use vouchers verified at the counter.',
+    body: 'Pair external POS coupon codes imported from CSV with Gamiflow-managed single-use vouchers verified at the counter.',
   },
 ];
 

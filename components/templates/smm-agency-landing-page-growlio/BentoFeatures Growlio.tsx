@@ -362,7 +362,7 @@ const BentoFeaturesSection = () => {
 
               <CardFooter
                 title="Multi-Location & Branch Inventory"
-                description="Import coupon CSV batches directly into a selected Activation (with automatic duplicate skipping), cap issuance limits, and pause supply without breaking printed QR codes."
+                description="Import coupon codes from CSV, set issuance limits, and pause reward supply without breaking printed QR codes."
               />
             </div>
 
