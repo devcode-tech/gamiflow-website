@@ -23,7 +23,7 @@ const STRUCTURED_DATA = {
       '@id': 'https://gamiflow.com/#organization',
       name: 'Gamiflow',
       url: 'https://gamiflow.com/',
-      logo: 'https://gamiflow.com/icon.svg',
+      logo: 'https://gamiflow.com/brands/gamiflow/symbol.svg',
       email: 'support@gamiflow.com',
       contactPoint: [
         {

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { GamiflowLogo } from '@/components/GamiflowLogo';
 
 const FLOATING_TILES = [
   {
@@ -217,17 +218,12 @@ const Footer = () => {
               <a
                 href="#"
                 aria-label="Gamiflow — back to top"
-                className="inline-flex items-center gap-2.5 no-underline text-white mb-3"
+                className="inline-flex items-center rounded-full bg-white/95 px-3.5 py-2 shadow-sm no-underline mb-3.5"
               >
-                <svg width="24" height="22" viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path d="M12 0L23.5 11L12 22L0.5 11L12 0Z" fill="#FFFFFF" />
-                  <path d="M12 5L18 11L12 17L6 11L12 5Z" fill="#2563EB" />
-                  <circle cx="12" cy="11" r="2.5" fill="#FFFFFF" />
-                </svg>
-                <span className="font-bold text-[20px] tracking-[-0.02em] text-white">Gamiflow</span>
+                <GamiflowLogo variant="horizontal-light" className="h-[22px] w-auto" />
               </a>
               <p className="m-0 text-[14px] leading-[1.6] text-[#EFF6FF]/90 max-w-[280px]">
-                Playable mini-games and instant rewards built for brands, venues, and agencies.
+                Playable mini-games and instant rewards built for businesses, venues, and agencies.
               </p>
             </div>
 
@@ -326,7 +322,7 @@ const Footer = () => {
           </div>
 
           <div className="w-full max-w-[1120px] mt-8 pt-5 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-[13px] text-[#DBEAFE]/85">
-            <p className="m-0">© Gamiflow. All rights reserved.</p>
+            <p className="m-0">© {new Date().getFullYear()} Gamiflow. All rights reserved.</p>
           </div>
         </div>
       </div>

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { GamiflowLogo } from '@/components/GamiflowLogo';
 
 const NAV_ITEMS = [
   { label: 'Preview', target: 'game-preview' },
@@ -104,14 +105,9 @@ const Header = () => {
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' })}
             aria-label="Gamiflow — back to top"
-            className="inline-flex items-center gap-2.5 bg-transparent border-0 p-1 -ml-1 min-h-[44px] cursor-pointer text-[#1D4ED8]"
+            className="inline-flex items-center bg-transparent border-0 p-1 -ml-1 min-h-[44px] cursor-pointer"
           >
-            <svg width="24" height="22" viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M12 0L23.5 11L12 22L0.5 11L12 0Z" fill="#1D4ED8" />
-              <path d="M12 5L18 11L12 17L6 11L12 5Z" fill="#ddebfb" />
-              <circle cx="12" cy="11" r="2.5" fill="#1D4ED8" />
-            </svg>
-            <span className="font-bold text-[20px] tracking-[-0.02em] text-[#1D4ED8]">Gamiflow</span>
+            <GamiflowLogo variant="horizontal-light" className="h-[26px] w-auto" />
           </button>
 
           {/* Desktop Navigation */}
@@ -344,7 +340,7 @@ const Header = () => {
             <div className="relative w-full max-w-[580px] flex justify-center">
               {/* Left Top Floating Card: Reward Unlocked */}
               <div
-                className="gf-sat-a hidden sm:flex items-center gap-2.5 absolute left-0 lg:-left-12 xl:-left-16 top-[56px] z-20 bg-white rounded-2xl px-3.5 py-2.5 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.18)] border border-[#BFDBFE]/80"
+                className="gf-sat-a hidden sm:flex items-center gap-2.5 absolute -left-3 md:-left-6 lg:-left-12 xl:-left-16 top-[56px] z-20 bg-white rounded-2xl px-3.5 py-2.5 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.18)] border border-[#BFDBFE]/80"
               >
                 <div className="w-9 h-9 rounded-xl bg-[#2563EB] text-white flex items-center justify-center shrink-0">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" aria-hidden="true">
@@ -361,7 +357,7 @@ const Header = () => {
               {/* Left Bottom Floating Card: Scratch Card Mini Mechanic (Gamiflow Blue System) */}
               <a
                 href="#game-preview"
-                className="gf-sat-c hidden sm:flex items-center gap-2.5 absolute left-1 lg:-left-12 xl:-left-14 bottom-[36px] z-20 bg-white rounded-2xl p-2.5 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.18)] border border-[#BFDBFE]/80 no-underline transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+                className="gf-sat-c hidden sm:flex items-center gap-2.5 absolute -left-2 md:-left-5 lg:-left-12 xl:-left-14 bottom-[36px] z-20 bg-white rounded-2xl p-2.5 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.18)] border border-[#BFDBFE]/80 no-underline transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
               >
                 <div className="w-11 h-9 rounded-lg bg-gradient-to-br from-[#1D4ED8] to-[#3B82F6] relative overflow-hidden flex items-center justify-center shrink-0">
                   <div className="absolute right-0 top-0 bottom-0 w-5 bg-gradient-to-br from-[#CBD5E1] to-[#E2E8F0] skew-x-[-10deg] translate-x-1 border-l border-white" />
@@ -439,10 +435,8 @@ const Header = () => {
                   {/* Clean Bright Phone Screen */}
                   <div className="rounded-t-[26px] bg-gradient-to-b from-[#EFF6FF] to-[#ddebfb] px-5 pt-7 pb-6 flex flex-col items-center">
                     <div className="inline-flex items-center gap-1.5 mb-2">
-                      <svg width="14" height="12" viewBox="0 0 24 22" fill="none" aria-hidden="true">
-                        <path d="M12 0L23.5 11L12 22L0.5 11L12 0Z" fill="#2563EB" />
-                      </svg>
-                      <span className="text-[11.5px] font-bold text-[#1E3A8A]">Gamiflow Brand</span>
+                      <GamiflowLogo variant="symbol" className="h-3 w-auto" decorative />
+                      <span className="text-[11.5px] font-bold text-[#001C57]">Gamiflow Brand</span>
                     </div>
 
                     <div className="text-[19px] font-extrabold text-[#0F172A] tracking-[-0.02em] text-center leading-tight">

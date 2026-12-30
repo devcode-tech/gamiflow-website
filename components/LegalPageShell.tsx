@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import React from 'react';
+import { GamiflowLogo } from '@/components/GamiflowLogo';
 
 interface LegalPageShellProps {
   eyebrow: string;
@@ -29,14 +30,10 @@ export function LegalPageShell({
         <div className="max-w-4xl mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 no-underline text-[#2563EB] font-bold text-lg"
+            aria-label="Gamiflow home"
+            className="inline-flex items-center no-underline py-1"
           >
-            <svg width="22" height="20" viewBox="0 0 24 22" fill="none" aria-hidden="true">
-              <path d="M12 0L23.5 11L12 22L0.5 11L12 0Z" fill="#2563EB" />
-              <path d="M12 5L18 11L12 17L6 11L12 5Z" fill="#ddebfb" />
-              <circle cx="12" cy="11" r="2.5" fill="#2563EB" />
-            </svg>
-            <span>Gamiflow</span>
+            <GamiflowLogo variant="horizontal-light" className="h-6 w-auto" />
           </Link>
 
           <nav aria-label="Policy navigation" className="flex items-center gap-2">
@@ -90,7 +87,7 @@ export function LegalPageShell({
 
       <footer className="w-full border-t border-[#BFDBFE] bg-white/70 py-6 px-5">
         <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs text-[#64748B]">
-          <span>© Gamiflow. Product documentation preview.</span>
+          <span>© {new Date().getFullYear()} Gamiflow. All rights reserved.</span>
           <div className="flex flex-wrap items-center gap-5">
             <Link href="/support" className="text-[#334155] hover:text-[#2563EB] no-underline font-medium">
               Support

@@ -22,6 +22,20 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
+  icons: {
+    icon: [
+      { url: '/brands/gamiflow/favicon.svg', type: 'image/svg+xml' },
+      { url: '/brands/gamiflow/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/brands/gamiflow/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/brands/gamiflow/favicon.ico', sizes: 'any' },
+    ],
+    apple: [
+      { url: '/brands/gamiflow/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+    other: [
+      { rel: 'icon', url: '/brands/gamiflow/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
@@ -32,7 +46,7 @@ export const metadata: Metadata = {
       'Create interactive mini-games across 38 formats that engage your audience, distribute rewards per location, and connect QR codes, links, and embeds with Gamiflow.',
     images: [
       {
-        url: '/og-image.png',
+        url: '/brands/gamiflow/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Gamiflow playable customer engagement experiences platform',
@@ -44,7 +58,7 @@ export const metadata: Metadata = {
     title: 'Gamiflow | Turn Everyday Interactions into Playable Experiences',
     description:
       'Create interactive mini-games across 38 formats that engage your audience, distribute rewards per location, and connect QR codes, links, and embeds with Gamiflow.',
-    images: ['/og-image.png'],
+    images: ['/brands/gamiflow/og-image.png'],
   },
   robots: isProduction
     ? { index: true, follow: true }
