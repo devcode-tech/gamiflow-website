@@ -26,7 +26,7 @@ export default function TermsPage() {
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-[#0F172A] m-0">1. Website &amp; Interactive Demos</h2>
         <p className="m-0">
-          Content on this website is provided for general product information. The 15 interactive browser demos on this site (under <code>/play/*</code> and in the homepage catalog modal) use sample rewards only—playing a demo does not enter a sweepstakes, create an account, reserve inventory, or issue a redeemable coupon or discount.
+          Gamiflow is the trading name used on this website. This site provides product information and a way to contact support. Pricing links that open email are inquiries about the selected plan and billing interval. The 15 interactive browser demos on this site (under <code>/play/*</code> and in the homepage catalog modal) use sample rewards only—playing a demo does not enter a sweepstakes, create an account, reserve inventory, or issue a redeemable coupon or discount.
         </p>
       </section>
 
@@ -36,7 +36,7 @@ export default function TermsPage() {
           Merchants, agencies, and creators using Gamiflow are responsible for:
         </p>
         <ul className="list-disc pl-5 space-y-1.5 m-0">
-          <li>Maintaining accurate account credentials and assigning appropriate workspace roles (owner, admin, member, viewer).</li>
+          <li>Keeping account details accurate, protecting sign-in credentials, and assigning appropriate workspace permissions.</li>
           <li>Providing lawful promotional rules, reward descriptions, redemption instructions, and consent language for any participant forms they enable.</li>
           <li>Honoring valid rewards issued through their campaigns and managing their own uploaded coupon inventories.</li>
           <li>Using exported CSV participant data in accordance with applicable privacy and marketing laws.</li>
@@ -46,7 +46,7 @@ export default function TermsPage() {
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-[#0F172A] m-0">3. Embedded Experiences &amp; Touchpoints</h2>
         <p className="m-0">
-          Website embeds run inside cross-origin frames restricted to workspace-approved origins. Permanent QR codes link to assigned placements and cannot be rotated through the website embed endpoint so printed materials remain consistent. Merchants must not attempt to bypass embed origin controls, rate limits, or reward allocation rules.
+          Website embeds run inside cross-origin frames restricted to workspace-approved origins. Printed QR codes keep their placement links when a merchant changes the experience assigned to that placement. Merchants must not attempt to bypass embed origin controls, rate limits, or reward allocation rules.
         </p>
       </section>
 

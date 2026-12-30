@@ -29,7 +29,7 @@ export default function SupportPage() {
           In the Gamiflow Experience Builder, each campaign progresses through structured steps from format selection to immutable publication:
         </p>
         <ol className="list-decimal pl-5 space-y-1.5 m-0">
-          <li><strong>Select a format:</strong> Choose from 38 selectable formats across 6 collections (Luck &amp; Rewards, Arcade &amp; Reflex, Puzzles &amp; Memory, Quizzes &amp; Discovery, Interactive Experiences, and Seasonal &amp; Social), or pick a Saved Game from <strong>My Games</strong>.</li>
+          <li><strong>Select a format:</strong> Browse 38 formats across 6 collections (Luck &amp; Rewards, Arcade &amp; Reflex, Puzzles &amp; Memory, Quizzes &amp; Discovery, Interactive Experiences, and Seasonal &amp; Social), or pick a Saved Game from <strong>My Games</strong>. Your workspace plan determines which formats you can use.</li>
           <li><strong>Configure Flow &amp; Forms:</strong> Attach an optional published form before play on any format, or after play on supported formats (Tap Reaction, Brand Quiz, Personality Test, Product Finder, Swipe It, Poll &amp; Battle, Advent Calendar, and Social &amp; Contest Hub). Attached forms must be published and include a visible, required Email field, with service consent and optional marketing consent tracked separately.</li>
           <li><strong>Review &amp; Publish:</strong> Save your draft and click <strong>Activate changes</strong> to validate forms, rewards, appearance, and routing into an immutable published version while keeping future draft edits isolated.</li>
         </ol>
@@ -95,7 +95,7 @@ export default function SupportPage() {
           <Link href="/#pricing" className="text-[#1D4ED8] font-semibold underline">
             Pricing section
           </Link>
-          . Contact support to ask about paid plan availability and workspace access.
+          . Use a plan’s inquiry link to open an email draft with the plan and selected billing interval, or email support directly for general questions about plan availability and workspace access.
         </p>
       </section>
     </LegalPageShell>

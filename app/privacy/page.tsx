@@ -25,13 +25,13 @@ export default function PrivacyPage() {
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-[#0F172A] m-0">1. Website Visitors</h2>
         <p className="m-0">
-          This marketing website does not currently require an account login, process checkout payments, or store lead-form submissions.
+          You can browse this marketing website without an account. Plan and support inquiries use email. If you send an inquiry, Gamiflow receives your email address and the information you choose to include. Links to register or sign in open the separate Gamiflow application.
         </p>
         <p className="m-0">
-          <strong>Interactive demos:</strong> The 15 isolated browser demos on this site (including Tap Reaction, Catch Drop, Brand Quiz, Lane Dash, Spin Wheel, Scratch Card, Mystery Box, Perfect Stack, Match Matrix, Flip Match, Guess Word, Product Finder, Poll &amp; Battle, Swipe It, and Advent Calendar) run locally inside your browser inside a sandboxed iframe with a strict <code>connect-src &apos;none&apos;</code> Content Security Policy. Playing a demo makes zero requests to the Gamiflow application or database, collects no personal details, issues no coupons, and uses no live reward inventory.
+          <strong>Interactive demos:</strong> The 15 isolated browser demos on this site (including Tap Reaction, Catch Drop, Brand Quiz, Lane Dash, Spin Wheel, Scratch Card, Mystery Box, Perfect Stack, Match Matrix, Flip Match, Guess Word, Product Finder, Poll &amp; Battle, Swipe It, and Advent Calendar) run locally inside your browser inside a sandboxed iframe with a strict <code>connect-src &apos;none&apos;</code> Content Security Policy. The demo loads its assets from this website and runs gameplay in your browser using sample rewards.
         </p>
         <p className="m-0">
-          <strong>Hosted assets and pricing feed:</strong> Website fonts and static artwork are self-hosted directly alongside this site without runtime calls to third-party font servers. When public pricing plans are enabled, this site retrieves a read-only static pricing snapshot JSON via a credential-free HTTPS GET request. Standard HTTP request details (such as IP address and browser user agent) are received by the hosting CDN serving those static assets.
+          <strong>Website hosting and pricing:</strong> The website serves its fonts and artwork. The hosting service receives request details such as your IP address and browser user agent when serving pages or assets. Published pricing is read by the website server from private storage and included in the page sent to your browser.
         </p>
       </section>
 
@@ -77,7 +77,7 @@ export default function PrivacyPage() {
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-[#0F172A] m-0">5. Infrastructure &amp; Optional Integrations</h2>
         <p className="m-0">
-          The Gamiflow application uses core hosting, database, and authentication infrastructure to run workspaces, store campaign data, and serve public games. Optional features—such as bot protection on participant forms, transactional/reward email delivery, error monitoring, and merchant-configured outbound webhooks—process only the data required for those features when enabled.
+          The Gamiflow application uses core hosting, database, and authentication infrastructure to run workspaces, store campaign data, and serve public games. Optional features—such as bot protection on participant forms, transactional/reward email delivery, error monitoring, and merchant-configured outbound webhooks—may process data when enabled.
         </p>
       </section>
 

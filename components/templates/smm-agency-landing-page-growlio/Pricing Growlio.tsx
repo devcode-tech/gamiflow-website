@@ -1,5 +1,6 @@
 'use client';
 
+import { getPlanInquiryHref } from '@/lib/plan-inquiry';
 import React, { useMemo, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
@@ -206,6 +207,8 @@ const PlanCard = ({
   const bullets = getPlanHighlightBullets(plan);
   const ctaLabel = plan.ctaLabel?.trim() || (recommended ? 'Get Started' : 'Choose Plan');
   const ctaHref = resolveCtaDestination(plan.ctaHref);
+  const inquiryHref = getPlanInquiryHref(plan.planName, effectiveCycle);
+  const isEmailCta = ctaHref.toLowerCase().startsWith('mailto:');
 
   return (
     <article
@@ -304,7 +307,7 @@ const PlanCard = ({
 
       <a
         data-pricing-field="plan-cta"
-        href={ctaHref}
+        href={isEmailCta ? inquiryHref : ctaHref}
         className={`inline-flex items-center justify-center w-full min-h-[46px] rounded-full px-5 text-[14.5px] font-semibold no-underline transition-colors ${
           recommended
             ? 'bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-sm'
@@ -313,6 +316,11 @@ const PlanCard = ({
       >
         {ctaLabel}
       </a>
+      {!isEmailCta && (
+        <a href={inquiryHref} className="mt-2 text-center text-[13px] font-medium text-[#1D4ED8] underline">
+          Email about {plan.planName}
+        </a>
+      )}
     </article>
   );
 };
@@ -578,7 +586,7 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
                 className="mt-6 mb-0 text-[12.5px] text-[#475569] text-center max-w-[680px]"
                 data-testid="pricing-snapshot-meta"
               >
-                Signup creates a Gamiflow account. To ask about paid plan availability and workspace access, email{' '}
+                Signup creates a Gamiflow account. Plan inquiry links open an email draft with your plan and billing interval. For general plan questions, email{' '}
                 <a href="mailto:support@gamiflow.com" className="font-semibold text-[#1D4ED8] underline">
                   support@gamiflow.com
                 </a>.
