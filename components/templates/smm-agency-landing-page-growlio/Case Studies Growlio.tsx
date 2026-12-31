@@ -13,106 +13,124 @@ interface ProductWorkflowTab {
   readonly screenshotSrc: string;
   readonly screenshotAlt: string;
   readonly screenshotCaption: string;
+  readonly imageWidth: number;
+  readonly imageHeight: number;
+  readonly isMobileFrame?: boolean;
 }
 
 const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
   {
-    id: 'studio',
-    name: '1. Game Studio',
-    title: 'Customize reusable games & return straight to your draft',
+    id: 'dashboard',
+    name: '1. Dashboard',
+    title: 'Monitor engagement, rewards & activations in one place',
     description:
-      'Browse a searchable format catalog, then customize and save reusable games across the 18 Game Studio formats (Tap Reaction, Brand Quiz, and 16 Arcade formats). The other 20 formats are configured directly inside Experience Builder, and customization options vary by format. Save your draft before editing in Studio, then return with your saved version selected.',
-    metrics: ['18 Reusable Studio Formats', '20 Builder Formats', 'Saved Versions'],
-    tag: 'Game Studio · Sample Workflow',
-    screenshotSrc: '/walkthrough/game-studio.webp',
+      'Review qualified visits, game completions, issued vouchers, and Gamiflow-managed counter redemptions side by side. Balanced Operational status and Activations cards surface what needs attention, with full-width QR touchpoint reporting directly below.',
+    metrics: ['Real-Time or Daily Rollup', 'Balanced Channel Overview', 'Permanent QR Metrics'],
+    tag: 'Workspace Dashboard · Sample Workspace',
+    screenshotSrc: '/walkthrough/dashboard-showcase.webp',
     screenshotAlt:
-      'Gamiflow Game Studio showing compact icon rail, Rules, Style, and Assets inspector tabs, Forno Viva Pizzeria theme pack, and live mobile preview for Forno Oven Rush',
+      'Gamiflow merchant dashboard for Roast & Bloom Café showing KPI summary cards, engagement trends bar chart, 86% visit engagement donut, Operational status, Activations preview, and full-width Active QR Touchpoints table',
     screenshotCaption:
-      'Earlier interface capture (sample workspace): Game Studio customizing Forno Oven Rush.',
-  },
-  {
-    id: 'forms',
-    name: '2. Form Builder',
-    title: 'Reusable forms, separate consent & version control',
-    description:
-      'Create and publish reusable participant forms with multi-column sections, validation, show/hide rules, and distinct service consent and optional marketing opt-in. Choose which published version to use inside Experience Builder. Before-play forms work in eligible flows; after-play forms depend on the selected game.',
-    metrics: ['Versioned Forms', 'Separate Consent', 'Format-Specific Timing'],
-    tag: 'Form Builder · Sample Workflow',
-    screenshotSrc: '/walkthrough/form-builder.webp',
-    screenshotAlt:
-      'Gamiflow Form Builder showing Copper Kettle Feedback Form with translated field palette, live editing canvas, and theme color settings',
-    screenshotCaption:
-      'Earlier interface capture (sample workspace): Reusable Form Builder configuring Copper Kettle Feedback Form.',
-  },
-  {
-    id: 'brand',
-    name: '3. Assets, Brand & Themes',
-    title: 'Brand Kit defaults, searchable themes & reusable artwork',
-    description:
-      'Keep campaigns on-brand with a Workspace Brand Kit, searchable Reusable Themes, and uploaded assets suited to supported formats. Built-in artwork packs and your own uploads count separately toward storage. Undo pack changes, remove pack artwork, or restore defaults without losing unrelated custom assets.',
-    metrics: ['Workspace Brand Kit', 'Searchable Themes', 'Undo & Reset Controls'],
-    tag: 'Assets & Brand · Sample Workflow',
-    screenshotSrc: '/walkthrough/brand-kits.webp',
-    screenshotAlt:
-      'Gamiflow Assets & Library showing Collections rail, 0 MB built-in Theme Packs, compatible Catch Drop sprites, and Alpha, Dark, and Light transparency preview inspector',
-    screenshotCaption:
-      'Earlier interface capture (sample workspace): Shared Assets & Library with built-in theme packs and preview inspector.',
+      'Sample workspace: Roast & Bloom Café dashboard displaying synthetic engagement data.',
+    imageWidth: 1360,
+    imageHeight: 1209,
   },
   {
     id: 'experience',
-    name: '4. Experience Builder',
+    name: '2. Experience Builder',
     title: 'Six guided steps from game choice to publish',
     description:
-      'Build campaigns across six clear steps: 1. Game (available formats or saved games with inline preview), 2. Appearance (branding, compatible theme, and supported styling), 3. Flow & Forms (participant journey and published consent forms), 4. Activations (search and select locations), 5. Rewards (shared or location-specific offers and supply), and 6. Review & Publish (readiness checks before launch). Participants continue seeing the current live version until you republish.',
-    metrics: ['6 Builder Steps', 'Inline Live Preview', 'Readiness Checks'],
+      'Build campaigns across six clear steps: Game, Appearance, Flow & Forms, Activations, Rewards, and Review & Publish. Search all 38 built-in formats or pick a saved game from your library while previewing the live player experience alongside your settings.',
+    metrics: ['6 Builder Steps', '38 Built-In Formats', 'Inline Live Preview'],
     tag: 'Experience Builder · Six-Step Workflow',
     screenshotSrc: '/walkthrough/experience-builder.webp',
     screenshotAlt:
-      'Earlier Gamiflow Experience Builder Appearance step showing player style, backdrop scrim, display surface modes, and live phone preview',
+      'Gamiflow Experience Builder showing the current six-step header, Built-in Catalog with 38 searchable formats across Classic, Skill, Luck, Interactive, Scheduled, and Community categories, and live Beat the Morning Rush phone preview',
     screenshotCaption:
-      'Earlier interface capture showing the previous 5-step header layout (sample workspace).',
+      'Sample workspace: Six-step Experience Builder configuring Beat the Morning Rush.',
+    imageWidth: 1360,
+    imageHeight: 850,
   },
   {
-    id: 'activations',
-    name: '5. Activations & Channels',
-    title: 'Connect physical locations & authorized digital channels',
+    id: 'studio',
+    name: '3. Game Studio',
+    title: 'Customize reusable games with built-in theme packs',
     description:
-      'Organize stores, venues, and digital channels as Activations, and check which locations are available. QR codes and short permanent links keep working across promotions while active. Smart share links fall back to the permanent link if a branded domain is unavailable; website embeds require an eligible plan and approved HTTPS sites. Ask support about paid custom player domain add-on eligibility and availability.',
-    metrics: ['Permanent QR & Links', 'Smart Share Fallback', 'Authorized Embeds'],
-    tag: 'Activations & Touchpoints · Sample Workflow',
-    screenshotSrc: '/walkthrough/activations-touchpoints.webp',
+      'Tailor rules, visual fidelity, palettes, and artwork across reusable Game Studio formats. Apply curated starting looks — like Roast & Bloom Café — using built-in packs that don’t count against upload storage, then reuse saved versions across campaigns.',
+    metrics: ['18 Reusable Studio Formats', '0 MB Built-In Packs', 'Saved Versions'],
+    tag: 'Game Studio · Sample Workspace',
+    screenshotSrc: '/walkthrough/game-studio.webp',
     screenshotAlt:
-      'Gamiflow Activation detail for Downtown Store showing QR touchpoint, download controls, and approved website embed origins',
+      'Gamiflow Game Studio editing Morning Rush — Espresso Tap with the Roast & Bloom Café curated theme pack applied, espresso backdrop, latte-art cup target, and editorial typography',
     screenshotCaption:
-      'Earlier interface capture (sample workspace): Downtown Store activation managing QR touchpoints and approved website embed sites.',
+      'Sample workspace: Game Studio applying the built-in Roast & Bloom Café look to Tap Reaction.',
+    imageWidth: 1360,
+    imageHeight: 850,
+  },
+  {
+    id: 'player',
+    name: '4. Participant Experience',
+    title: 'Fast, branded mobile play with zero app downloads',
+    description:
+      'Customers scan a counter QR code or launch an embedded game straight in their mobile browser. Clear instructions, responsive controls, and instant feedback guide participants smoothly from play to their eligible reward outcome.',
+    metrics: ['Mobile-First Browser Play', 'QR & Website Embeds', 'No App Required'],
+    tag: 'Participant Player · Mobile View',
+    screenshotSrc: '/walkthrough/participant-mobile.webp',
+    screenshotAlt:
+      'Mobile browser player screen showing Beat the Morning Rush with Tap Challenge badge, brief gameplay instructions, and Start Pouring call to action',
+    screenshotCaption:
+      'Sample workspace: Live mobile participant screen for Beat the Morning Rush.',
+    imageWidth: 520,
+    imageHeight: 1125,
+    isMobileFrame: true,
   },
   {
     id: 'rewards',
-    name: '6. Rewards & Fulfillment',
-    title: 'Reusable offers, local supply & two fulfillment models',
+    name: '5. Rewards & Supply',
+    title: 'Reusable offers with local availability & clear fulfillment',
     description:
-      'Define a reward once — percentage or fixed discount, free product or service, gift voucher, or custom prize — and manage shared or location-specific supply. Choose Gamiflow-managed vouchers (verified by staff in Gamiflow) or imported external coupon codes from CSV (redeemed in your own store or checkout). Select the activation before uploading CSVs to review matches, skipped duplicates, and items needing attention before confirming.',
-    metrics: ['Reusable Definitions', 'Managed & Imported Modes', 'Reviewed CSV Imports'],
-    tag: 'Rewards & Supply · Sample Workflow',
-    screenshotSrc: '/walkthrough/per-location-rewards.webp',
+      'Create a reward once and manage shared or location-specific availability across physical and digital activations. Combine Gamiflow-generated vouchers (verified by staff in Gamiflow) with imported external POS coupon codes from CSV, with clear stock and health indicators.',
+    metrics: ['Reusable Definitions', 'Managed & Imported Modes', 'Activation Coverage'],
+    tag: 'Rewards Catalog · Sample Workspace',
+    screenshotSrc: '/walkthrough/rewards-catalog.webp',
     screenshotAlt:
-      'Gamiflow Rewards catalog filtered to Copper Kettle showing Your existing codes and Gamiflow-generated vouchers with the Activations column and +1 more coverage popover',
+      'Gamiflow Rewards catalog for Roast & Bloom Café showing Complimentary Espresso, 20% Off Whole Beans, and Morning Pastry Perk with code source badges, activation coverage, and stock status',
     screenshotCaption:
-      'Earlier interface capture (sample workspace): Rewards catalog showing activation coverage and fulfillment modes.',
+      'Sample workspace: Rewards catalog displaying Gamiflow-generated vouchers and imported POS codes.',
+    imageWidth: 1360,
+    imageHeight: 850,
+  },
+  {
+    id: 'activations',
+    name: '6. Activations & Channels',
+    title: 'Connect physical locations & permanent QR touchpoints',
+    description:
+      'Organize stores, kiosks, events, and online channels as Activations. Assign the current live experience once, and every permanent QR code, share link, and print-ready poster updates automatically without reprinting collateral.',
+    metrics: ['Permanent QR & Links', 'Print-Ready Posters', 'Authorized Embeds'],
+    tag: 'Activations & Touchpoints · Sample Workspace',
+    screenshotSrc: '/walkthrough/activations-touchpoints.webp',
+    screenshotAlt:
+      'Gamiflow Activation detail for Downtown Flagship Café showing live Beat the Morning Rush experience, Pastry Case Display and Espresso Bar Counter QR touchpoints, copy link, download QR, and poster actions',
+    screenshotCaption:
+      'Sample workspace: Downtown Flagship Café managing permanent QR touchpoints (local non-production codes).',
+    imageWidth: 1192,
+    imageHeight: 740,
   },
   {
     id: 'redemption',
     name: '7. Staff Redemption',
     title: 'Verify managed vouchers at the counter with confidence',
     description:
-      'Authorized staff check a participant’s Gamiflow-managed claim code, confirm the location and status (ready, already redeemed, or expired), and record redemption on the spot. Location and repeat-use checks help keep in-store fulfillment accurate. Imported external coupons are redeemed directly in your own POS or checkout system.',
-    metrics: ['Staff-Verifiable Vouchers', 'Wrong-Location Checks', 'Repeat-Use Protection'],
-    tag: 'Counter Redemption · Sample Workflow',
+      'Authorized staff look up a participant’s Gamiflow-managed claim code, confirm status, and record redemption to prevent reuse. Recent redemptions appear masked for quick operational checks, while imported external coupons remain redeemed in your own POS.',
+    metrics: ['Staff-Verifiable Vouchers', 'Masked History Log', 'Repeat-Use Protection'],
+    tag: 'Counter Redemption · Sample Workspace',
     screenshotSrc: '/walkthrough/staff-redemption.webp',
     screenshotAlt:
-      'Gamiflow Counter Redemption screen showing validated claim code GF-7K9M-2P4X for Downtown Store with ready-to-redeem status',
+      'Gamiflow Counter Redemption screen showing claim code lookup for Gamiflow-generated codes, clear note on external POS codes, and masked recent workspace redemptions for Roast & Bloom Café',
     screenshotCaption:
-      'Earlier interface capture (sample workspace): Counter Redemption checking a managed voucher before confirming fulfillment.',
+      'Sample workspace: Counter Redemption with masked synthetic redemption records.',
+    imageWidth: 1192,
+    imageHeight: 700,
   },
 ];
 
@@ -155,7 +173,7 @@ const CaseStudy = () => {
             See Gamiflow in action
           </h2>
           <p className="mt-4 mb-0 text-[15.5px] sm:text-[16.5px] leading-[1.6] text-[#334155]">
-            Explore how teams create branded games, organize rewards, and verify redemptions at the counter. Screenshots below show earlier sample-workspace interfaces.
+            Explore how teams create branded games, organize rewards, and verify redemptions across physical and digital channels. Product views below use sample Roast &amp; Bloom Café workspace data.
           </p>
         </div>
 
@@ -175,7 +193,7 @@ const CaseStudy = () => {
                 aria-selected={isActive}
                 data-testid={`product-tab-${item.id}`}
                 onClick={() => setActiveStudyIndex(index)}
-                className={`shrink-0 rounded-full px-4 min-h-[42px] text-[13.5px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                className={`shrink-0 rounded-full px-3.5 min-h-[40px] text-[13px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                   isActive
                     ? 'bg-[#2563EB] text-white border-[#2563EB] shadow-sm'
                     : 'bg-white text-[#1E293B] border-[#BFDBFE] hover:bg-[#EFF6FF] hover:text-[#1D4ED8]'
@@ -195,19 +213,33 @@ const CaseStudy = () => {
           transition={{ duration: 0.25 }}
           className="bg-white rounded-[24px] border border-[#BFDBFE]/80 shadow-[0_14px_40px_rgba(37,99,235,0.08)] p-5 sm:p-7 lg:p-8 grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-6 lg:gap-10 items-center"
         >
-          <figure className="m-0 w-full">
-            <div className="rounded-2xl overflow-hidden border border-[#E2E8F0] bg-[#F8FAFC] shadow-sm">
-              <img
-                src={activeData.screenshotSrc}
-                width={1360}
-                height={840}
-                loading="lazy"
-                decoding="async"
-                alt={activeData.screenshotAlt}
-                className="block w-full h-auto"
-              />
-            </div>
-            <figcaption className="mt-2.5 text-[12px] text-[#475569] leading-[1.45]">
+          <figure className="m-0 w-full flex flex-col items-center">
+            {activeData.isMobileFrame ? (
+              <div className="w-full max-w-[235px] sm:max-w-[250px] rounded-[26px] overflow-hidden border-[6px] border-[#0F172A] bg-[#0F172A] shadow-[0_18px_40px_rgba(15,23,42,0.22)]">
+                <img
+                  src={activeData.screenshotSrc}
+                  width={activeData.imageWidth}
+                  height={activeData.imageHeight}
+                  loading="lazy"
+                  decoding="async"
+                  alt={activeData.screenshotAlt}
+                  className="block w-full h-auto"
+                />
+              </div>
+            ) : (
+              <div className="w-full rounded-2xl overflow-hidden border border-[#E2E8F0] bg-white shadow-sm">
+                <img
+                  src={activeData.screenshotSrc}
+                  width={activeData.imageWidth}
+                  height={activeData.imageHeight}
+                  loading="lazy"
+                  decoding="async"
+                  alt={activeData.screenshotAlt}
+                  className="block w-full h-auto max-h-[520px] object-contain object-top mx-auto"
+                />
+              </div>
+            )}
+            <figcaption className="mt-2.5 text-[12px] text-[#475569] leading-[1.45] text-center lg:text-start w-full">
               {activeData.screenshotCaption}
             </figcaption>
           </figure>
