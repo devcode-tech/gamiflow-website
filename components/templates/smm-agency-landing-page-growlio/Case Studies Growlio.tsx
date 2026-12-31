@@ -154,140 +154,214 @@ const INTEGRITY_CONTROLS = [
 ] as const;
 
 const CaseStudy = () => {
-  const [activeStudyIndex, setActiveStudyIndex] = useState(0);
+  // Default to Experience Builder as the strongest landscape product introduction.
+  const [activeStudyIndex, setActiveStudyIndex] = useState(1);
   const prefersReducedMotion = useReducedMotion();
   const activeData = PRODUCT_WORKFLOW_TABS[activeStudyIndex];
+
+  const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const count = PRODUCT_WORKFLOW_TABS.length;
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % count;
+    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + count) % count;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = count - 1;
+    if (nextIndex === null) return;
+    event.preventDefault();
+    setActiveStudyIndex(nextIndex);
+    const nextTab = PRODUCT_WORKFLOW_TABS[nextIndex];
+    const el = document.getElementById(`product-tab-btn-${nextTab.id}`);
+    el?.focus();
+  };
 
   return (
     <section id="product-walkthrough" className="w-full bg-[#ddebfb] gf-section overflow-x-clip">
       <div className="gf-container">
         {/* Header */}
-        <div className="flex flex-col items-center text-center max-w-[760px] mx-auto mb-10 md:mb-12">
+        <div className="flex flex-col items-center text-center max-w-[740px] mx-auto mb-8 md:mb-10">
           <div className="inline-flex items-center gap-2 mb-3">
             <span className="w-2 h-2 rounded-[2px] bg-[#2563EB]" aria-hidden="true" />
             <span className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.08em] text-[#1D4ED8]">
               Inside the Gamiflow Platform
             </span>
           </div>
-          <h2 className="m-0 font-bold text-[#0F172A] tracking-[-0.025em] leading-[1.1] text-[clamp(30px,4vw,48px)]">
+          <h2 className="m-0 font-bold text-[#0F172A] tracking-[-0.025em] leading-[1.08] text-[clamp(30px,4vw,48px)]">
             See Gamiflow in action
           </h2>
-          <p className="mt-4 mb-0 text-[15.5px] sm:text-[16.5px] leading-[1.6] text-[#334155]">
-            Explore how teams create branded games, organize rewards, and verify redemptions across physical and digital channels. Product views below use sample Roast &amp; Bloom Café workspace data.
+          <p className="mt-3.5 mb-0 text-[15.5px] sm:text-[16.5px] leading-[1.6] text-[#334155]">
+            Explore how teams build branded games, organize rewards, and run physical and digital promotions from one workspace. Sample Roast &amp; Bloom Café data shown below.
           </p>
         </div>
 
-        {/* Interactive Six-Tab Product Showcase */}
-        <div
-          role="tablist"
-          aria-label="Product workflow views"
-          className="flex flex-nowrap sm:flex-wrap justify-start sm:justify-center gap-2 overflow-x-auto pb-2 sm:pb-0 mb-7 -mx-1 px-1"
-        >
-          {PRODUCT_WORKFLOW_TABS.map((item, index) => {
-            const isActive = index === activeStudyIndex;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                data-testid={`product-tab-${item.id}`}
-                onClick={() => setActiveStudyIndex(index)}
-                className={`shrink-0 rounded-full px-3.5 min-h-[40px] text-[13px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
-                  isActive
-                    ? 'bg-[#2563EB] text-white border-[#2563EB] shadow-sm'
-                    : 'bg-white text-[#1E293B] border-[#BFDBFE] hover:bg-[#EFF6FF] hover:text-[#1D4ED8]'
-                }`}
-              >
-                {item.name}
-              </button>
-            );
-          })}
+        {/* Interactive Six-Tab Product Switcher (keyboard accessible + mobile scroll cue) */}
+        <div className="relative mb-6">
+          <div
+            role="tablist"
+            aria-label="Product workflow views"
+            className="flex flex-nowrap sm:flex-wrap justify-start sm:justify-center gap-2 overflow-x-auto pb-2 sm:pb-0 -mx-1 px-1 [scrollbar-width:thin]"
+          >
+            {PRODUCT_WORKFLOW_TABS.map((item, index) => {
+              const isActive = index === activeStudyIndex;
+              return (
+                <button
+                  key={item.id}
+                  id={`product-tab-btn-${item.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls={`product-panel-${item.id}`}
+                  tabIndex={isActive ? 0 : -1}
+                  data-testid={`product-tab-${item.id}`}
+                  onClick={() => setActiveStudyIndex(index)}
+                  onKeyDown={(e) => handleTabKeyDown(e, index)}
+                  className={`shrink-0 rounded-full px-4 min-h-[40px] text-[13px] font-semibold border transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 focus-visible:ring-offset-[#ddebfb] ${
+                    isActive
+                      ? 'bg-[#0F172A] text-white border-[#0F172A] shadow-xs'
+                      : 'bg-white/95 text-[#1E293B] border-[#BFDBFE] hover:bg-white hover:border-[#93C5FD] hover:text-[#0F172A]'
+                  }`}
+                >
+                  {item.name}
+                </button>
+              );
+            })}
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none sm:hidden absolute top-0 end-0 h-[40px] w-10 bg-gradient-to-l from-[#ddebfb] to-transparent"
+          />
+          <p className="sm:hidden m-0 mt-1 text-center text-[11.5px] font-medium text-[#475569]">
+            Swipe tabs to explore all views →
+          </p>
         </div>
 
-        {/* Responsive 2-Column Active Product Proof Card */}
+        {/* Product-First Focal Showcase Stage */}
         <motion.div
           key={activeData.id}
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+          id={`product-panel-${activeData.id}`}
+          role="tabpanel"
+          aria-labelledby={`product-tab-btn-${activeData.id}`}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.25 }}
-          className="bg-white rounded-[24px] border border-[#BFDBFE]/80 shadow-[0_14px_40px_rgba(37,99,235,0.08)] p-5 sm:p-7 lg:p-8 grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-6 lg:gap-10 items-center"
+          transition={{ duration: 0.22 }}
+          className="max-w-[1120px] mx-auto bg-white rounded-[24px] border border-[#CBD5E1]/80 shadow-[0_18px_48px_rgba(15,23,42,0.07)] p-5 sm:p-8 lg:p-10"
         >
-          <figure className="m-0 w-full flex flex-col items-center">
-            {activeData.isMobileFrame ? (
-              <div className="w-full max-w-[235px] sm:max-w-[250px] rounded-[26px] overflow-hidden border-[6px] border-[#0F172A] bg-[#0F172A] shadow-[0_18px_40px_rgba(15,23,42,0.22)]">
-                <img
-                  src={activeData.screenshotSrc}
-                  width={activeData.imageWidth}
-                  height={activeData.imageHeight}
-                  loading="lazy"
-                  decoding="async"
-                  alt={activeData.screenshotAlt}
-                  className="block w-full h-auto"
-                />
-              </div>
-            ) : (
-              <div className="w-full rounded-2xl overflow-hidden border border-[#E2E8F0] bg-white shadow-sm">
-                <img
-                  src={activeData.screenshotSrc}
-                  width={activeData.imageWidth}
-                  height={activeData.imageHeight}
-                  loading="lazy"
-                  decoding="async"
-                  alt={activeData.screenshotAlt}
-                  className="block w-full h-auto max-h-[520px] object-contain object-top mx-auto"
-                />
-              </div>
-            )}
-            <figcaption className="mt-2.5 text-[12px] text-[#475569] leading-[1.45] text-center lg:text-start w-full">
-              {activeData.screenshotCaption}
-            </figcaption>
-          </figure>
-
-          <div className="flex flex-col items-start">
-            <span className="text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#1D4ED8]">
-              {activeData.tag}
-            </span>
-            <h3 className="mt-2 mb-3 text-[24px] sm:text-[30px] font-bold text-[#0F172A] tracking-[-0.02em] leading-[1.18]">
-              {activeData.title}
-            </h3>
-            <p className="m-0 text-[15px] sm:text-[15.5px] leading-[1.65] text-[#334155]">
-              {activeData.description}
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {activeData.metrics.map((metric) => (
-                <span
-                  key={metric}
-                  className="inline-flex items-center rounded-full bg-[#EFF6FF] border border-[#BFDBFE] px-3.5 py-1.5 text-[12.5px] font-semibold text-[#1E3A8A] whitespace-nowrap"
-                >
-                  {metric}
-                </span>
-              ))}
-            </div>
-            {activeData.supportingEvidence && (
-              <div className="mt-6 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-3.5 items-center">
-                <div className="rounded-lg overflow-hidden border border-[#E2E8F0] bg-white">
+          {activeData.isMobileFrame ? (
+            /* Balanced device-first composition for mobile participant view */
+            <div className="grid grid-cols-1 md:grid-cols-[minmax(0,300px)_1fr] gap-8 md:gap-12 items-center max-w-[820px] mx-auto py-1">
+              <figure className="m-0 flex flex-col items-center">
+                <div className="w-full max-w-[260px] sm:max-w-[275px] rounded-[30px] overflow-hidden border-[7px] border-[#0F172A] bg-[#0F172A] shadow-[0_22px_50px_rgba(15,23,42,0.22)]">
                   <img
-                    src={activeData.supportingEvidence.src}
-                    width={activeData.supportingEvidence.width}
-                    height={activeData.supportingEvidence.height}
+                    src={activeData.screenshotSrc}
+                    width={activeData.imageWidth}
+                    height={activeData.imageHeight}
                     loading="lazy"
                     decoding="async"
-                    alt={activeData.supportingEvidence.alt}
+                    alt={activeData.screenshotAlt}
                     className="block w-full h-auto"
                   />
                 </div>
-                <div className="min-w-0">
-                  <div className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#1D4ED8]">
-                    {activeData.supportingEvidence.label}
-                  </div>
-                  <p className="m-0 mt-1 text-[12.5px] leading-[1.45] text-[#475569]">
-                    {activeData.supportingEvidence.caption}
-                  </p>
+                <figcaption className="mt-3 text-[12px] text-[#475569] leading-[1.45] text-center">
+                  {activeData.screenshotCaption}
+                </figcaption>
+              </figure>
+
+              <div className="flex flex-col items-start text-start">
+                <span className="text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#1D4ED8]">
+                  {activeData.tag}
+                </span>
+                <h3 className="mt-2 mb-3 text-[26px] sm:text-[32px] font-bold text-[#0F172A] tracking-[-0.025em] leading-[1.15]">
+                  {activeData.title}
+                </h3>
+                <p className="m-0 text-[15px] sm:text-[16px] leading-[1.65] text-[#334155] max-w-[44ch]">
+                  {activeData.description}
+                </p>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {activeData.metrics.map((metric) => (
+                    <span
+                      key={metric}
+                      className="inline-flex items-center rounded-full bg-[#F1F5F9] border border-[#E2E8F0] px-3.5 py-1.5 text-[12.5px] font-semibold text-[#1E293B] whitespace-nowrap"
+                    >
+                      {metric}
+                    </span>
+                  ))}
                 </div>
               </div>
-            )}
-          </div>
+            </div>
+          ) : (
+            /* Large product-first landscape composition (1000–1040px focal visual) */
+            <div className="flex flex-col gap-6 sm:gap-7">
+              <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+                <div className="min-w-0 max-w-[660px]">
+                  <span className="text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#1D4ED8]">
+                    {activeData.tag}
+                  </span>
+                  <h3 className="mt-1.5 mb-2 text-[24px] sm:text-[30px] font-bold text-[#0F172A] tracking-[-0.025em] leading-[1.15]">
+                    {activeData.title}
+                  </h3>
+                  <p className="m-0 text-[14.5px] sm:text-[15.5px] leading-[1.6] text-[#334155]">
+                    {activeData.description}
+                  </p>
+                </div>
+                <div className="flex flex-wrap lg:justify-end gap-2 shrink-0">
+                  {activeData.metrics.map((metric) => (
+                    <span
+                      key={metric}
+                      className="inline-flex items-center rounded-full bg-[#F1F5F9] border border-[#E2E8F0] px-3 py-1.5 text-[12px] font-semibold text-[#1E293B] whitespace-nowrap"
+                    >
+                      {metric}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <figure className="m-0 w-full flex flex-col items-center">
+                <div className={`rounded-[16px] overflow-hidden border border-[#E2E8F0] bg-[#F8FAFC] shadow-[0_8px_30px_rgba(15,23,42,0.06)] ${
+                  activeData.id === 'dashboard' ? 'w-fit max-w-full' : 'w-full'
+                }`}>
+                  <img
+                    src={activeData.screenshotSrc}
+                    width={activeData.imageWidth}
+                    height={activeData.imageHeight}
+                    loading="lazy"
+                    decoding="async"
+                    alt={activeData.screenshotAlt}
+                    className={`block h-auto ${
+                      activeData.id === 'dashboard'
+                        ? 'max-h-[680px] w-auto max-w-full object-contain object-top'
+                        : 'w-full'
+                    }`}
+                  />
+                </div>
+                <figcaption className="mt-3 w-full text-[12px] text-[#475569] leading-[1.45] text-center sm:text-start">
+                  {activeData.screenshotCaption}
+                </figcaption>
+              </figure>
+
+              {activeData.supportingEvidence && (
+                <div className="rounded-[16px] border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:p-5 grid grid-cols-1 md:grid-cols-[minmax(0,360px)_1fr] gap-4 sm:gap-6 items-center">
+                  <div className="rounded-[10px] overflow-hidden border border-[#E2E8F0] bg-white shadow-xs">
+                    <img
+                      src={activeData.supportingEvidence.src}
+                      width={activeData.supportingEvidence.width}
+                      height={activeData.supportingEvidence.height}
+                      loading="lazy"
+                      decoding="async"
+                      alt={activeData.supportingEvidence.alt}
+                      className="block w-full h-auto"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#1D4ED8]">
+                      {activeData.supportingEvidence.label}
+                    </span>
+                    <p className="m-0 mt-1.5 text-[14px] sm:text-[14.5px] leading-[1.6] text-[#334155] max-w-[52ch]">
+                      {activeData.supportingEvidence.caption}
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </motion.div>
 
         {/* Honest Campaign Integrity & Governance Summary */}
