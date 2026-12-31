@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 interface ProductWorkflowTab {
@@ -32,48 +32,48 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     name: 'Dashboard',
     title: 'Monitor engagement, rewards & activations in one place',
     description:
-      'Review qualified visits, game completions, issued vouchers, and Gamiflow-managed redemptions side by side. Operational status and a compact Activations overview surface what needs attention, with full-width QR touchpoint reporting directly below.',
-    metrics: ['Real-Time or Daily Rollup', 'Channel Overview', 'Touchpoint Reporting'],
+      'Review game starts, completions, issued vouchers, and Gamiflow-managed redemptions side by side. Daily trends, live activation status, and full-width QR touchpoint reporting keep multi-location campaigns clear at a glance.',
+    metrics: ['Daily or Real-Time Rollup', 'Channel Overview', 'Touchpoint Reporting'],
     tag: 'Workspace Dashboard · Sample Workspace',
     screenshotSrc: '/walkthrough/dashboard-showcase.webp',
     screenshotAlt:
-      'Gamiflow merchant dashboard for Roast & Bloom Café showing KPI summary cards, engagement trends bar chart, 86% visit engagement donut, Operational status, Activations preview, and Active QR Touchpoints table',
+      'Gamiflow merchant dashboard for Roast & Bloom Café showing 186 game starts, 159 completed games, 159 vouchers issued, 53 Gamiflow coupon redemptions, the Games Completed daily bar chart, and sidebar monthly game play usage',
     screenshotCaption:
-      'Sample workspace: Roast & Bloom Café dashboard (synthetic data; provisional W13D capture pending fresh environment recapture).',
-    imageWidth: 1360,
-    imageHeight: 1209,
+      'Sample workspace: Roast & Bloom Café dashboard (synthetic QA data captured on deployed QA).',
+    imageWidth: 1440,
+    imageHeight: 900,
   },
   {
     id: 'experience',
     name: 'Experience Builder',
     title: 'Six guided steps from game choice to publish',
     description:
-      'Build campaigns across six clear steps: Game, Appearance, Flow & Forms, Activations, Rewards, and Review & Publish. Pick a saved game or choose from 38 built-in formats (available formats vary by plan) while previewing the experience alongside your settings.',
-    metrics: ['6 Builder Steps', '38 Formats (Plan-Dependent)', 'Inline Live Preview'],
+      'Build campaigns across six clear steps: Game, Appearance, Flow, Activations, Rewards, and Review. Pick a saved workspace game or browse built-in formats (available formats vary by plan) while previewing the experience alongside your settings.',
+    metrics: ['6 Builder Steps', 'Saved & Built-In Games', 'Inline Live Preview'],
     tag: 'Experience Builder · Six-Step Workflow',
     screenshotSrc: '/walkthrough/experience-builder.webp',
     screenshotAlt:
-      'Gamiflow Experience Builder showing the six-step header, Built-in Catalog with 38 searchable formats across Classic, Skill, Luck, Interactive, Scheduled, and Community categories, and live Beat the Morning Rush preview',
+      'Gamiflow Experience Builder configuring Beat the Morning Rush (Live v1) with the six-step header, Built-in Catalog and My Games picker, and live espresso-themed Tap Reaction preview',
     screenshotCaption:
-      'Sample workspace: Six-step Experience Builder configuring Beat the Morning Rush (provisional W13D capture).',
-    imageWidth: 1360,
-    imageHeight: 850,
+      'Sample workspace: Six-step Experience Builder configuring Beat the Morning Rush (synthetic QA data).',
+    imageWidth: 1440,
+    imageHeight: 900,
   },
   {
     id: 'studio',
     name: 'Game Studio',
     title: 'Customize reusable games with built-in theme packs',
     description:
-      'Tailor rules, palettes, and artwork across supported Game Studio formats (availability varies by plan). Start with curated built-in packs — like Roast & Bloom Café — that don’t count against upload storage, then reuse saved versions across campaigns.',
+      'Tailor rules, visual fidelity, palettes, and artwork across supported Game Studio formats (availability varies by plan). Start from built-in 0 MB theme packs, then save reusable versions to launch across campaigns.',
     metrics: ['Reusable Studio Formats', '0 MB Built-In Packs', 'Saved Versions'],
     tag: 'Game Studio · Sample Workspace',
     screenshotSrc: '/walkthrough/game-studio.webp',
     screenshotAlt:
-      'Gamiflow Game Studio editing Morning Rush — Espresso Tap with the Roast & Bloom Café curated theme pack applied, espresso backdrop, latte-art cup target, and editorial typography',
+      'Gamiflow Game Studio displaying the saved Morning Rush — Espresso Tap game in a clean saved state with warm café styling, 0 MB built-in theme packs, visual fidelity profile, and gameplay duration controls',
     screenshotCaption:
-      'Sample workspace: Game Studio applying the built-in Roast & Bloom Café look to Tap Reaction (provisional W13D capture).',
-    imageWidth: 1360,
-    imageHeight: 850,
+      'Sample workspace: Saved Game Studio configuration for Morning Rush — Espresso Tap (synthetic QA data).',
+    imageWidth: 1440,
+    imageHeight: 900,
   },
   {
     id: 'player',
@@ -85,11 +85,11 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     tag: 'Participant Player · Mobile View',
     screenshotSrc: '/walkthrough/participant-mobile.webp',
     screenshotAlt:
-      'Mobile browser player screen showing Beat the Morning Rush with Tap Challenge badge, brief gameplay instructions, and Start Pouring call to action',
+      'Live mobile browser gameplay for Pastry & Pour Match on Roast & Bloom Café showing the countdown timer, live score, turn indicator, and interactive pattern pads',
     screenshotCaption:
-      'Sample workspace: Mobile player screen for Beat the Morning Rush (provisional W13D capture pending branded gameplay parity recapture).',
-    imageWidth: 520,
-    imageHeight: 1125,
+      'Sample workspace: Published mobile gameplay for Pastry & Pour Match via counter QR (synthetic QA data).',
+    imageWidth: 540,
+    imageHeight: 1168,
     isMobileFrame: true,
   },
   {
@@ -97,23 +97,23 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     name: 'Rewards & Redemption',
     title: 'Reusable offers, local stock & managed counter checks',
     description:
-      'Create a reward once and manage shared or location-specific availability across physical and digital activations. Use Gamiflow-managed vouchers (verified by staff at the counter) or imported external POS coupon codes from CSV (redeemed in your own checkout).',
+      'Create a reward once and manage shared or location-specific availability across physical and digital activations. Use Gamiflow-generated vouchers (verified by staff at the counter) or imported external POS coupon codes from CSV (redeemed in your own checkout).',
     metrics: ['Managed & Imported Codes', 'Activation Availability', 'Staff Verification'],
     tag: 'Rewards & Fulfillment · Sample Workspace',
     screenshotSrc: '/walkthrough/rewards-catalog.webp',
     screenshotAlt:
-      'Gamiflow Rewards catalog for Roast & Bloom Café showing Complimentary Espresso, 20% Off Whole Beans, and Morning Pastry Perk with code source badges, activation coverage, and stock status',
+      'Gamiflow Rewards catalog for Roast & Bloom Café showing 3 active rewards, 80 available imported codes, 0 needing attention, 54 counter redeemed, and Ready stock badges across Gamiflow-generated and imported codes',
     screenshotCaption:
-      'Sample workspace: Rewards catalog distinguishing Gamiflow-managed vouchers from imported POS codes (provisional W13D capture).',
-    imageWidth: 1360,
-    imageHeight: 850,
+      'Sample workspace: Rewards catalog distinguishing Gamiflow-generated codes from imported POS codes (synthetic QA data).',
+    imageWidth: 1440,
+    imageHeight: 760,
     supportingEvidence: {
       label: 'Counter verification',
-      caption: 'Authorized staff verify Gamiflow-managed claim codes and track masked redemption history to prevent reuse. External POS codes are redeemed in your own checkout.',
+      caption: 'Authorized staff verify Gamiflow-generated claim codes and track masked redemption history to prevent reuse. External POS codes are redeemed in your own checkout.',
       src: '/walkthrough/staff-redemption.webp',
-      alt: 'Gamiflow Counter Redemption screen showing claim code lookup for Gamiflow-managed codes and masked recent workspace redemptions for Roast & Bloom Café',
-      width: 1192,
-      height: 700,
+      alt: 'Gamiflow Counter Redemption verification card showing synthetic claim code RB-DEMO-VERIFY-2026 for Complimentary Espresso marked Valid & Ready to Redeem at Downtown Flagship Café',
+      width: 1150,
+      height: 510,
     },
   },
   {
@@ -126,11 +126,11 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     tag: 'Activations & Touchpoints · Sample Workspace',
     screenshotSrc: '/walkthrough/activations-touchpoints.webp',
     screenshotAlt:
-      'Gamiflow Activation detail for Downtown Flagship Café showing live Beat the Morning Rush experience, Pastry Case Display and Espresso Bar Counter QR touchpoints, copy link, download QR, and poster actions',
+      'Gamiflow Activation detail for Downtown Flagship Café showing live Beat the Morning Rush experience plus Pastry Case Display and Espresso Bar Counter permanent QR touchpoint cards with share, preview, download, and poster actions',
     screenshotCaption:
-      'Sample workspace: Downtown Flagship Café managing permanent QR touchpoints (local non-production codes; provisional W13D capture).',
-    imageWidth: 1192,
-    imageHeight: 740,
+      'Sample workspace: Downtown Flagship Café managing permanent QR touchpoints (synthetic non-production codes).',
+    imageWidth: 1440,
+    imageHeight: 810,
   },
 ];
 
@@ -158,6 +158,24 @@ const CaseStudy = () => {
   const [activeStudyIndex, setActiveStudyIndex] = useState(1);
   const prefersReducedMotion = useReducedMotion();
   const activeData = PRODUCT_WORKFLOW_TABS[activeStudyIndex];
+  const hasInteractedRef = useRef(false);
+  const tabButtonRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  useEffect(() => {
+    if (!hasInteractedRef.current) return;
+    const btn = tabButtonRefs.current[activeStudyIndex];
+    if (!btn) return;
+    btn.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'nearest',
+      inline: 'center',
+    });
+  }, [activeStudyIndex, prefersReducedMotion]);
+
+  const selectTab = (index: number) => {
+    hasInteractedRef.current = true;
+    setActiveStudyIndex(index);
+  };
 
   const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
     const count = PRODUCT_WORKFLOW_TABS.length;
@@ -168,10 +186,8 @@ const CaseStudy = () => {
     else if (event.key === 'End') nextIndex = count - 1;
     if (nextIndex === null) return;
     event.preventDefault();
-    setActiveStudyIndex(nextIndex);
-    const nextTab = PRODUCT_WORKFLOW_TABS[nextIndex];
-    const el = document.getElementById(`product-tab-btn-${nextTab.id}`);
-    el?.focus();
+    selectTab(nextIndex);
+    tabButtonRefs.current[nextIndex]?.focus();
   };
 
   return (
@@ -205,14 +221,17 @@ const CaseStudy = () => {
               return (
                 <button
                   key={item.id}
+                  ref={(el) => {
+                    tabButtonRefs.current[index] = el;
+                  }}
                   id={`product-tab-btn-${item.id}`}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  aria-controls={`product-panel-${item.id}`}
+                  aria-controls={isActive ? `product-panel-${item.id}` : undefined}
                   tabIndex={isActive ? 0 : -1}
                   data-testid={`product-tab-${item.id}`}
-                  onClick={() => setActiveStudyIndex(index)}
+                  onClick={() => selectTab(index)}
                   onKeyDown={(e) => handleTabKeyDown(e, index)}
                   className={`shrink-0 rounded-full px-4 min-h-[40px] text-[13px] font-semibold border transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 focus-visible:ring-offset-[#ddebfb] ${
                     isActive
@@ -240,6 +259,7 @@ const CaseStudy = () => {
           id={`product-panel-${activeData.id}`}
           role="tabpanel"
           aria-labelledby={`product-tab-btn-${activeData.id}`}
+          tabIndex={0}
           initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22 }}
@@ -315,9 +335,7 @@ const CaseStudy = () => {
               </div>
 
               <figure className="m-0 w-full flex flex-col items-center">
-                <div className={`rounded-[16px] overflow-hidden border border-[#E2E8F0] bg-[#F8FAFC] shadow-[0_8px_30px_rgba(15,23,42,0.06)] ${
-                  activeData.id === 'dashboard' ? 'w-fit max-w-full' : 'w-full'
-                }`}>
+                <div className="w-full rounded-[16px] overflow-hidden border border-[#E2E8F0] bg-[#F8FAFC] shadow-[0_8px_30px_rgba(15,23,42,0.06)]">
                   <img
                     src={activeData.screenshotSrc}
                     width={activeData.imageWidth}
@@ -325,11 +343,7 @@ const CaseStudy = () => {
                     loading="lazy"
                     decoding="async"
                     alt={activeData.screenshotAlt}
-                    className={`block h-auto ${
-                      activeData.id === 'dashboard'
-                        ? 'max-h-[680px] w-auto max-w-full object-contain object-top'
-                        : 'w-full'
-                    }`}
+                    className="block w-full h-auto"
                   />
                 </div>
                 <figcaption className="mt-3 w-full text-[12px] text-[#475569] leading-[1.45] text-center sm:text-start">
