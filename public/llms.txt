@@ -9,14 +9,14 @@
 - Terms & Conditions: https://gamiflow.com/terms
 - Security Overview: https://gamiflow.com/security
 
-## Verified Product Scope
-- Portfolio: 38 formats across 6 collections (18 reusable in Game Studio plus 20 configured directly in Experience Builder). Availability depends on workspace plan and release scope.
-- Experience Builder (QA-aligned six-step workflow; subject to production promotion): 1. Game, 2. Appearance, 3. Flow & Forms, 4. Activations, 5. Rewards, 6. Review & Publish.
-- Customization & Forms: Workspace Brand Kit, searchable Reusable Themes, uploaded/built-in artwork compatibility (varies by format), and versioned consent-aware forms (before-play in eligible flows; after-play is format-dependent).
-- Distribution: Permanent QR codes, short shareable links, smart sharing fallback to the permanent link, and authorized HTTPS website embeds. Custom player domains require a paid add-on and DNS/TLS verification; ask support about eligibility and availability.
-- Rewards & Fulfillment: Reusable reward definitions (percentage/fixed discount, free product/service, gift voucher, custom prize) with shared or activation-specific supply. Two modes: Gamiflow-managed vouchers (staff-verified in Gamiflow with activation and status checks) and merchant-imported external coupon codes from CSV (not native POS integration or automatic external checkout reconciliation). R8L activation-first CSV review workflow is QA-verified and pending production promotion.
-- Analytics: Participation, completion, issued reward, and managed redemption reporting with Activation and Touchpoint context where supported (daily or real-time cadence depending on plan; no external checkout revenue attribution).
-- Website Sample Demos: 15 isolated static browser simulations (`tap-reaction`, `catch-drop`, `brand-quiz`, `lane-dash`, `spin-wheel`, `scratch-card`, `mystery-box`, `perfect-stack`, `match-matrix`, `flip-match`, `guess-word`, `product-finder`, `poll-battle`, `swipe-it`, `advent-calendar`) under `/play/*` with `connect-src 'none'` CSP and zero backend requests or real coupon issuance.
+## Product Overview
+- Formats: 38 formats across 6 collections (18 reusable in Game Studio plus 20 configured directly in Experience Builder). Availability depends on plan.
+- Experience Builder: Six guided steps — 1. Game, 2. Appearance, 3. Flow & Forms, 4. Activations, 5. Rewards, 6. Review & Publish.
+- Customization & Forms: Workspace Brand Kit, searchable Reusable Themes, format-appropriate artwork options, and versioned consent-aware forms (before-play in eligible flows; after-play depends on format).
+- Distribution: Permanent QR codes, short shareable links, smart sharing fallback to the permanent link, and authorized website embeds. Custom player domains require a paid add-on and DNS verification; ask support about eligibility and availability.
+- Rewards & Fulfillment: Reusable offers (percentage/fixed discount, free product/service, gift voucher, custom prize) with shared or location-specific supply. Choose Gamiflow-managed vouchers (verified in person by staff) or imported external coupon codes from CSV (redeemed in your own POS or checkout; not automatically reconciled).
+- Analytics: Participation, completion, issued reward, and managed redemption reporting by location and touchpoint where supported (daily or real-time cadence depending on plan).
+- Website Demos: 15 browser-only interactive demos (`tap-reaction`, `catch-drop`, `brand-quiz`, `lane-dash`, `spin-wheel`, `scratch-card`, `mystery-box`, `perfect-stack`, `match-matrix`, `flip-match`, `guess-word`, `product-finder`, `poll-battle`, `swipe-it`, `advent-calendar`) under `/play/*` with no live data or real coupon issuance.
 
 ## Contact
 - Support & Plan Inquiries: support@gamiflow.com

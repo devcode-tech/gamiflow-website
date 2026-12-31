@@ -229,7 +229,7 @@ const Process = () => {
     {
       name: '01 — Choose Game & Appearance',
       title: 'Steps 1–2: Game & Appearance',
-      desc: 'Select from entitled formats or reusable Game Studio presets (18 Studio, 20 Experience Builder), then apply your Brand Kit, compatible theme, and supported visual controls.',
+      desc: 'Choose from available formats or saved Game Studio presets (18 Studio, 20 Experience Builder), then apply your Brand Kit, compatible theme, and supported styling.',
       design: <ProcessCreateDesign />,
     },
     {

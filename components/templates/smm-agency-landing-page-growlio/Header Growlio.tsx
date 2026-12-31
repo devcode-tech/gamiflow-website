@@ -289,12 +289,12 @@ const Header = () => {
             </div>
 
             <h1 className="m-0 font-extrabold text-[#1D4ED8] tracking-[-0.03em] leading-[1.06] text-[clamp(34px,4.8vw,58px)]">
-              Turn customer engagement into{' '}
-              <span className="text-[#0F172A]">rewarding branded experiences.</span>
+              Create branded games.{' '}
+              <span className="text-[#0F172A]">Run rewarding promotions.</span>
             </h1>
 
             <p className="mt-5 mb-0 text-[16px] sm:text-[17.5px] leading-[1.6] text-[#1E3A8A] max-w-[540px]">
-              Create interactive promotions, collect consented participant information, and manage rewards across stores, QR codes, and authorized websites — all in one workspace.
+              Engage customers with interactive experiences, collect consented participant details, distribute rewards, and launch across QR codes, links, and authorized websites — all in one workspace.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5 w-full sm:w-auto">

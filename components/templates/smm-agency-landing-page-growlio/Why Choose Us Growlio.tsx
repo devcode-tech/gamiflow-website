@@ -88,7 +88,7 @@ const COMPARISON_ROWS = [
     dimension: 'Time to launch',
     gamiflow: 'Guided six-step builder with reusable games, themes & versioned forms',
     staticPopups: 'Fast, but narrower format variety and limited operational control',
-    customBuild: 'Weeks of design, QA & security engineering per campaign',
+    customBuild: 'Weeks of design, testing & engineering per campaign',
   },
   {
     dimension: 'Best fit',

@@ -213,7 +213,7 @@ const BentoFeaturesSection = () => {
 
             <CardFooter
               title="Website Embeds & Analytics"
-              description="Embed experiences on authorized HTTPS origins and track participation, completions, and reward activity by Activation or Touchpoint — daily or real-time by plan, with CSV export. (Illustrative chart; not external checkout attribution.)"
+              description="Embed experiences on approved websites and track participation, completions, and reward activity by location or channel — daily or real-time by plan, with CSV export. (Illustrative chart.)"
             />
           </div>
 
@@ -448,7 +448,7 @@ const BentoFeaturesSection = () => {
                   38
                 </div>
                 <p className="text-white text-[15px] font-normal opacity-90 max-w-[290px] m-0 leading-snug">
-                  Formats across 6 collections — 18 reusable in Game Studio and 20 configured in Experience Builder (availability varies by plan and release). Try 15 isolated sample demos.
+                  Formats across 6 collections — 18 reusable in Game Studio and 20 configured in Experience Builder (availability varies by plan). Try 15 interactive browser demos.
                 </p>
               </div>
             </div>
