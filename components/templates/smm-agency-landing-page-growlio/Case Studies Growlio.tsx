@@ -37,9 +37,9 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     tag: 'Workspace Dashboard · Sample Workspace',
     screenshotSrc: '/walkthrough/dashboard-showcase.webp',
     screenshotAlt:
-      'Gamiflow merchant dashboard for Roast & Bloom Café showing 186 game starts, 159 completed games, 159 vouchers issued, 53 Gamiflow coupon redemptions, the Games Completed daily bar chart, and sidebar monthly game play usage',
+      'Gamiflow merchant dashboard for Roast & Bloom Café showing 186 game starts, 159 completed games, 159 vouchers issued, 53 Gamiflow coupon redemptions, the Games Completed daily bar chart, and sidebar play count (demo workspace grant)',
     screenshotCaption:
-      'Sample workspace: Roast & Bloom Café dashboard (synthetic QA data captured on deployed QA).',
+      'Sample workspace: Roast & Bloom Café dashboard (synthetic QA data; the Unlimited sidebar label reflects a demo workspace grant — published plan limits vary by plan).',
     imageWidth: 1440,
     imageHeight: 900,
   },
@@ -111,7 +111,7 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
       label: 'Counter verification',
       caption: 'Authorized staff verify Gamiflow-generated claim codes and track masked redemption history to prevent reuse. External POS codes are redeemed in your own checkout.',
       src: '/walkthrough/staff-redemption.webp',
-      alt: 'Gamiflow Counter Redemption verification card showing synthetic claim code RB-DEMO-VERIFY-2026 for Complimentary Espresso marked Valid & Ready to Redeem at Downtown Flagship Café',
+      alt: 'Gamiflow Counter Redemption verification card showing a masked synthetic claim code for Complimentary Espresso marked Valid & Ready to Redeem at Downtown Flagship Café',
       width: 1150,
       height: 510,
     },
@@ -128,7 +128,7 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     screenshotAlt:
       'Gamiflow Activation detail for Downtown Flagship Café showing live Beat the Morning Rush experience plus Pastry Case Display and Espresso Bar Counter permanent QR touchpoint cards with share, preview, download, and poster actions',
     screenshotCaption:
-      'Sample workspace: Downtown Flagship Café managing permanent QR touchpoints (synthetic non-production codes).',
+      'Sample workspace: Downtown Flagship Café managing permanent QR touchpoints (QR images and short codes masked for publication).',
     imageWidth: 1440,
     imageHeight: 810,
   },
