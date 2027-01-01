@@ -359,7 +359,7 @@ const Footer = () => {
                 <li>
                   <a href="https://app.gamiflow.com/auth/login" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
                     <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
-                    <span>Log in</span>
+                    <span>Open App</span>
                   </a>
                 </li>
                 <li>

@@ -281,7 +281,7 @@ const Header = () => {
               href="https://app.gamiflow.com/auth/login"
               className="text-[14px] font-semibold text-[#1D4ED8] hover:text-[#1E3A8A] no-underline whitespace-nowrap px-2 py-2"
             >
-              Log in
+              Open App
             </a>
             <a
               href="#pricing"
@@ -348,7 +348,7 @@ const Header = () => {
                 className="flex items-center gap-3 min-h-[44px] px-2 rounded-lg text-[16px] font-semibold text-[#1D4ED8] hover:bg-white/60 no-underline"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
-                <span>Log in</span>
+                <span>Open App</span>
               </a>
               <div className="pt-2">
                 <a

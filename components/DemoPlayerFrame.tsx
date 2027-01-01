@@ -93,6 +93,7 @@ export function DemoPlayerFrame({
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [bridgeConnected, setBridgeConnected] = useState(false);
+  const [isListenerReady, setIsListenerReady] = useState(false);
   const [retryAttempt, setRetryAttempt] = useState(0);
   const timeoutRef = useRef<number | null>(null);
   const retryBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -225,6 +226,8 @@ export function DemoPlayerFrame({
       onStateChange?.(snap);
     };
     window.addEventListener('message', onMessage);
+    // Only mount iframe src after React attaches the validated message listener (prevents SSR cold-load race)
+    setIsListenerReady(true);
     return () => window.removeEventListener('message', onMessage);
   }, [demoId, onStateChange, clearReadyTimeout]);
 
@@ -278,7 +281,7 @@ export function DemoPlayerFrame({
         key={`${demoId}-${retryAttempt}`}
         ref={iframeRef}
         title={title}
-        src={resolvedInitialSrc}
+        src={isListenerReady ? resolvedInitialSrc : undefined}
         sandbox="allow-scripts allow-same-origin"
         scrolling="no"
         onError={() => {

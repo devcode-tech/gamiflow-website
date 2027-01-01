@@ -26,6 +26,28 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: ReadonlyArray<ChangelogEntry> = [
   {
+    id: '2027-01-01-motion-and-journey-refinements',
+    dateIso: '2027-01-01',
+    dateLabel: 'January 1, 2027',
+    title: 'Faster mobile hero, smoother motion & accessibility updates',
+    summary:
+      'Reduced unnecessary mobile downloads, paused offscreen animations, and sharpened contrast and keyboard usability across the marketing site.',
+    changes: [
+      {
+        tag: 'Improved',
+        text: 'Eliminated hidden desktop hero artwork downloads on mobile, lowering initial mobile requests and blocking time.',
+      },
+      {
+        tag: 'Improved',
+        text: 'Paused continuous hero, wheel, marquee, and footer pointer-tracking work when scrolled offscreen, with an accessible Pause / Resume control on the highlights strip.',
+      },
+      {
+        tag: 'Fixed',
+        text: 'Improved color contrast on blue sections, made the footer View Plans button immediately visible, and aligned illustrative chart markers.',
+      },
+    ],
+  },
+  {
     id: '2026-12-31-platform-walkthrough',
     dateIso: '2026-12-31',
     dateLabel: 'December 31, 2026',
@@ -70,9 +92,9 @@ export const CHANGELOG_ENTRIES: ReadonlyArray<ChangelogEntry> = [
     ],
   },
   {
-    id: '2026-12-30-published-plans-and-identity',
-    dateIso: '2026-12-30',
-    dateLabel: 'December 30, 2026',
+    id: '2026-12-31-published-plans-and-identity',
+    dateIso: '2026-12-31',
+    dateLabel: 'December 31, 2026',
     title: 'Published recurring plans & refreshed Gamiflow identity',
     summary:
       'Introduced dynamic recurring plan presentation alongside updated branding and clearer privacy and support documentation.',
