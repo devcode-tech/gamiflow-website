@@ -4,7 +4,6 @@ import BentoFeaturesGrowlio from '@/components/templates/smm-agency-landing-page
 import CaseStudiesGrowlio from '@/components/templates/smm-agency-landing-page-growlio/Case Studies Growlio';
 import WhyChooseUsGrowlio from '@/components/templates/smm-agency-landing-page-growlio/Why Choose Us Growlio';
 import OurProcessGrowlio from '@/components/templates/smm-agency-landing-page-growlio/Our Process Growlio';
-import UseCasesGrowlio from '@/components/templates/smm-agency-landing-page-growlio/UseCases Growlio';
 import PricingGrowlio from '@/components/templates/smm-agency-landing-page-growlio/Pricing Growlio';
 import FAQGrowlio from '@/components/templates/smm-agency-landing-page-growlio/FAQ Growlio';
 import FooterGrowlio from '@/components/templates/smm-agency-landing-page-growlio/Footer Growlio';
@@ -78,7 +77,7 @@ export default async function Home() {
         <BentoFeaturesGrowlio />
         <OurProcessGrowlio />
         <WhyChooseUsGrowlio />
-        <UseCasesGrowlio />
+        {/* Use Cases section temporarily hidden per W14 founder scope correction; component preserved at UseCases Growlio.tsx */}
         <PricingGrowlio pricingState={pricingState} />
         <FAQGrowlio />
       </main>

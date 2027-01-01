@@ -1,7 +1,81 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+
+const MERCHANT_JOURNEY_STAGES = [
+  {
+    id: 'qr',
+    num: '01',
+    label: 'QR / Link',
+    detail: 'Counter QR, share link or embed',
+    stepIndex: 3,
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <rect x="14" y="14" width="3" height="3" fill="currentColor" stroke="none" />
+        <rect x="18" y="18" width="3" height="3" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    id: 'play',
+    num: '02',
+    label: 'Branded Play',
+    detail: 'Zero-install mobile game',
+    stepIndex: 0,
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    id: 'reward',
+    num: '03',
+    label: 'Eligible Reward',
+    detail: 'Rule-based voucher or code',
+    stepIndex: 2,
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <polyline points="20 12 20 22 4 22 4 12" />
+        <rect x="2" y="7" width="20" height="5" rx="1" />
+        <line x1="12" y1="22" x2="12" y2="7" />
+        <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+        <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+      </svg>
+    ),
+  },
+  {
+    id: 'fulfill',
+    num: '04',
+    label: 'Fulfillment',
+    detail: 'Staff check or POS coupon',
+    stepIndex: 4,
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+        <polyline points="22 4 12 14.01 9 11.01" />
+      </svg>
+    ),
+  },
+  {
+    id: 'report',
+    num: '05',
+    label: 'Reporting',
+    detail: 'Plays, claims & CSV exports',
+    stepIndex: 4,
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M3 3v18h18" />
+        <path d="M7 15l4-4 3 3 5-6" />
+      </svg>
+    ),
+  },
+] as const;
 
 // Design 1: Create Your Experience
 const ProcessCreateDesign = () => (
@@ -222,8 +296,43 @@ const ProcessDeliverDesign = () => (
 );
 
 const Process = () => {
+  const sectionRef = useRef<HTMLElement>(null);
   const [activeStepIndex, setActiveStepIndex] = useState(0);
+  const [activeJourneyId, setActiveJourneyId] = useState<(typeof MERCHANT_JOURNEY_STAGES)[number]['id']>('play');
+  const [isSectionInView, setIsSectionInView] = useState(false);
+  const [isMarqueePausedByUser, setIsMarqueePausedByUser] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+
+  // Suspend continuous metrics marquee while offscreen
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setIsSectionInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setIsSectionInView(Boolean(entries[0]?.isIntersecting));
+      },
+      { rootMargin: '100px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const activeJourneyIdx = MERCHANT_JOURNEY_STAGES.findIndex((s) => s.id === activeJourneyId);
+  const journeyProgress = activeJourneyIdx >= 0 ? activeJourneyIdx / (MERCHANT_JOURNEY_STAGES.length - 1) : 0;
+
+  const handleSelectJourney = (stage: (typeof MERCHANT_JOURNEY_STAGES)[number]) => {
+    setActiveJourneyId(stage.id);
+    setActiveStepIndex(stage.stepIndex);
+  };
+
+  const handleSelectStep = (index: number) => {
+    setActiveStepIndex(index);
+    const matchingStage = MERCHANT_JOURNEY_STAGES.find((s) => s.stepIndex === index);
+    if (matchingStage) setActiveJourneyId(matchingStage.id);
+  };
 
   const steps = [
     {
@@ -270,7 +379,7 @@ const Process = () => {
   const activeStep = steps[activeStepIndex];
 
   return (
-    <section id="how-it-works" className="w-full bg-[#2563EB] text-white overflow-x-clip">
+    <section ref={sectionRef} id="how-it-works" className="w-full bg-[#2563EB] text-white overflow-x-clip">
       <style>{`
         @keyframes gfProcessMarquee {
           0% { transform: translateX(0); }
@@ -282,28 +391,103 @@ const Process = () => {
           width: max-content;
           animation: gfProcessMarquee 26s linear infinite;
         }
+        .gf-process-marquee:hover .gf-process-track,
+        .gf-process-marquee:focus-within .gf-process-track,
+        .gf-process-marquee[data-paused="true"] .gf-process-track {
+          animation-play-state: paused;
+        }
         @media (prefers-reduced-motion: reduce) {
           .gf-process-track {
-            animation: none;
+            animation: none !important;
+            width: 100%;
+            flex-wrap: wrap;
+            justify-content: center;
           }
         }
       `}</style>
 
-      <div className="gf-container gf-section">
+      <div className="gf-container py-14 md:py-20">
         {/* Header */}
-        <div className="flex flex-col items-center text-center max-w-[720px] mx-auto mb-10 md:mb-14">
+        <div className="flex flex-col items-center text-center max-w-[720px] mx-auto mb-8 md:mb-10">
           <div className="inline-flex items-center gap-2 mb-3">
             <span className="w-2 h-2 rounded-[2px] bg-[#93C5FD]" aria-hidden="true" />
-            <span className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.08em] text-[#DBEAFE]">
+            <span className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.08em] text-white">
               How Gamiflow works
             </span>
           </div>
           <h2 className="m-0 font-bold text-white tracking-[-0.025em] leading-[1.1] text-[clamp(30px,4vw,50px)]">
             How Gamiflow works
           </h2>
-          <p className="mt-4 mb-0 text-[16px] sm:text-[17.5px] leading-[1.6] text-[#EFF6FF]/90">
-            An end-to-end overview of the six-step Experience Builder — plus fulfillment and reporting in one calm workspace.
+          <p className="mt-3.5 mb-0 text-[15.5px] sm:text-[17px] leading-[1.6] text-white">
+            Follow the full merchant journey from QR scan to reporting — powered by the six-step Experience Builder in one calm workspace.
           </p>
+        </div>
+
+        {/* Distinctive 5-Stage Visual Merchant Journey (Inside How It Works per W14 scope) */}
+        <div
+          aria-label="End-to-end merchant journey"
+          data-testid="merchant-journey-rail"
+          className="relative mb-8 md:mb-10 rounded-[22px] bg-[#1D4ED8]/80 border border-white/20 p-4 sm:p-5 lg:p-6"
+        >
+          <div className="hidden lg:block absolute top-[46px] left-[10%] right-[10%] h-[2px] bg-white/20 rounded-full overflow-hidden" aria-hidden="true">
+            <div
+              className="h-full bg-white origin-left transition-transform duration-300 ease-out motion-reduce:transition-none"
+              style={{ transform: `scaleX(${journeyProgress})` }}
+            />
+          </div>
+
+          <ol className="list-none m-0 p-0 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3 relative z-10">
+            {MERCHANT_JOURNEY_STAGES.map((stage, idx) => {
+              const isSelected = stage.id === activeJourneyId;
+              const isPassed = idx < activeJourneyIdx;
+              return (
+                <li key={stage.id} className={idx === 4 ? 'col-span-2 sm:col-span-1' : ''}>
+                  <button
+                    type="button"
+                    aria-pressed={isSelected}
+                    data-testid={`journey-stage-${stage.id}`}
+                    onClick={() => handleSelectJourney(stage)}
+                    className={`w-full h-full text-left lg:text-center flex lg:flex-col items-center gap-3 lg:gap-2 rounded-2xl px-3.5 py-3 border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1D4ED8] ${
+                      isSelected
+                        ? 'bg-white text-[#1D4ED8] border-white shadow-[0_10px_24px_-8px_rgba(15,23,42,0.3)]'
+                        : isPassed
+                          ? 'bg-[#1E40AF]/80 text-white border-white/30 hover:bg-[#1E40AF]'
+                          : 'bg-[#1E3A8A]/45 text-white border-white/20 hover:bg-[#1E40AF]/75'
+                    }`}
+                  >
+                    <span
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                        isSelected
+                          ? 'bg-[#EFF6FF] text-[#1D4ED8]'
+                          : 'bg-white/15 text-white'
+                      }`}
+                    >
+                      {stage.icon}
+                    </span>
+                    <span className="min-w-0 flex flex-col lg:items-center">
+                      <span
+                        className={`text-[10px] font-bold uppercase tracking-[0.08em] ${
+                          isSelected ? 'text-[#2563EB]' : 'text-[#BFDBFE]'
+                        }`}
+                      >
+                        Stage {stage.num}
+                      </span>
+                      <span className="text-[13.5px] sm:text-[14px] font-bold leading-tight">
+                        {stage.label}
+                      </span>
+                      <span
+                        className={`text-[11.5px] leading-snug mt-0.5 ${
+                          isSelected ? 'text-[#475569]' : 'text-[#DBEAFE]/90'
+                        }`}
+                      >
+                        {stage.detail}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
         </div>
 
         {/* Fluid Interactive 2-Column Layout */}
@@ -318,11 +502,11 @@ const Process = () => {
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => setActiveStepIndex(index)}
-                  className={`w-full text-left rounded-2xl px-5 py-4 min-h-[54px] border transition-colors cursor-pointer ${
+                  onClick={() => handleSelectStep(index)}
+                  className={`w-full text-left rounded-2xl px-5 py-3.5 min-h-[52px] border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#2563EB] ${
                     isActive
                       ? 'bg-white text-[#1D4ED8] border-white shadow-lg'
-                      : 'bg-white/10 text-white border-white/15 hover:bg-white/15'
+                      : 'bg-[#1D4ED8]/80 text-white border-white/20 hover:bg-[#1E40AF]'
                   }`}
                 >
                   <div className={`text-[14px] sm:text-[15px] font-bold ${isActive ? 'text-[#1D4ED8]' : 'text-white'}`}>
@@ -341,36 +525,74 @@ const Process = () => {
           {/* Active Step Visual Panel */}
           <motion.div
             key={activeStepIndex}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            initial={prefersReducedMotion ? false : { opacity: 0.4, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.28 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="rounded-[24px] bg-white text-[#0F172A] shadow-[0_24px_56px_-18px_rgba(15,23,42,0.35)] overflow-hidden border border-white/30"
           >
             <div className="px-6 pt-6 pb-2">
               <h3 className="m-0 text-[22px] sm:text-[26px] font-bold tracking-[-0.02em] text-[#0F172A]">
                 {activeStep.title}
               </h3>
-              <p className="mt-1.5 mb-0 text-[14.5px] text-[#475569] leading-[1.55] lg:hidden">
-                {activeStep.desc}
-              </p>
             </div>
-            <div className="w-full min-h-[340px] sm:min-h-[390px] overflow-x-auto">
+            <div className="w-full min-h-[320px] sm:min-h-[370px] overflow-x-auto">
               {activeStep.design}
             </div>
           </motion.div>
         </div>
       </div>
 
-      {/* Bottom Metrics Strip */}
-      <div className="w-full bg-[#1D4ED8] border-t border-white/15 py-5 overflow-hidden">
-        <div className="gf-process-track gap-10 px-6">
-          {[...metrics, ...metrics].map((metric, idx) => (
-            <div key={`${metric.label}-${idx}`} className="flex items-baseline gap-2.5 whitespace-nowrap">
-              <span className="text-[20px] sm:text-[22px] font-extrabold text-white">{metric.value}</span>
-              <span className="text-[13px] font-medium text-[#DBEAFE]">/ {metric.label}</span>
-            </div>
-          ))}
+      {/* Bottom Metrics Strip (WCAG 2.2.2 Pause/Play + Offscreen & Hover Pause) */}
+      <div
+        className="gf-process-marquee relative w-full bg-[#1D4ED8] border-t border-white/15 py-4 overflow-hidden flex items-center"
+        data-paused={isMarqueePausedByUser || !isSectionInView || prefersReducedMotion ? 'true' : 'false'}
+      >
+        <div className="flex-1 overflow-hidden">
+          <div className="gf-process-track gap-10 px-6">
+            {metrics.map((metric) => (
+              <div key={metric.label} className="flex items-baseline gap-2.5 whitespace-nowrap">
+                <span className="text-[19px] sm:text-[21px] font-extrabold text-white">{metric.value}</span>
+                <span className="text-[13px] font-medium text-[#DBEAFE]">/ {metric.label}</span>
+              </div>
+            ))}
+            {!prefersReducedMotion &&
+              metrics.map((metric) => (
+                <div
+                  key={`dup-${metric.label}`}
+                  aria-hidden="true"
+                  className="flex items-baseline gap-2.5 whitespace-nowrap"
+                >
+                  <span className="text-[19px] sm:text-[21px] font-extrabold text-white">{metric.value}</span>
+                  <span className="text-[13px] font-medium text-[#DBEAFE]">/ {metric.label}</span>
+                </div>
+              ))}
+          </div>
         </div>
+
+        {!prefersReducedMotion && (
+          <div className="shrink-0 pl-2 pr-4 bg-gradient-to-l from-[#1D4ED8] via-[#1D4ED8] to-transparent z-10">
+            <button
+              type="button"
+              data-testid="marquee-toggle-btn"
+              aria-pressed={isMarqueePausedByUser}
+              aria-label={isMarqueePausedByUser ? 'Resume scrolling highlights' : 'Pause scrolling highlights'}
+              title={isMarqueePausedByUser ? 'Resume' : 'Pause'}
+              onClick={() => setIsMarqueePausedByUser((prev) => !prev)}
+              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1D4ED8]"
+            >
+              {isMarqueePausedByUser ? (
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+                  <path d="M3 1.5L12.5 7L3 12.5V1.5Z" />
+                </svg>
+              ) : (
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+                  <rect x="2.5" y="1.5" width="3" height="11" rx="0.8" />
+                  <rect x="8.5" y="1.5" width="3" height="11" rx="0.8" />
+                </svg>
+              )}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

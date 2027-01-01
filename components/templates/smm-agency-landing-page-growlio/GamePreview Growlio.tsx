@@ -97,6 +97,26 @@ const GamePreviewSection = () => {
     setModalState({ mode: 'play', demoId });
   }, []);
 
+  // Allow hero preview cards to launch the existing lazy-loaded isolated demo modal directly
+  useEffect(() => {
+    const onOpenDemo = (event: Event) => {
+      const custom = event as CustomEvent<{
+        demoId?: PlayableDemoId;
+        triggerEl?: HTMLElement | null;
+      }>;
+      const demoId = custom.detail?.demoId;
+      if (!demoId || !PLAYABLE_DEMO_FOCUS_IDS.has(`play-${demoId}`)) return;
+      if (custom.detail?.triggerEl) {
+        lastTriggerRef.current = custom.detail.triggerEl;
+      } else if (document.activeElement instanceof HTMLElement) {
+        lastTriggerRef.current = document.activeElement;
+      }
+      setModalState({ mode: 'play', demoId });
+    };
+    window.addEventListener('gamiflow:open-demo', onOpenDemo);
+    return () => window.removeEventListener('gamiflow:open-demo', onOpenDemo);
+  }, []);
+
   const handleCloseModal = useCallback(() => {
     setModalState(null);
     const trigger = lastTriggerRef.current;

@@ -1,17 +1,36 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { GamiflowLogo } from '@/components/GamiflowLogo';
+import type { PlayableDemoId } from '@/lib/game-catalog';
+
+const EMPTY_PIXEL_DATA_URI =
+  'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
 const NAV_ITEMS = [
   { label: 'Preview', target: 'game-preview' },
   { label: 'Walkthrough', target: 'product-walkthrough' },
   { label: 'Capabilities', target: 'bento-features' },
   { label: 'How It Works', target: 'how-it-works' },
-  { label: 'Use Cases', target: 'use-cases' },
   { label: 'Pricing', target: 'pricing' },
 ] as const;
+
+function launchHeroDemo(
+  event: React.MouseEvent<HTMLAnchorElement>,
+  demoId: PlayableDemoId
+) {
+  // Respect modifier clicks so users can still open/jump normally
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+    return;
+  }
+  event.preventDefault();
+  window.dispatchEvent(
+    new CustomEvent('gamiflow:open-demo', {
+      detail: { demoId, triggerEl: event.currentTarget },
+    })
+  );
+}
 
 import { HERO_REEL_ITEMS } from '@/lib/game-catalog';
 
@@ -29,8 +48,11 @@ const HERO_REEL_SLOTS = HERO_REEL_ITEMS.map((item, idx) => ({
 }));
 
 const Header = () => {
+  const heroRef = useRef<HTMLElement>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [wheelBoost, setWheelBoost] = useState(false);
+  const [isHeroInView, setIsHeroInView] = useState(true);
+  const [isTabVisible, setIsTabVisible] = useState(true);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -41,6 +63,31 @@ const Header = () => {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isMenuOpen]);
+
+  // Suspend continuous hero reel, wheel, and floating card animations when offscreen or tab hidden
+  useEffect(() => {
+    const heroEl = heroRef.current;
+    let observer: IntersectionObserver | undefined;
+    if (heroEl && typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          setIsHeroInView(Boolean(entries[0]?.isIntersecting));
+        },
+        { rootMargin: '80px 0px' }
+      );
+      observer.observe(heroEl);
+    }
+    const onVisibilityChange = () => {
+      setIsTabVisible(document.visibilityState !== 'hidden');
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, []);
+
+  const heroMotionActive = isHeroInView && isTabVisible && !prefersReducedMotion;
 
   return (
     <div className="w-full bg-[#ddebfb] relative overflow-x-clip">
@@ -82,10 +129,21 @@ const Header = () => {
           offset-path: path('${HERO_RIBBON_PATH}');
           offset-anchor: center;
           offset-rotate: auto;
-          will-change: offset-distance;
+        }
+        @media (min-width: 768px) {
+          .gf-hero-active .gf-reel-tile--moving {
+            will-change: offset-distance;
+          }
         }
         .gf-reel-tile--moving {
           animation: gfHeroReelGlide ${HERO_REEL_DURATION_SEC}s linear infinite both;
+        }
+        .gf-hero-paused .gf-hero-wheel,
+        .gf-hero-paused .gf-sat-a,
+        .gf-hero-paused .gf-sat-b,
+        .gf-hero-paused .gf-sat-c,
+        .gf-hero-paused .gf-reel-tile--moving {
+          animation-play-state: paused !important;
         }
         @media (prefers-reduced-motion: reduce) {
           .gf-hero-wheel,
@@ -214,7 +272,13 @@ const Header = () => {
       </header>
 
       {/* Elevated Original Hero Composition (Fluid CSS, Zero Fixed-Canvas Scaling) */}
-      <section className="relative pt-10 pb-0 sm:pt-12 lg:pt-14 overflow-hidden">
+      <section
+        ref={heroRef}
+        data-hero-motion={heroMotionActive ? 'active' : 'paused'}
+        className={`relative pt-6 pb-0 sm:pt-12 lg:pt-14 overflow-hidden ${
+          heroMotionActive ? 'gf-hero-active' : 'gf-hero-paused'
+        }`}
+      >
         {/* Restored Original 40747d2 Curved Moving Game-Icon Sequence (Desktop & Tablet) */}
         <div
           aria-hidden="true"
@@ -265,39 +329,43 @@ const Header = () => {
                     : { animationDelay: `${exactNegativeDelay}s` }),
                 }}
               >
-                <img
-                  src={item.artworkSrc}
-                  width={128}
-                  height={128}
-                  alt=""
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                />
+                {/* Use <picture> media query so mobile (<768px) skips all 38 hidden desktop reel WebP requests */}
+                <picture className="block w-full h-full">
+                  <source media="(min-width: 768px)" srcSet={item.artworkSrc} />
+                  <img
+                    src={EMPTY_PIXEL_DATA_URI}
+                    width={128}
+                    height={128}
+                    alt=""
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                </picture>
               </div>
             );
           })}
         </div>
 
-        <div className="gf-container relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] gap-10 lg:gap-6 items-end">
+        <div className="gf-container relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] gap-7 sm:gap-10 lg:gap-6 items-end">
           {/* Left Copy Column */}
           <div className="relative z-20 flex flex-col items-start text-left max-w-[600px] lg:pb-28 xl:pb-32">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/65 border border-[#2563EB]/20 mb-5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
-              <span className="text-[11.5px] sm:text-[12px] font-bold uppercase tracking-[0.08em] text-[#1D4ED8]">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-3.5 rounded-full bg-white/70 border border-[#2563EB]/20 mb-4 sm:mb-5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB] shrink-0" aria-hidden="true" />
+              <span className="text-[10.5px] sm:text-[12px] font-bold uppercase tracking-[0.07em] sm:tracking-[0.08em] leading-tight text-[#1D4ED8]">
                 Interactive Promotional Experiences Platform
               </span>
             </div>
 
-            <h1 className="m-0 font-extrabold text-[#1D4ED8] tracking-[-0.03em] leading-[1.06] text-[clamp(34px,4.8vw,58px)]">
+            <h1 className="m-0 font-extrabold text-[#1D4ED8] tracking-[-0.03em] leading-[1.06] text-[clamp(33px,4.8vw,58px)]">
               Create branded games.{' '}
               <span className="text-[#0F172A]">Run rewarding promotions.</span>
             </h1>
 
-            <p className="mt-5 mb-0 text-[16px] sm:text-[17.5px] leading-[1.6] text-[#1E3A8A] max-w-[540px]">
+            <p className="mt-4 sm:mt-5 mb-0 text-[15.5px] sm:text-[17.5px] leading-[1.58] sm:leading-[1.6] text-[#1E3A8A] max-w-[540px]">
               Engage customers with interactive experiences, collect consented participant details, distribute rewards, and launch across QR codes, links, and authorized websites — all in one workspace.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5 w-full sm:w-auto">
+            <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-3.5 w-full sm:w-auto">
               {/* Signature pill-in-ring primary CTA recovered from original hero */}
               <a
                 href="#pricing"
@@ -337,10 +405,10 @@ const Header = () => {
           {/* Right Signature Showcase Stage — Royal-Blue Arch + Phone + Non-Obstructing Floating Cards */}
           <div className="relative z-10 flex flex-col items-center justify-end w-full pt-4 lg:pt-2">
             {/* Desktop/Tablet Orbiting Satellite Cards — Positioned strictly OUTSIDE phone screen */}
-            <div className="relative w-full max-w-[580px] flex justify-center">
+            <div className="relative w-full max-w-[620px] flex justify-center">
               {/* Left Top Floating Card: Reward Unlocked */}
               <div
-                className="gf-sat-a hidden sm:flex items-center gap-2.5 absolute -left-3 md:-left-6 lg:-left-12 xl:-left-16 top-[56px] z-20 bg-white rounded-2xl px-3.5 py-2.5 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.18)] border border-[#BFDBFE]/80"
+                className="gf-sat-a hidden sm:flex items-center gap-2.5 absolute -left-1 md:left-0 lg:-left-10 xl:-left-14 top-[54px] z-20 bg-white rounded-2xl px-3.5 py-2.5 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.18)] border border-[#BFDBFE]/80"
               >
                 <div className="w-9 h-9 rounded-xl bg-[#2563EB] text-white flex items-center justify-center shrink-0">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" aria-hidden="true">
@@ -356,8 +424,10 @@ const Header = () => {
 
               {/* Left Bottom Floating Card: Scratch Card Mini Mechanic (Gamiflow Blue System) */}
               <a
-                href="#game-preview"
-                className="gf-sat-c hidden sm:flex items-center gap-2.5 absolute -left-2 md:-left-5 lg:-left-12 xl:-left-14 bottom-[36px] z-20 bg-white rounded-2xl p-2.5 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.18)] border border-[#BFDBFE]/80 no-underline transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+                href="#play-scratch-card"
+                onClick={(e) => launchHeroDemo(e, 'scratch-card')}
+                aria-label="Play interactive Scratch Card demo"
+                className="gf-sat-c hidden sm:flex items-center gap-2.5 absolute -left-1 md:left-1 lg:-left-10 xl:-left-12 bottom-[36px] z-20 bg-white rounded-2xl p-2.5 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.18)] border border-[#BFDBFE]/80 no-underline transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
               >
                 <div className="w-11 h-9 rounded-lg bg-gradient-to-br from-[#1D4ED8] to-[#3B82F6] relative overflow-hidden flex items-center justify-center shrink-0">
                   <div className="absolute right-0 top-0 bottom-0 w-5 bg-gradient-to-br from-[#CBD5E1] to-[#E2E8F0] skew-x-[-10deg] translate-x-1 border-l border-white" />
@@ -371,7 +441,7 @@ const Header = () => {
 
               {/* Right Top Floating Card: Scan & Play QR */}
               <div
-                className="gf-sat-b hidden sm:flex flex-col items-center gap-1.5 absolute right-0 lg:-right-2 top-[92px] z-20 bg-white rounded-2xl p-3 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.18)] border border-[#BFDBFE]/80"
+                className="gf-sat-b hidden sm:flex flex-col items-center gap-1.5 absolute right-1 md:right-2 lg:-right-2 top-[88px] z-20 bg-white rounded-2xl p-3 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.18)] border border-[#BFDBFE]/80"
               >
                 <div className="w-12 h-12 rounded-xl bg-[#EFF6FF] flex items-center justify-center">
                   <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="1.9" aria-hidden="true">
@@ -388,8 +458,10 @@ const Header = () => {
 
               {/* Right Bottom Floating Card: Tap Reaction Target Badge */}
               <a
-                href="#game-preview"
-                className="gf-sat-a hidden sm:flex items-center gap-2.5 absolute right-1 lg:-right-5 bottom-[54px] z-20 bg-white rounded-2xl px-3 py-2.5 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.18)] border border-[#BFDBFE]/80 no-underline transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+                href="#play-tap-reaction"
+                onClick={(e) => launchHeroDemo(e, 'tap-reaction')}
+                aria-label="Play interactive Tap Reaction demo"
+                className="gf-sat-a hidden sm:flex items-center gap-2.5 absolute right-1 md:right-1 lg:-right-4 bottom-[50px] z-20 bg-white rounded-2xl px-3 py-2.5 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.18)] border border-[#BFDBFE]/80 no-underline transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
               >
                 <div className="w-9 h-9 rounded-full bg-[#EFF6FF] border border-[#93C5FD] flex items-center justify-center shrink-0">
                   <div className="w-5 h-5 rounded-full bg-[#2563EB] flex items-center justify-center">
@@ -406,11 +478,12 @@ const Header = () => {
               <motion.div
                 initial={false}
                 animate={{ y: 0, opacity: 1 }}
-                className="relative w-full max-w-[356px] sm:max-w-[388px] rounded-t-[36px] bg-gradient-to-b from-[#2563EB] to-[#1D4ED8] pt-8 px-6 sm:px-7 pb-0 flex flex-col items-center shadow-[0_-12px_40px_-18px_rgba(37,99,235,0.45)]"
+                className="relative w-full max-w-[356px] sm:max-w-[388px] rounded-t-[36px] bg-gradient-to-b from-[#2563EB] to-[#1D4ED8] pt-7 sm:pt-8 px-6 sm:px-7 pb-0 flex flex-col items-center shadow-[0_-12px_40px_-18px_rgba(37,99,235,0.45)]"
               >
                 {/* Live preview indicator neatly above the phone bezel (never overlaps notch!) */}
                 <a
-                  href="#game-preview"
+                  href="#play-spin-wheel"
+                  onClick={(e) => launchHeroDemo(e, 'spin-wheel')}
                   className="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[12px] font-bold text-[#1D4ED8] shadow-sm no-underline hover:bg-[#EFF6FF] transition-colors"
                 >
                   <span className="w-2 h-2 rounded-full bg-[#16A34A]" aria-hidden="true" />
@@ -419,12 +492,13 @@ const Header = () => {
 
                 {/* Smartphone Frame — 100% Unobstructed Screen */}
                 <a
-                  href="#game-preview"
+                  href="#play-spin-wheel"
+                  onClick={(e) => launchHeroDemo(e, 'spin-wheel')}
                   onMouseEnter={() => setWheelBoost(true)}
                   onMouseLeave={() => setWheelBoost(false)}
                   onFocus={() => setWheelBoost(true)}
                   onBlur={() => setWheelBoost(false)}
-                  aria-label="Explore interactive Spin Wheel demo below"
+                  aria-label="Open interactive Spin Wheel demo preview"
                   className="group block w-full max-w-[286px] rounded-t-[36px] bg-[#0F172A] pt-3 px-3 pb-0 border-x-[3px] border-t-[3px] border-[#334155] shadow-[0_24px_60px_rgba(15,23,42,0.38)] no-underline"
                 >
                   {/* Speaker notch */}

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 const Badge = ({ children }: { children: React.ReactNode }) => (
   <span className="bg-[#EFF6FF] text-[#1D4ED8] text-[11px] font-semibold px-2 py-0.5 rounded-full border border-[#BFDBFE]/60">
@@ -22,10 +22,18 @@ const FilterPill = ({ children, active = false }: { children: React.ReactNode; a
   </span>
 );
 
-const CardFooter = ({ title, description }: { title: string; description: string }) => (
+const CardFooter = ({
+  title,
+  description,
+  prefersReducedMotion,
+}: {
+  title: string;
+  description: string;
+  prefersReducedMotion: boolean | null;
+}) => (
   <div className="pt-4 mt-auto">
     <h3
-      className="text-[#0F172A] text-[19px] font-normal mb-1.5"
+      className="text-[#0F172A] text-[19px] font-bold tracking-[-0.015em] mb-1.5"
       style={{ fontFamily: "var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif" }}
     >
       {title}
@@ -33,8 +41,12 @@ const CardFooter = ({ title, description }: { title: string; description: string
     <p className="text-[#475569] text-[14.5px] font-normal mb-3 leading-snug">{description}</p>
     <button
       type="button"
-      onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
-      className="text-[#1D4ED8] text-[13.5px] font-semibold flex items-center gap-1.5 group hover:text-[#1D4ED8] cursor-pointer bg-transparent border-0 p-0"
+      onClick={() =>
+        document.getElementById('how-it-works')?.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        })
+      }
+      className="text-[#1D4ED8] text-[13.5px] font-semibold flex items-center gap-1.5 group hover:text-[#1E40AF] cursor-pointer bg-transparent border-0 p-0"
     >
       Learn More
       <svg
@@ -42,7 +54,8 @@ const CardFooter = ({ title, description }: { title: string; description: string
         height="18"
         viewBox="0 0 20 20"
         fill="none"
-        className="transition-transform group-hover:translate-x-0.5"
+        aria-hidden="true"
+        className="transition-transform motion-reduce:transition-none group-hover:translate-x-0.5"
       >
         <path
           d="M12.9648 9.2832L15.8338 12.1522L12.9648 15.0213"
@@ -64,13 +77,14 @@ const CardFooter = ({ title, description }: { title: string; description: string
 );
 
 const BentoFeaturesSection = () => {
+  const prefersReducedMotion = useReducedMotion();
   const donutRadius = 65;
   const donutCircumference = 2 * Math.PI * donutRadius;
 
   return (
     <section
       id="bento-features"
-      className="w-full bg-[#ddebfb] pt-[80px] pb-[120px] px-6 md:px-[48px] "
+      className="w-full bg-[#ddebfb] pt-10 md:pt-12 pb-20 md:pb-24 px-6 md:px-[48px]"
     >
       <div className="max-w-[1248px] mx-auto">
         {/* Section Header */}
@@ -92,10 +106,14 @@ const BentoFeaturesSection = () => {
 
           <motion.button
             type="button"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => document.getElementById('game-preview')?.scrollIntoView({ behavior: 'smooth' })}
-            className="md:self-end bg-[#2563EB] text-white pl-7 pr-2 py-2 rounded-[14px] text-[15px] font-semibold flex items-center gap-5 shadow-lg active:shadow-inner group cursor-pointer border-0"
+            whileHover={prefersReducedMotion ? undefined : { scale: 1.02 }}
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+            onClick={() =>
+              document.getElementById('game-preview')?.scrollIntoView({
+                behavior: prefersReducedMotion ? 'auto' : 'smooth',
+              })
+            }
+            className="md:self-end bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors text-white pl-7 pr-2 py-2 rounded-[14px] text-[15px] font-semibold flex items-center gap-5 shadow-lg active:shadow-inner group cursor-pointer border-0"
           >
             See it in action
             <span className="bg-white rounded-[10px] w-10 h-10 flex items-center justify-center transition-transform group-hover:translate-x-0.5">
@@ -160,10 +178,10 @@ const BentoFeaturesSection = () => {
                   strokeWidth="2"
                   pathLength={100}
                   strokeDasharray="100"
-                  initial={{ strokeDashoffset: 100, opacity: 0 }}
-                  whileInView={{ strokeDashoffset: 0, opacity: 0.7 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 2, ease: 'easeInOut' }}
+                  initial={prefersReducedMotion ? false : { strokeDashoffset: 30, opacity: 0.55 }}
+                  whileInView={{ strokeDashoffset: 0, opacity: 0.78 }}
+                  viewport={{ once: true, amount: 'some' }}
+                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                 />
 
                 <motion.path
@@ -173,10 +191,10 @@ const BentoFeaturesSection = () => {
                   strokeWidth="2.8"
                   pathLength={100}
                   strokeDasharray="100"
-                  initial={{ strokeDashoffset: 100 }}
-                  whileInView={{ strokeDashoffset: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 2.2, ease: 'easeInOut' }}
+                  initial={prefersReducedMotion ? false : { strokeDashoffset: 35, opacity: 0.75 }}
+                  whileInView={{ strokeDashoffset: 0, opacity: 1 }}
+                  viewport={{ once: true, amount: 'some' }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 />
 
                 {[
@@ -194,10 +212,10 @@ const BentoFeaturesSection = () => {
                     fill="#2563EB"
                     stroke="#FFFFFF"
                     strokeWidth="2"
-                    initial={{ scale: 0 }}
-                    whileInView={{ scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: 1.2 + i * 0.1 }}
+                    initial={prefersReducedMotion ? false : { scale: 0.6, opacity: 0.5 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    viewport={{ once: true, amount: 'some' }}
+                    transition={{ duration: 0.3, delay: 0.25 + i * 0.05 }}
                   />
                 ))}
 
@@ -212,6 +230,7 @@ const BentoFeaturesSection = () => {
             </div>
 
             <CardFooter
+              prefersReducedMotion={prefersReducedMotion}
               title="Website Embeds & Analytics"
               description="Embed experiences on approved websites and track participation, completions, and reward activity by location or channel — daily or real-time by plan, with CSV export. (Illustrative chart.)"
             />
@@ -232,10 +251,10 @@ const BentoFeaturesSection = () => {
                 </div>
                 <div className="w-9 h-5 bg-[#2563EB] rounded-full p-0.5 flex items-center justify-end">
                   <motion.div
-                    initial={{ x: -16 }}
+                    initial={prefersReducedMotion ? false : { x: -12 }}
                     whileInView={{ x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8, delay: 0.2, ease: 'backOut' }}
+                    viewport={{ once: true, amount: 'some' }}
+                    transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
                     className="w-4 h-4 bg-white rounded-full shadow"
                   />
                 </div>
@@ -269,6 +288,7 @@ const BentoFeaturesSection = () => {
             </div>
 
             <CardFooter
+              prefersReducedMotion={prefersReducedMotion}
               title="Activations, QR & Touchpoints"
               description="Reuse saved games, themes, and forms across physical and digital channels. Permanent QR codes and links keep working when you swap the live experience."
             />
@@ -298,10 +318,14 @@ const BentoFeaturesSection = () => {
                       stroke="#2563EB"
                       strokeWidth="20"
                       strokeDasharray={donutCircumference}
-                      initial={{ strokeDashoffset: donutCircumference }}
+                      initial={
+                        prefersReducedMotion
+                          ? false
+                          : { strokeDashoffset: donutCircumference * (1 - 0.18) }
+                      }
                       whileInView={{ strokeDashoffset: donutCircumference * (1 - 0.4) }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1.4, ease: 'easeOut' }}
+                      viewport={{ once: true, amount: 'some' }}
+                      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                     />
                     <motion.circle
                       cx="90"
@@ -312,10 +336,10 @@ const BentoFeaturesSection = () => {
                       strokeWidth="20"
                       strokeDasharray={donutCircumference}
                       strokeDashoffset={-donutCircumference * 0.4}
-                      initial={{ opacity: 0 }}
+                      initial={prefersReducedMotion ? false : { opacity: 0.45 }}
                       whileInView={{ opacity: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.8, delay: 0.3 }}
+                      viewport={{ once: true, amount: 'some' }}
+                      transition={{ duration: 0.45, delay: 0.15 }}
                     />
                     <motion.circle
                       cx="90"
@@ -326,10 +350,10 @@ const BentoFeaturesSection = () => {
                       strokeWidth="20"
                       strokeDasharray={donutCircumference}
                       strokeDashoffset={-donutCircumference * 0.75}
-                      initial={{ opacity: 0 }}
+                      initial={prefersReducedMotion ? false : { opacity: 0.45 }}
                       whileInView={{ opacity: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.8, delay: 0.5 }}
+                      viewport={{ once: true, amount: 'some' }}
+                      transition={{ duration: 0.45, delay: 0.25 }}
                     />
                   </svg>
                   <div className="absolute text-center">
@@ -361,6 +385,7 @@ const BentoFeaturesSection = () => {
               </div>
 
               <CardFooter
+                prefersReducedMotion={prefersReducedMotion}
                 title="Reusable Rewards & Local Supply"
                 description="Define rewards once and manage shared or activation-specific supply. Offer Gamiflow-managed vouchers or import external coupon codes you already use — reviewed before adding codes to inventory."
               />
@@ -394,10 +419,10 @@ const BentoFeaturesSection = () => {
                     <span className="font-mono font-bold text-[#0F172A]">SAMPLE-CODE</span>
                     <span className="flex items-center gap-1.5 font-semibold text-[#1D4ED8]">
                       <motion.span
-                        initial={{ scale: 0 }}
+                        initial={prefersReducedMotion ? false : { scale: 0.5 }}
                         whileInView={{ scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.3, delay: 0.5 }}
+                        viewport={{ once: true, amount: 'some' }}
+                        transition={{ duration: 0.25, delay: 0.2 }}
                         className="w-2 h-2 rounded-full bg-[#2563EB]"
                       />
                       Ready
@@ -417,6 +442,7 @@ const BentoFeaturesSection = () => {
               </div>
 
               <CardFooter
+                prefersReducedMotion={prefersReducedMotion}
                 title="Staff-Verified Redemption"
                 description="Verify and redeem Gamiflow-managed vouchers in person with activation checks and status tracking. External imported coupons are redeemed in your own POS or checkout system."
               />

@@ -54,16 +54,38 @@ const FLOATING_TILES = [
 ] as const;
 
 const Footer = () => {
+  const footerRef = useRef<HTMLElement>(null);
   const eyesRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const [isFooterNearView, setIsFooterNearView] = useState(false);
   const [pupilOffset, setPupilOffset] = useState({
     left: { x: 0, y: 0 },
     right: { x: 0, y: 0 },
   });
 
+  // Suspend global pointer tracking whenever the footer is offscreen
   useEffect(() => {
-    if (prefersReducedMotion) {
-      setPupilOffset({ left: { x: 0, y: 0 }, right: { x: 0, y: 0 } });
+    const footerEl = footerRef.current;
+    if (!footerEl || typeof IntersectionObserver === 'undefined') {
+      setIsFooterNearView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        setIsFooterNearView(Boolean(entry?.isIntersecting));
+      },
+      { rootMargin: '180px 0px' }
+    );
+    observer.observe(footerEl);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion || !isFooterNearView) {
+      if (prefersReducedMotion) {
+        setPupilOffset({ left: { x: 0, y: 0 }, right: { x: 0, y: 0 } });
+      }
       return;
     }
 
@@ -106,10 +128,10 @@ const Footer = () => {
       window.removeEventListener('pointermove', handlePointerMove);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, isFooterNearView]);
 
   return (
-    <footer id="contact" className="w-full bg-[#1B1B1B] text-[#EFF6FF] relative overflow-hidden">
+    <footer ref={footerRef} id="contact" className="w-full bg-[#1B1B1B] text-[#EFF6FF] relative overflow-hidden">
       {/* Centered Charcoal CTA Header + Margin Floating Game Elements */}
       <div className="gf-container relative z-10 pt-16 pb-10 sm:pt-24 sm:pb-14 flex flex-col items-center text-center">
         {FLOATING_TILES.map((tile, idx) => (
@@ -118,7 +140,7 @@ const Footer = () => {
             aria-hidden="true"
             initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.5, delay: 0.12 + idx * 0.06 }}
             className={`hidden lg:flex items-center justify-center w-14 h-14 rounded-[18px] bg-[#EFF6FF] shadow-[0_12px_28px_rgba(0,0,0,0.28)] absolute ${tile.pos}`}
           >
@@ -129,7 +151,7 @@ const Footer = () => {
         <motion.h2
           initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="m-0 font-bold text-white tracking-[-0.02em] leading-[1.08] text-[clamp(32px,4.8vw,60px)] max-w-[780px]"
         >
@@ -139,7 +161,7 @@ const Footer = () => {
         <motion.p
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.5, delay: 0.15 }}
           className="mt-5 mb-0 text-[15.5px] sm:text-[18px] leading-[1.6] text-[#EFF6FF]/90 max-w-[580px]"
         >
@@ -151,7 +173,7 @@ const Footer = () => {
           href="#pricing"
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.5, delay: 0.25 }}
           className="group mt-8 inline-flex items-center gap-2 p-1.5 rounded-full border-[1.5px] border-white hover:border-[#DBEAFE] no-underline transition-colors"
         >
@@ -176,7 +198,7 @@ const Footer = () => {
           data-testid="footer-blue-curve"
           initial={prefersReducedMotion ? false : { y: 120, opacity: 0.85 }}
           whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[185%] sm:w-[145%] lg:w-[126%] min-w-[640px] h-[165%] sm:h-[215%] lg:h-[235%] rounded-[50%] bg-[#2563EB]"
         />
@@ -252,12 +274,6 @@ const Footer = () => {
                   </a>
                 </li>
                 <li>
-                  <a href="#use-cases" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
-                    <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
-                    <span>Use Cases</span>
-                  </a>
-                </li>
-                <li>
                   <a href="#pricing" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
                     <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
                     <span>Pricing</span>
@@ -327,7 +343,7 @@ const Footer = () => {
             </div>
           </div>
 
-          <div className="w-full max-w-[1120px] mt-8 pt-5 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-[13px] text-[#DBEAFE]/85">
+          <div className="w-full max-w-[1120px] mt-8 pt-5 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-2 text-[13px] text-white/95">
             <p className="m-0">© {new Date().getFullYear()} Gamiflow. All rights reserved.</p>
           </div>
         </div>
