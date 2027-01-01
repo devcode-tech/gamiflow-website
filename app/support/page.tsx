@@ -102,6 +102,43 @@ export default function SupportPage() {
           . Use a plan’s inquiry link to open an email draft with the plan and selected billing interval, or email support directly for general questions about plan availability and workspace access.
         </p>
       </section>
+
+      <section className="space-y-4">
+        <div className="space-y-1.5">
+          <h2 className="text-xl font-bold text-[#0F172A] m-0">Meet the founders</h2>
+          <p className="m-0 text-[15px] leading-relaxed text-[#334155]">
+            Gamiflow is an independently built customer engagement platform founded by Vimal and Prem.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-5 py-4 flex items-center gap-3.5">
+            <span
+              aria-hidden="true"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-sm font-bold text-[#1D4ED8]"
+            >
+              V
+            </span>
+            <div>
+              <p className="m-0 text-[15px] font-bold text-[#0F172A] leading-snug">Vimal</p>
+              <p className="m-0 text-[13px] text-[#475569] leading-snug">Co-founder</p>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-5 py-4 flex items-center gap-3.5">
+            <span
+              aria-hidden="true"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-sm font-bold text-[#1D4ED8]"
+            >
+              P
+            </span>
+            <div>
+              <p className="m-0 text-[15px] font-bold text-[#0F172A] leading-snug">Prem</p>
+              <p className="m-0 text-[13px] text-[#475569] leading-snug">Co-founder</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </LegalPageShell>
   );
 }
