@@ -168,13 +168,9 @@ const Footer = () => {
           Ready to make engagement more interesting? Give people something to play and explore Gamiflow’s plans for your first experience.
         </motion.p>
 
-        {/* Original Signature White Pill-in-Ring Pricing CTA */}
-        <motion.a
+        {/* Original Signature White Pill-in-Ring Pricing CTA — immediately visible with no delayed entrance */}
+        <a
           href="#pricing"
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 'some' }}
-          transition={{ duration: 0.5, delay: 0.25 }}
           className="group mt-8 inline-flex items-center gap-2 p-1.5 rounded-full border-[1.5px] border-white hover:border-[#DBEAFE] no-underline transition-colors"
         >
           <span className="px-7 min-h-[48px] rounded-full bg-white group-hover:bg-[#EFF6FF] text-[#1D4ED8] text-[17px] sm:text-[19px] font-bold flex items-center justify-center transition-colors">
@@ -188,7 +184,7 @@ const Footer = () => {
               <path d="M1.8 1.8L11.8 9.5L1.8 17.2" stroke="#1D4ED8" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </span>
-        </motion.a>
+        </a>
       </div>
 
       {/* Signature Large Animated Royal-Blue Curved Ellipse + Symmetrical Centered Eyes */}

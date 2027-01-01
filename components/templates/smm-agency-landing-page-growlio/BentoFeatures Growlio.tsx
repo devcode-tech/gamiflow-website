@@ -200,9 +200,9 @@ const BentoFeaturesSection = () => {
                 {[
                   { cx: 120, cy: 105 },
                   { cx: 260, cy: 75 },
-                  { cx: 360, cy: 48 },
+                  { cx: 360, cy: 66.3 },
                   { cx: 420, cy: 90 },
-                  { cx: 520, cy: 62 }
+                  { cx: 520, cy: 78.8 }
                 ].map((pt, i) => (
                   <motion.circle
                     key={i}

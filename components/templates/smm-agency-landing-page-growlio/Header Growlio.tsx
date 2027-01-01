@@ -427,7 +427,7 @@ const Header = () => {
                 href="#play-scratch-card"
                 onClick={(e) => launchHeroDemo(e, 'scratch-card')}
                 aria-label="Play interactive Scratch Card demo"
-                className="gf-sat-c hidden sm:flex items-center gap-2.5 absolute -left-1 md:left-1 lg:-left-10 xl:-left-12 bottom-[36px] z-20 bg-white rounded-2xl p-2.5 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.18)] border border-[#BFDBFE]/80 no-underline transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+                className="gf-sat-c hidden sm:flex items-center gap-2.5 absolute -left-1 md:left-3 lg:-left-10 xl:-left-12 bottom-[36px] z-20 bg-white rounded-2xl p-2.5 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.18)] border border-[#BFDBFE]/80 no-underline transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
               >
                 <div className="w-11 h-9 rounded-lg bg-gradient-to-br from-[#1D4ED8] to-[#3B82F6] relative overflow-hidden flex items-center justify-center shrink-0">
                   <div className="absolute right-0 top-0 bottom-0 w-5 bg-gradient-to-br from-[#CBD5E1] to-[#E2E8F0] skew-x-[-10deg] translate-x-1 border-l border-white" />

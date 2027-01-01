@@ -52,12 +52,12 @@ const nextConfig = {
     return [
       { source: '/index.html', destination: '/', permanent: true },
       { source: '/pricing.html', destination: '/#pricing', permanent: true },
-      { source: '/channel.html', destination: '/#how-it-works', permanent: true },
+      { source: '/channel.html', destination: '/#how-it-works', permanent: false },
       { source: '/conversion.html', destination: '/#how-it-works', permanent: true },
       { source: '/distribution.html', destination: '/#bento-features', permanent: true },
       { source: '/resources.html', destination: '/#faq', permanent: true },
       { source: '/platform/:slug.html', destination: '/#bento-features', permanent: true },
-      { source: '/use-cases/:slug.html', destination: '/#how-it-works', permanent: true },
+      { source: '/use-cases/:slug.html', destination: '/#how-it-works', permanent: false },
     ];
   },
 };

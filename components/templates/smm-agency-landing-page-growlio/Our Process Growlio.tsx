@@ -423,71 +423,78 @@ const Process = () => {
           </p>
         </div>
 
-        {/* Distinctive 5-Stage Visual Merchant Journey (Inside How It Works per W14 scope) */}
+        {/* Distinctive 5-Stage Visual Merchant Journey (unnumbered to stay distinct from the 6-step Experience Builder) */}
         <div
           aria-label="End-to-end merchant journey"
           data-testid="merchant-journey-rail"
-          className="relative mb-8 md:mb-10 rounded-[22px] bg-[#1D4ED8]/80 border border-white/20 p-4 sm:p-5 lg:p-6"
+          className="mb-8 md:mb-10 rounded-[22px] bg-[#1D4ED8]/80 border border-white/20 p-3.5 sm:p-5 lg:p-6"
         >
-          <div className="hidden lg:block absolute top-[46px] left-[10%] right-[10%] h-[2px] bg-white/20 rounded-full overflow-hidden" aria-hidden="true">
-            <div
-              className="h-full bg-white origin-left transition-transform duration-300 ease-out motion-reduce:transition-none"
-              style={{ transform: `scaleX(${journeyProgress})` }}
-            />
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3 px-0.5">
+            <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#DBEAFE]">
+              Campaign Journey Overview
+            </span>
+            <span className="text-[11.5px] font-medium text-white/90">
+              How participants move from scan to reporting
+            </span>
           </div>
 
-          <ol className="list-none m-0 p-0 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3 relative z-10">
-            {MERCHANT_JOURNEY_STAGES.map((stage, idx) => {
-              const isSelected = stage.id === activeJourneyId;
-              const isPassed = idx < activeJourneyIdx;
-              return (
-                <li key={stage.id} className={idx === 4 ? 'col-span-2 sm:col-span-1' : ''}>
-                  <button
-                    type="button"
-                    aria-pressed={isSelected}
-                    data-testid={`journey-stage-${stage.id}`}
-                    onClick={() => handleSelectJourney(stage)}
-                    className={`w-full h-full text-left lg:text-center flex lg:flex-col items-center gap-3 lg:gap-2 rounded-2xl px-3.5 py-3 border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1D4ED8] ${
-                      isSelected
-                        ? 'bg-white text-[#1D4ED8] border-white shadow-[0_10px_24px_-8px_rgba(15,23,42,0.3)]'
-                        : isPassed
-                          ? 'bg-[#1E40AF]/80 text-white border-white/30 hover:bg-[#1E40AF]'
-                          : 'bg-[#1E3A8A]/45 text-white border-white/20 hover:bg-[#1E40AF]/75'
-                    }`}
-                  >
-                    <span
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+          <div className="relative">
+            <div
+              className="hidden lg:block absolute top-[32px] left-[10%] right-[10%] h-[2px] bg-white/20 rounded-full overflow-hidden"
+              aria-hidden="true"
+            >
+              <div
+                className="h-full bg-white origin-left transition-transform duration-300 ease-out motion-reduce:transition-none"
+                style={{ transform: `scaleX(${journeyProgress})` }}
+              />
+            </div>
+
+            <ol className="list-none m-0 p-0 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-3 relative z-10">
+              {MERCHANT_JOURNEY_STAGES.map((stage, idx) => {
+                const isSelected = stage.id === activeJourneyId;
+                const isPassed = idx < activeJourneyIdx;
+                return (
+                  <li key={stage.id}>
+                    <button
+                      type="button"
+                      aria-pressed={isSelected}
+                      data-testid={`journey-stage-${stage.id}`}
+                      onClick={() => handleSelectJourney(stage)}
+                      className={`w-full h-full text-left lg:text-center flex lg:flex-col items-center gap-3 lg:gap-2 rounded-xl sm:rounded-2xl px-3.5 py-2.5 sm:py-3 border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1D4ED8] ${
                         isSelected
-                          ? 'bg-[#EFF6FF] text-[#1D4ED8]'
-                          : 'bg-white/15 text-white'
+                          ? 'bg-white text-[#1D4ED8] border-white shadow-[0_10px_24px_-8px_rgba(15,23,42,0.3)]'
+                          : isPassed
+                            ? 'bg-[#1E40AF]/80 text-white border-white/30 hover:bg-[#1E40AF]'
+                            : 'bg-[#1E3A8A]/45 text-white border-white/20 hover:bg-[#1E40AF]/75'
                       }`}
                     >
-                      {stage.icon}
-                    </span>
-                    <span className="min-w-0 flex flex-col lg:items-center">
                       <span
-                        className={`text-[10px] font-bold uppercase tracking-[0.08em] ${
-                          isSelected ? 'text-[#2563EB]' : 'text-[#BFDBFE]'
+                        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                          isSelected
+                            ? 'bg-[#EFF6FF] text-[#1D4ED8]'
+                            : 'bg-white/15 text-white'
                         }`}
                       >
-                        Stage {stage.num}
+                        {stage.icon}
                       </span>
-                      <span className="text-[13.5px] sm:text-[14px] font-bold leading-tight">
-                        {stage.label}
+                      <span className="min-w-0 flex flex-col lg:items-center">
+                        <span className="text-[13.5px] sm:text-[14px] font-bold leading-tight">
+                          {stage.label}
+                        </span>
+                        <span
+                          className={`text-[11.5px] leading-snug mt-0.5 ${
+                            isSelected ? 'text-[#475569]' : 'text-[#DBEAFE]/90'
+                          }`}
+                        >
+                          {stage.detail}
+                        </span>
                       </span>
-                      <span
-                        className={`text-[11.5px] leading-snug mt-0.5 ${
-                          isSelected ? 'text-[#475569]' : 'text-[#DBEAFE]/90'
-                        }`}
-                      >
-                        {stage.detail}
-                      </span>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
         </div>
 
         {/* Fluid Interactive 2-Column Layout */}
