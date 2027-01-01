@@ -53,11 +53,11 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     tag: 'Experience Builder · Six-Step Workflow',
     screenshotSrc: '/walkthrough/experience-builder.webp',
     screenshotAlt:
-      'Gamiflow Experience Builder configuring Beat the Morning Rush (Live v1) with the six-step header, Built-in Catalog and My Games picker, and live espresso-themed Tap Reaction preview',
+      'Gamiflow Experience Builder configuring Summer Fruit Slice with the six-step header, full 38-game Built-in Catalog picker, and live Slice It preview for Downtown Roastery Flagship',
     screenshotCaption:
-      'Sample workspace: Six-step Experience Builder configuring Beat the Morning Rush (synthetic QA data).',
+      'Sample workspace: Six-step Experience Builder configuring Summer Fruit Slice (Slice It) across the 38-format catalog (synthetic QA data).',
     imageWidth: 1440,
-    imageHeight: 900,
+    imageHeight: 828,
   },
   {
     id: 'studio',
@@ -69,11 +69,11 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     tag: 'Game Studio · Sample Workspace',
     screenshotSrc: '/walkthrough/game-studio.webp',
     screenshotAlt:
-      'Gamiflow Game Studio displaying the saved Morning Rush — Espresso Tap game in a clean saved state with warm café styling, 0 MB built-in theme packs, visual fidelity profile, and gameplay duration controls',
+      'Gamiflow Game Studio displaying Solstice Morning Dash (Lane Dash) with sunset palm-tree road artwork, car and coin sprites, Smooth Motion visual fidelity profile, and gameplay controls',
     screenshotCaption:
-      'Sample workspace: Saved Game Studio configuration for Morning Rush — Espresso Tap (synthetic QA data).',
+      'Sample workspace: Saved Game Studio configuration for Solstice Morning Dash using Lane Dash (synthetic QA data).',
     imageWidth: 1440,
-    imageHeight: 900,
+    imageHeight: 828,
   },
   {
     id: 'player',
@@ -85,11 +85,11 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     tag: 'Participant Player · Mobile View',
     screenshotSrc: '/walkthrough/participant-mobile.webp',
     screenshotAlt:
-      'Live mobile browser gameplay for Pastry & Pour Match on Roast & Bloom Café showing the countdown timer, live score, turn indicator, and interactive pattern pads',
+      'Live mobile browser gameplay for Summer Fruit Slice (Slice It) at Downtown Roastery Flagship showing the wood cutting-board stage, fruit and bomb targets, slice counter, and Start Slice It button',
     screenshotCaption:
-      'Sample workspace: Published mobile gameplay for Pastry & Pour Match via counter QR (synthetic QA data).',
+      'Sample workspace: Published mobile gameplay for Summer Fruit Slice (Slice It) launched via counter QR (synthetic QA data).',
     imageWidth: 540,
-    imageHeight: 1168,
+    imageHeight: 1169,
     isMobileFrame: true,
   },
   {
