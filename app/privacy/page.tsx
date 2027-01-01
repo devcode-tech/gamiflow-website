@@ -33,6 +33,9 @@ export default function PrivacyPage() {
         <p className="m-0">
           <strong>Website hosting and pricing:</strong> The website serves its fonts and artwork. The hosting service receives request details such as your IP address and browser user agent when serving pages or assets. Published pricing is read by the website server from private storage and included in the page sent to your browser.
         </p>
+        <p className="m-0">
+          <strong>Website analytics and performance:</strong> In production on <code>gamiflow.com</code>, this website uses Vercel Web Analytics and Vercel Speed Insights to collect aggregate page-view counts and Web Vitals performance metrics (such as load speed and layout stability). These tools do not set advertising cookies, run session replay, collect form inputs, or track visitors across other websites. Custom events are not collected, and isolated demo iframes enforce <code>connect-src &apos;none&apos;</code> so no analytics beacons are sent from inside demo gameplay. Local development and Preview deployments do not load these analytics scripts.
+        </p>
       </section>
 
       <section className="space-y-3">

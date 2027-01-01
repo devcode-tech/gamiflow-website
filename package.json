@@ -9,7 +9,9 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "@vercel/blob": "3.0.0",
+    "@vercel/speed-insights": "^2.1.1",
     "clsx": "^2.1.1",
     "framer-motion": "^11.11.13",
     "lucide-react": "^0.454.0",
