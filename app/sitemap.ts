@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { SOLUTIONS } from '@/lib/solutions';
 
 const SITE_URL = 'https://gamiflow.com';
 
@@ -9,6 +10,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 1,
     },
+    ...SOLUTIONS.map((solution) => ({
+      url: `${SITE_URL}/solutions/${solution.slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
     {
       url: `${SITE_URL}/support`,
       changeFrequency: 'weekly',

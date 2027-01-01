@@ -226,13 +226,13 @@ const Footer = () => {
             ))}
           </div>
 
-          {/* Balanced 4-Column Desktop Navigation (R1 Brand Column + 3 Real Link Columns) */}
+          {/* Balanced 5-Column Desktop Navigation (Brand + Product + Solutions + Legal + Account & Support) */}
           <div
             data-testid="footer-nav-grid"
-            className="w-full max-w-[1120px] pt-9 border-t border-white/20 grid grid-cols-2 lg:grid-cols-[1.45fr_1fr_1fr_1fr] gap-x-6 gap-y-7 sm:gap-8 text-left"
+            className="w-full max-w-[1160px] pt-9 border-t border-white/20 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.35fr_1fr_1fr_0.9fr_1.05fr] gap-x-6 gap-y-7 sm:gap-8 text-left"
           >
-            {/* Brand Column (restored from R1) */}
-            <div className="col-span-2 lg:col-span-1 flex flex-col items-start">
+            {/* Brand Column */}
+            <div className="col-span-2 md:col-span-3 lg:col-span-1 flex flex-col items-start">
               <a
                 href="#"
                 aria-label="Gamiflow — back to top"
@@ -240,7 +240,7 @@ const Footer = () => {
               >
                 <GamiflowLogo variant="horizontal-light" className="h-[22px] w-auto" />
               </a>
-              <p className="m-0 text-[14px] leading-[1.6] text-[#EFF6FF]/90 max-w-[280px]">
+              <p className="m-0 text-[14px] leading-[1.6] text-[#EFF6FF]/90 max-w-[260px]">
                 Playable mini-games and instant rewards built for businesses, venues, and agencies.
               </p>
             </div>
@@ -278,6 +278,45 @@ const Footer = () => {
               </ul>
             </div>
 
+            {/* Solutions */}
+            <div className="flex flex-col items-start">
+              <h3 className="m-0 mb-2.5 text-[12.5px] font-bold uppercase tracking-[0.06em] text-white">
+                Solutions
+              </h3>
+              <ul className="list-none m-0 p-0 flex flex-col gap-1 items-start">
+                <li>
+                  <a href="/solutions/retail" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                    <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
+                    <span>Retail &amp; Stores</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/solutions/restaurants-cafes" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                    <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
+                    <span>Restaurants &amp; Cafés</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/solutions/ecommerce" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                    <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
+                    <span>E-commerce</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/solutions/agencies" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                    <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
+                    <span>Marketing Agencies</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/solutions/events" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                    <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
+                    <span>Events &amp; Exhibitions</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
             {/* Legal */}
             <div className="flex flex-col items-start">
               <h3 className="m-0 mb-2.5 text-[12.5px] font-bold uppercase tracking-[0.06em] text-white">
@@ -306,11 +345,11 @@ const Footer = () => {
             </div>
 
             {/* Account & Support */}
-            <div className="col-span-2 lg:col-span-1 flex flex-col items-start pt-3 border-t border-white/15 lg:pt-0 lg:border-t-0">
+            <div className="col-span-2 md:col-span-1 flex flex-col items-start pt-3 border-t border-white/15 md:pt-0 md:border-t-0">
               <h3 className="m-0 mb-2.5 text-[12.5px] font-bold uppercase tracking-[0.06em] text-white">
                 Account &amp; Support
               </h3>
-              <ul className="list-none m-0 p-0 flex flex-row flex-wrap gap-x-5 gap-y-1 lg:flex-col lg:gap-1 items-start">
+              <ul className="list-none m-0 p-0 flex flex-row flex-wrap gap-x-5 gap-y-1 md:flex-col md:gap-1 items-start">
                 <li>
                   <a href="https://app.gamiflow.com/auth/login" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
                     <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />

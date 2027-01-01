@@ -49,7 +49,14 @@ const HERO_REEL_SLOTS = HERO_REEL_ITEMS.map((item, idx) => ({
 
 const Header = () => {
   const heroRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const lastScrollYRef = useRef(0);
+  const isHiddenRef = useRef(false);
+  const isCompactRef = useRef(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isHeaderHidden, setIsHeaderHidden] = useState(false);
+  const [isHeaderCompact, setIsHeaderCompact] = useState(false);
+  const [isHeaderFocused, setIsHeaderFocused] = useState(false);
   const [wheelBoost, setWheelBoost] = useState(false);
   const [isHeroInView, setIsHeroInView] = useState(true);
   const [isTabVisible, setIsTabVisible] = useState(true);
@@ -63,6 +70,53 @@ const Header = () => {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isMenuOpen]);
+
+  // Scroll-direction-aware smart header (transform-only, rAF-throttled, zero layout shift)
+  useEffect(() => {
+    let rafId: number | null = null;
+    lastScrollYRef.current = window.scrollY;
+
+    const updateHeader = () => {
+      rafId = null;
+      const y = Math.max(0, window.scrollY);
+      const delta = y - lastScrollYRef.current;
+
+      const nextCompact = y > 56;
+      if (nextCompact !== isCompactRef.current) {
+        isCompactRef.current = nextCompact;
+        setIsHeaderCompact(nextCompact);
+      }
+
+      if (y <= 80 || isMenuOpen || isHeaderFocused) {
+        if (isHiddenRef.current) {
+          isHiddenRef.current = false;
+          setIsHeaderHidden(false);
+        }
+        lastScrollYRef.current = y;
+        return;
+      }
+
+      if (Math.abs(delta) < 10) return;
+
+      const nextHidden = delta > 0 && y > 110;
+      if (nextHidden !== isHiddenRef.current) {
+        isHiddenRef.current = nextHidden;
+        setIsHeaderHidden(nextHidden);
+      }
+      lastScrollYRef.current = y;
+    };
+
+    const onScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateHeader);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [isMenuOpen, isHeaderFocused]);
 
   // Suspend continuous hero reel, wheel, and floating card animations when offscreen or tab hidden
   useEffect(() => {
@@ -156,9 +210,48 @@ const Header = () => {
         }
       `}</style>
 
-      {/* Sticky Fluid Header (preserved from W4A) */}
-      <header className="w-full sticky top-0 z-50 bg-[#ddebfb]/92 backdrop-blur-md border-b border-[#1D4ED8]/10">
-        <div className="gf-container h-[72px] flex items-center justify-between gap-4">
+      {/* Fixed-height spacer prevents any layout shift as smart header hides/reveals via transform */}
+      <div className="h-[72px]" aria-hidden="true" />
+
+      {/* Smart Scroll-Direction Navigation Header (preserved appearance at top; compact on scroll-up) */}
+      <header
+        ref={headerRef}
+        data-testid="smart-header"
+        data-header-hidden={isHeaderHidden ? 'true' : 'false'}
+        data-header-compact={isHeaderCompact ? 'true' : 'false'}
+        onFocusCapture={() => {
+          setIsHeaderFocused(true);
+          if (isHiddenRef.current) {
+            isHiddenRef.current = false;
+            setIsHeaderHidden(false);
+          }
+        }}
+        onBlurCapture={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+            setIsHeaderFocused(false);
+          }
+        }}
+        style={{
+          transform:
+            isHeaderHidden && !isMenuOpen && !isHeaderFocused
+              ? 'translate3d(0, -100%, 0)'
+              : 'translate3d(0, 0, 0)',
+        }}
+        className={`w-full fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b ${
+          prefersReducedMotion
+            ? ''
+            : 'transition-[transform,background-color,box-shadow,border-color] duration-200 ease-out will-change-transform'
+        } ${
+          isHeaderCompact
+            ? 'bg-white/92 border-[#BFDBFE]/80 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.16)]'
+            : 'bg-[#ddebfb]/92 border-[#1D4ED8]/10'
+        }`}
+      >
+        <div
+          className={`gf-container flex items-center justify-between gap-4 ${
+            prefersReducedMotion ? '' : 'transition-[height] duration-200 ease-out'
+          } ${isHeaderCompact ? 'h-[60px]' : 'h-[72px]'}`}
+        >
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' })}

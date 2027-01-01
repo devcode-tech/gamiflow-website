@@ -71,7 +71,7 @@ const FAQ = () => {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section id="faq" className="w-full bg-[#ddebfb] gf-section overflow-x-clip">
+    <section id="faq" className="w-full bg-[#ddebfb] pt-8 pb-16 md:pt-12 md:pb-24 overflow-x-clip">
       <div className="gf-container max-w-[920px]">
         <div className="flex flex-col items-center text-center mb-10 md:mb-12">
           <div className="inline-flex items-center gap-2 mb-3">

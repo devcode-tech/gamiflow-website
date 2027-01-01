@@ -57,7 +57,13 @@ const nextConfig = {
       { source: '/distribution.html', destination: '/#bento-features', permanent: true },
       { source: '/resources.html', destination: '/#faq', permanent: true },
       { source: '/platform/:slug.html', destination: '/#bento-features', permanent: true },
-      { source: '/use-cases/:slug.html', destination: '/#how-it-works', permanent: false },
+      { source: '/use-cases/retail.html', destination: '/solutions/retail', permanent: false },
+      { source: '/use-cases/hospitality.html', destination: '/solutions/restaurants-cafes', permanent: false },
+      { source: '/use-cases/restaurants.html', destination: '/solutions/restaurants-cafes', permanent: false },
+      { source: '/use-cases/ecommerce.html', destination: '/solutions/ecommerce', permanent: false },
+      { source: '/use-cases/agencies.html', destination: '/solutions/agencies', permanent: false },
+      { source: '/use-cases/events.html', destination: '/solutions/events', permanent: false },
+      { source: '/use-cases/:slug.html', destination: '/solutions/retail', permanent: false },
     ];
   },
 };

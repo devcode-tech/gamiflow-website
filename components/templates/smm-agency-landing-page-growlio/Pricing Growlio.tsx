@@ -377,7 +377,7 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
       data-pricing-version={activeSnapshot?.snapshotVersion ?? ''}
       data-pricing-sequence={resolvedSequence !== null ? String(resolvedSequence) : ''}
       data-pricing-sha256={resolvedSha256 ?? ''}
-      className="w-full bg-[#ddebfb] gf-section overflow-x-clip"
+      className="w-full bg-[#ddebfb] pt-16 pb-10 md:pt-24 md:pb-12 overflow-x-clip"
     >
       <div className="gf-container max-w-[1200px] flex flex-col items-center">
         <div className="inline-flex items-center gap-2 mb-3">
