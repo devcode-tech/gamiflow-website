@@ -39,7 +39,7 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     screenshotAlt:
       'Gamiflow merchant dashboard for Roast & Bloom Café showing 186 game starts, 159 completed games, 159 vouchers issued, 53 Gamiflow coupon redemptions, the Games Completed daily bar chart, and sidebar play count (demo workspace grant)',
     screenshotCaption:
-      'Sample workspace: Roast & Bloom Café dashboard (synthetic QA data; the Unlimited sidebar label reflects a demo workspace grant — published plan limits vary by plan).',
+      'Sample workspace: Roast & Bloom Café dashboard (illustrative sample data; the Unlimited sidebar label reflects a demo workspace grant — published plan limits vary by plan).',
     imageWidth: 1440,
     imageHeight: 900,
   },
@@ -55,7 +55,7 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     screenshotAlt:
       'Gamiflow Experience Builder configuring Summer Fruit Slice with the six-step header, full 38-game Built-in Catalog picker, and live Slice It preview for Downtown Roastery Flagship',
     screenshotCaption:
-      'Sample workspace: Six-step Experience Builder configuring Summer Fruit Slice (Slice It) across the 38-format catalog (synthetic QA data).',
+      'Sample workspace: Six-step Experience Builder configuring Summer Fruit Slice (Slice It) across the 38-format catalog (illustrative sample data).',
     imageWidth: 1440,
     imageHeight: 828,
   },
@@ -71,7 +71,7 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     screenshotAlt:
       'Gamiflow Game Studio displaying Solstice Morning Dash (Lane Dash) with sunset palm-tree road artwork, car and coin sprites, Smooth Motion visual fidelity profile, and gameplay controls',
     screenshotCaption:
-      'Sample workspace: Saved Game Studio configuration for Solstice Morning Dash using Lane Dash (synthetic QA data).',
+      'Sample workspace: Saved Game Studio configuration for Solstice Morning Dash using Lane Dash (illustrative sample data).',
     imageWidth: 1440,
     imageHeight: 828,
   },
@@ -87,7 +87,7 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     screenshotAlt:
       'Live mobile browser gameplay for Summer Fruit Slice (Slice It) at Downtown Roastery Flagship showing the wood cutting-board stage, fruit and bomb targets, slice counter, and Start Slice It button',
     screenshotCaption:
-      'Sample workspace: Published mobile gameplay for Summer Fruit Slice (Slice It) launched via counter QR (synthetic QA data).',
+      'Sample workspace: Published mobile gameplay for Summer Fruit Slice (Slice It) launched via counter QR (illustrative sample data).',
     imageWidth: 540,
     imageHeight: 1169,
     isMobileFrame: true,
@@ -104,7 +104,7 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
     screenshotAlt:
       'Gamiflow Rewards catalog for Roast & Bloom Café showing 3 active rewards, 80 available imported codes, 0 needing attention, 54 counter redeemed, and Ready stock badges across Gamiflow-generated and imported codes',
     screenshotCaption:
-      'Sample workspace: Rewards catalog distinguishing Gamiflow-generated codes from imported POS codes (synthetic QA data).',
+      'Sample workspace: Rewards catalog distinguishing Gamiflow-generated codes from imported POS codes (illustrative sample data).',
     imageWidth: 1440,
     imageHeight: 760,
     supportingEvidence: {
@@ -205,7 +205,7 @@ const CaseStudy = () => {
             See Gamiflow in action
           </h2>
           <p className="mt-3.5 mb-0 text-[15.5px] sm:text-[16.5px] leading-[1.6] text-[#334155]">
-            Explore how teams build branded games, organize rewards, and run physical and digital promotions from one workspace. Sample Roast &amp; Bloom Café data shown below.
+            Explore how teams build branded games, organize rewards, and run physical and digital promotions from one workspace. Illustrative sample workspace data shown below.
           </p>
         </div>
 
