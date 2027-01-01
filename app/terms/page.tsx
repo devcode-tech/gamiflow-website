@@ -58,9 +58,19 @@ export default function TermsPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-bold text-[#0F172A] m-0">5. Commercial Subscription Terms</h2>
+        <h2 className="text-xl font-bold text-[#0F172A] m-0">5. Subscriptions, Renewal &amp; Cancellation</h2>
         <p className="m-0">
-          This page provides a plain-language overview of how Gamiflow is intended to be used and does not constitute a complete subscription agreement. Additional commercial terms—including legal entity details, governing law, billing, renewal, cancellation, refund eligibility, warranties, liability limits, intellectual property, termination, and data processing terms—apply as agreed when commercial subscriptions are offered. Plan inquiries sent by email do not create an automated purchase contract.
+          Gamiflow offers monthly and annual paid subscription plans payable in advance. There is no free subscription plan and no free trial; visitors can explore our 15 interactive demos before subscribing. Plan inquiry links sent by email do not create an automated purchase contract or automatic renewal.
+        </p>
+        <p className="m-0">
+          Subscription payments are generally non-refundable, without ordinary prorated refunds for unused periods. Cancellation prevents future renewals, and paid access generally continues through the end of the current paid billing period. Verified billing errors are reviewed, and mandatory statutory refund rights remain preserved. See our{' '}
+          <Link href="/refund-policy" className="text-[#2563EB] font-semibold">
+            Refund &amp; Cancellation Policy
+          </Link>{' '}
+          for full details.
+        </p>
+        <p className="m-0">
+          This page provides a plain-language overview of how Gamiflow is intended to be used and does not constitute a complete subscription agreement. Additional commercial terms—including legal entity details, governing law, warranties, liability limits, intellectual property, termination, and data processing terms—apply as agreed when commercial subscriptions are offered.
         </p>
       </section>
 
@@ -68,6 +78,7 @@ export default function TermsPage() {
         <h2 className="text-xl font-bold text-[#0F172A] m-0">6. Related Policies &amp; Support</h2>
         <p className="m-0">
           Please review our <Link href="/privacy" className="text-[#2563EB] font-semibold">Privacy Policy</Link>,{' '}
+          <Link href="/refund-policy" className="text-[#2563EB] font-semibold">Refund &amp; Cancellation Policy</Link>,{' '}
           <Link href="/security" className="text-[#2563EB] font-semibold">Security Overview</Link>, and{' '}
           <Link href="/support" className="text-[#2563EB] font-semibold">Support &amp; Documentation</Link> for details on how data and platform protections are implemented. For questions, email{' '}
           <a href="mailto:support@gamiflow.com" className="text-[#1D4ED8] font-semibold underline">

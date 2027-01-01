@@ -391,8 +391,8 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
           Simple plans for every stage of growth
         </h2>
 
-        <p className="mt-4 mb-0 text-[15.5px] sm:text-[17px] leading-[1.6] text-[#475569] text-center max-w-[580px]">
-          Launch playable brand experiences, distribute instant rewards, and scale with clear monthly or annual plans.
+        <p className="mt-4 mb-0 text-[15.5px] sm:text-[17px] leading-[1.6] text-[#475569] text-center max-w-[600px]">
+          Launch playable brand experiences, distribute instant rewards, and scale with clear monthly or annual paid plans. No free plan or free trial — try our 15 interactive demos before subscribing.
         </p>
 
         {!hasPlans ? (
@@ -586,7 +586,11 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
                 className="mt-6 mb-0 text-[12.5px] text-[#475569] text-center max-w-[680px]"
                 data-testid="pricing-snapshot-meta"
               >
-                Signup creates a Gamiflow account. Plan inquiry links open an email draft with your plan and billing interval. For general plan questions, email{' '}
+                Signup creates a Gamiflow account. Subscriptions are billed in advance and generally non-refundable; cancel before the next renewal. Read our{' '}
+                <a href="/refund-policy" className="font-semibold text-[#1D4ED8] underline">
+                  Refund &amp; Cancellation Policy
+                </a>
+                . Plan inquiry links open an email draft with your plan and billing interval. For general plan questions, email{' '}
                 <a href="mailto:support@gamiflow.com" className="font-semibold text-[#1D4ED8] underline">
                   support@gamiflow.com
                 </a>.

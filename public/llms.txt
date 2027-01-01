@@ -14,6 +14,7 @@
 - Privacy Policy: https://gamiflow.com/privacy
 - Terms & Conditions: https://gamiflow.com/terms
 - Security Overview: https://gamiflow.com/security
+- Refund & Cancellation Policy: https://gamiflow.com/refund-policy
 
 ## Product Overview
 - Formats: 38 formats across 6 collections (18 reusable in Game Studio plus 20 configured directly in Experience Builder). Availability depends on plan.

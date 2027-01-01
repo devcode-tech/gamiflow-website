@@ -52,7 +52,7 @@ const FAQS = [
   {
     question: 'How are subscription plans and workspace onboarding handled?',
     answer:
-      'The Pricing section shows published recurring plans and usage limits. Email support@gamiflow.com to ask about paid plan availability and workspace access. Signup creates a Gamiflow account.',
+      'Gamiflow offers monthly and annual paid plans with no free plan or free trial. You can explore 15 interactive demos on this website before subscribing. Paid subscriptions are billed in advance and are generally non-refundable (without ordinary prorated refunds), and cancelling before your next renewal stops future charges while keeping paid access through the end of the current period. Verified billing errors are reviewed and mandatory statutory rights remain preserved. Read our Refund & Cancellation Policy at gamiflow.com/refund-policy or email support@gamiflow.com to ask about plan availability and workspace access.',
   },
   {
     question: 'Can I track campaign performance and export results?',

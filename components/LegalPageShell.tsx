@@ -6,15 +6,16 @@ interface LegalPageShellProps {
   eyebrow: string;
   title: string;
   summary: string;
-  activePath: '/privacy' | '/terms' | '/security' | '/support';
+  activePath: '/privacy' | '/terms' | '/security' | '/support' | '/refund-policy';
   children: React.ReactNode;
 }
 
-const NAV_LINKS: Array<{ href: '/support' | '/privacy' | '/terms' | '/security'; label: string }> = [
+const NAV_LINKS: Array<{ href: '/support' | '/privacy' | '/terms' | '/security' | '/refund-policy'; label: string }> = [
   { href: '/support', label: 'Support' },
   { href: '/privacy', label: 'Privacy' },
   { href: '/terms', label: 'Terms' },
   { href: '/security', label: 'Security' },
+  { href: '/refund-policy', label: 'Refunds' },
 ];
 
 export function LegalPageShell({
@@ -36,7 +37,7 @@ export function LegalPageShell({
             <GamiflowLogo variant="horizontal-light" className="h-6 w-auto" />
           </Link>
 
-          <nav aria-label="Policy navigation" className="flex items-center gap-2">
+          <nav aria-label="Policy navigation" className="flex flex-wrap items-center gap-2">
             {NAV_LINKS.map((item) => {
               const active = item.href === activePath;
               return (
@@ -100,6 +101,9 @@ export function LegalPageShell({
             </Link>
             <Link href="/security" className="text-[#334155] hover:text-[#2563EB] no-underline font-medium">
               Security
+            </Link>
+            <Link href="/refund-policy" className="text-[#334155] hover:text-[#2563EB] no-underline font-medium">
+              Refund Policy
             </Link>
             <a href="mailto:support@gamiflow.com" className="text-[#334155] hover:text-[#2563EB] no-underline font-medium">
               support@gamiflow.com
