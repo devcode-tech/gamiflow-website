@@ -9,6 +9,7 @@
 - E-commerce Solutions: https://gamiflow.com/solutions/ecommerce
 - Marketing Agencies Solutions: https://gamiflow.com/solutions/agencies
 - Events & Exhibitions Solutions: https://gamiflow.com/solutions/events
+- Changelog: https://gamiflow.com/changelog
 - Support & Documentation: https://gamiflow.com/support
 - Privacy Policy: https://gamiflow.com/privacy
 - Terms & Conditions: https://gamiflow.com/terms

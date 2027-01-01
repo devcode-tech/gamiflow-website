@@ -97,6 +97,7 @@ export function DemoPlayerFrame({
   const timeoutRef = useRef<number | null>(null);
   const retryBtnRef = useRef<HTMLButtonElement | null>(null);
   const statusRef = useRef<'loading' | 'ready' | 'error'>('loading');
+  const attemptIdRef = useRef(0);
   statusRef.current = status;
 
   const clearReadyTimeout = useCallback(() => {
@@ -114,20 +115,22 @@ export function DemoPlayerFrame({
     const str = qs.toString();
     return str ? `${iframeSrc}?${str}` : iframeSrc;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [demoId, iframeSrc, retryAttempt]);
+  }, [demoId, iframeSrc]);
 
+  // Restart readiness state and bounded timeout on EVERY genuine load attempt (including same-URL retry)
   useEffect(() => {
+    const activeAttempt = ++attemptIdRef.current;
     setStatus('loading');
     setBridgeConnected(false);
     clearReadyTimeout();
     timeoutRef.current = window.setTimeout(() => {
       timeoutRef.current = null;
-      if (statusRef.current === 'loading') {
+      if (attemptIdRef.current === activeAttempt && statusRef.current === 'loading') {
         setStatus('error');
       }
     }, DEMO_READY_TIMEOUT_MS);
     return clearReadyTimeout;
-  }, [resolvedInitialSrc, clearReadyTimeout]);
+  }, [demoId, resolvedInitialSrc, retryAttempt, clearReadyTimeout]);
 
   useEffect(() => {
     if (status === 'error') {
@@ -137,6 +140,14 @@ export function DemoPlayerFrame({
 
   const handleRetry = useCallback(() => {
     clearReadyTimeout();
+    const iframe = iframeRef.current;
+    if (iframe) {
+      try {
+        iframe.src = 'about:blank';
+      } catch {
+        // Ignore detached iframe errors
+      }
+    }
     setBridgeConnected(false);
     setStatus('loading');
     setRetryAttempt((n) => n + 1);
@@ -199,6 +210,8 @@ export function DemoPlayerFrame({
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
+      // Reject late messages after an attempt has already timed out into error state
+      if (statusRef.current === 'error') return;
       const snap = isValidDemoStateMessage(
         event,
         window.location.origin,
@@ -229,7 +242,7 @@ export function DemoPlayerFrame({
     >
       {status === 'loading' && (
         <GamiflowLoader
-          label={`Loading ${title}…`}
+          label="Loading game preview…"
           accentColor={accentColor}
           textColor={readableTextColor}
           backgroundColor={backgroundColor}
@@ -246,14 +259,14 @@ export function DemoPlayerFrame({
           style={{ backgroundColor, color: readableTextColor }}
         >
           <p className="m-0 text-sm font-semibold">
-            Unable to load {title} right now.
+            Unable to load game preview right now.
           </p>
           <button
             ref={retryBtnRef}
             type="button"
             data-testid="demo-retry-btn"
             onClick={handleRetry}
-            className="min-h-[42px] cursor-pointer rounded-full border-0 px-5 text-sm font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="min-h-[42px] cursor-pointer rounded-full border-0 px-5 text-sm font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
             style={{ backgroundColor: accentColor }}
           >
             Retry demo
