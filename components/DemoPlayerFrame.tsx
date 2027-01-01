@@ -2,7 +2,10 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
+import { GamiflowLoader } from '@/components/GamiflowLoader';
 import type { PlayableDemoId } from '@/lib/game-catalog';
+
+const DEMO_READY_TIMEOUT_MS = 10000;
 
 export type DemoViewportMode = 'mobile' | 'desktop';
 export type DemoLuckOutcomeMode = 'win' | 'no_win' | 'weighted';
@@ -90,6 +93,18 @@ export function DemoPlayerFrame({
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [bridgeConnected, setBridgeConnected] = useState(false);
+  const [retryAttempt, setRetryAttempt] = useState(0);
+  const timeoutRef = useRef<number | null>(null);
+  const retryBtnRef = useRef<HTMLButtonElement | null>(null);
+  const statusRef = useRef<'loading' | 'ready' | 'error'>('loading');
+  statusRef.current = status;
+
+  const clearReadyTimeout = useCallback(() => {
+    if (timeoutRef.current !== null) {
+      window.clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+  }, []);
 
   // Compute initial src only when demoId changes so preset/viewport switches happen via instant postMessage (zero iframe reload!)
   const resolvedInitialSrc = React.useMemo(() => {
@@ -99,16 +114,38 @@ export function DemoPlayerFrame({
     const str = qs.toString();
     return str ? `${iframeSrc}?${str}` : iframeSrc;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [demoId, iframeSrc]);
+  }, [demoId, iframeSrc, retryAttempt]);
 
   useEffect(() => {
     setStatus('loading');
     setBridgeConnected(false);
-  }, [resolvedInitialSrc]);
+    clearReadyTimeout();
+    timeoutRef.current = window.setTimeout(() => {
+      timeoutRef.current = null;
+      if (statusRef.current === 'loading') {
+        setStatus('error');
+      }
+    }, DEMO_READY_TIMEOUT_MS);
+    return clearReadyTimeout;
+  }, [resolvedInitialSrc, clearReadyTimeout]);
+
+  useEffect(() => {
+    if (status === 'error') {
+      retryBtnRef.current?.focus({ preventScroll: true });
+    }
+  }, [status]);
+
+  const handleRetry = useCallback(() => {
+    clearReadyTimeout();
+    setBridgeConnected(false);
+    setStatus('loading');
+    setRetryAttempt((n) => n + 1);
+  }, [clearReadyTimeout]);
 
   useEffect(() => {
     const iframe = iframeRef.current;
     return () => {
+      clearReadyTimeout();
       // Explicitly release iframe document, timers, rAF loops, and WebAudio strictly on unmount
       if (iframe) {
         try {
@@ -118,7 +155,7 @@ export function DemoPlayerFrame({
         }
       }
     };
-  }, []);
+  }, [clearReadyTimeout, demoId, retryAttempt]);
 
   const postCommand = useCallback(
     (cmd: Record<string, unknown>) => {
@@ -169,58 +206,54 @@ export function DemoPlayerFrame({
         demoId
       );
       if (!snap) return;
+      clearReadyTimeout();
       setBridgeConnected(true);
       setStatus('ready');
       onStateChange?.(snap);
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
-  }, [demoId, onStateChange]);
+  }, [demoId, onStateChange, clearReadyTimeout]);
+
+  const readableTextColor = resolveReadableTextColor(backgroundColor);
 
   return (
     <div
       data-testid="demo-player-frame"
       data-demo-id={demoId}
+      data-demo-status={status}
+      data-retry-attempt={retryAttempt}
       data-viewport-mode={viewportMode}
       className={`relative h-full w-full overflow-hidden ${className}`}
       style={{ backgroundColor }}
     >
       {status === 'loading' && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 p-6 text-center"
-          style={{ backgroundColor, color: resolveReadableTextColor(backgroundColor) }}
-        >
-          <span
-            className={`h-7 w-7 rounded-full border-[3px] ${
-              prefersReducedMotion ? '' : 'animate-spin'
-            }`}
-            style={{
-              borderColor: spinnerTrack,
-              borderTopColor: accentColor,
-            }}
-            aria-hidden="true"
-          />
-          <span className="text-sm font-medium opacity-90">
-            Loading {title}…
-          </span>
-        </div>
+        <GamiflowLoader
+          label={`Loading ${title}…`}
+          accentColor={accentColor}
+          textColor={readableTextColor}
+          backgroundColor={backgroundColor}
+          reducedMotion={Boolean(prefersReducedMotion)}
+          className="absolute inset-0 z-10"
+        />
       )}
 
       {status === 'error' && (
         <div
           role="alert"
+          data-testid="demo-error-state"
           className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 p-6 text-center"
-          style={{ backgroundColor }}
+          style={{ backgroundColor, color: readableTextColor }}
         >
           <p className="m-0 text-sm font-semibold">
             Unable to load {title} right now.
           </p>
           <button
+            ref={retryBtnRef}
             type="button"
-            onClick={() => setStatus('loading')}
-            className="min-h-[42px] cursor-pointer rounded-full border-0 px-5 text-sm font-bold text-white"
+            data-testid="demo-retry-btn"
+            onClick={handleRetry}
+            className="min-h-[42px] cursor-pointer rounded-full border-0 px-5 text-sm font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             style={{ backgroundColor: accentColor }}
           >
             Retry demo
@@ -229,14 +262,16 @@ export function DemoPlayerFrame({
       )}
 
       <iframe
-        key={demoId}
+        key={`${demoId}-${retryAttempt}`}
         ref={iframeRef}
         title={title}
         src={resolvedInitialSrc}
         sandbox="allow-scripts allow-same-origin"
         scrolling="no"
-        onLoad={() => setStatus('ready')}
-        onError={() => setStatus('error')}
+        onError={() => {
+          clearReadyTimeout();
+          setStatus('error');
+        }}
         className={`block h-full w-full overflow-hidden border-0 transition-opacity ${
           prefersReducedMotion ? 'duration-0' : 'duration-200'
         } ${status === 'ready' ? 'opacity-100' : 'opacity-0'}`}

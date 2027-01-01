@@ -8,8 +8,31 @@ interface SolutionPageShellProps {
 }
 
 export function SolutionPageShell({ solution }: SolutionPageShellProps) {
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://gamiflow.com/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: solution.navLabel,
+        item: `https://gamiflow.com/solutions/${solution.slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#ddebfb] text-[#0F172A] flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <header className="w-full border-b border-[#BFDBFE] bg-white/85 backdrop-blur-md sticky top-0 z-30">
         <div className="max-w-5xl mx-auto px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
           <Link

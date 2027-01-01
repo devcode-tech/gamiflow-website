@@ -4,6 +4,11 @@
 
 ## Canonical Public Pages
 - Homepage: https://gamiflow.com/
+- Retail & Stores Solutions: https://gamiflow.com/solutions/retail
+- Restaurants & Cafés Solutions: https://gamiflow.com/solutions/restaurants-cafes
+- E-commerce Solutions: https://gamiflow.com/solutions/ecommerce
+- Marketing Agencies Solutions: https://gamiflow.com/solutions/agencies
+- Events & Exhibitions Solutions: https://gamiflow.com/solutions/events
 - Support & Documentation: https://gamiflow.com/support
 - Privacy Policy: https://gamiflow.com/privacy
 - Terms & Conditions: https://gamiflow.com/terms
@@ -12,11 +17,13 @@
 ## Product Overview
 - Formats: 38 formats across 6 collections (18 reusable in Game Studio plus 20 configured directly in Experience Builder). Availability depends on plan.
 - Experience Builder: Six guided steps — 1. Game, 2. Appearance, 3. Flow & Forms, 4. Activations, 5. Rewards, 6. Review & Publish.
-- Customization & Forms: Workspace Brand Kit, searchable Reusable Themes, format-appropriate artwork options, and versioned consent-aware forms (before-play in eligible flows; after-play depends on format).
-- Distribution: Permanent QR codes, short shareable links, smart sharing fallback to the permanent link, and authorized website embeds. Custom player domains require a paid add-on and DNS verification; ask support about eligibility and availability.
-- Rewards & Fulfillment: Reusable offers (percentage/fixed discount, free product/service, gift voucher, custom prize) with shared or location-specific supply. Choose Gamiflow-managed vouchers (verified in person by staff) or imported external coupon codes from CSV (redeemed in your own POS or checkout; not automatically reconciled).
+- Merchant Workflow: Create, Publish, Engage, Measure — with reusable Workspace Brand Kits, theme packs, and versioned forms.
+- Optional Participant Forms: Choose no form, before-play form (eligible flows with separate service and marketing consent), or after-play form (supported formats only; not available on standalone Arcade, Skill, or Luck games).
+- Distribution: Permanent QR codes, short shareable links, smart sharing fallback to the permanent link, and authorized HTTPS website embeds. Custom player domains require a paid add-on and DNS verification; ask support about eligibility and availability.
+- Rewards & Fulfillment: Reusable offers (percentage/fixed discount, free product/service, gift voucher, custom prize) with shared or location-specific supply. Choose Gamiflow-managed vouchers (verified in person by staff) or imported external coupon codes from CSV (redeemed in your own POS or checkout; not automatically reconciled). Rewards follow configured rules and available stock.
 - Analytics: Participation, completion, issued reward, and managed redemption reporting by location and touchpoint where supported (daily or real-time cadence depending on plan).
-- Website Demos: 15 browser-only interactive demos (`tap-reaction`, `catch-drop`, `brand-quiz`, `lane-dash`, `spin-wheel`, `scratch-card`, `mystery-box`, `perfect-stack`, `match-matrix`, `flip-match`, `guess-word`, `product-finder`, `poll-battle`, `swipe-it`, `advent-calendar`) under `/play/*` with no live data or real coupon issuance.
+- Pricing: Authoritative recurring plans are published dynamically from the platform and displayed on the homepage Pricing section.
+- Website Demos: 15 browser-only interactive demos (`tap-reaction`, `catch-drop`, `brand-quiz`, `lane-dash`, `spin-wheel`, `scratch-card`, `mystery-box`, `perfect-stack`, `match-matrix`, `flip-match`, `guess-word`, `product-finder`, `poll-battle`, `swipe-it`, `advent-calendar`) under `/play/*` with strict `connect-src 'none'` isolation, no live data, and no real coupon issuance.
 
 ## Contact
 - Support & Plan Inquiries: support@gamiflow.com
