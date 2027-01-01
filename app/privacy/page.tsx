@@ -99,7 +99,7 @@ export default function PrivacyPage() {
           <li><strong>Merchant-configured webhooks:</strong> Outbound event deliveries sent only to public HTTPS endpoints configured by the merchant.</li>
         </ul>
         <p className="m-0">
-          A formal customer-facing Subprocessor Registry detailing hosting regions, transfer mechanisms, and change-notice commitments is pending final founder and legal review.
+          A formal customer-facing subprocessor list detailing hosting regions, transfer mechanisms, and change-notice practices will be published alongside our commercial data processing documentation.
         </p>
       </section>
 

@@ -58,9 +58,9 @@ export default function TermsPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-bold text-[#0F172A] m-0">5. Commercial Subscription Terms Notice</h2>
+        <h2 className="text-xl font-bold text-[#0F172A] m-0">5. Commercial Subscription Terms</h2>
         <p className="m-0">
-          This page is a plain-language overview of platform usage expectations and is not yet a complete binding SaaS subscription agreement. Formal commercial terms—including the registered legal entity, governing law and dispute venue, billing/renewal/cancellation policies, refund eligibility, warranties and limitation of liability, intellectual property terms, formal termination rights, and an executed Data Processing Agreement—are pending founder approval and qualified legal review prior to commercial publication. Plan inquiries sent by email do not create an automated purchase contract.
+          This page provides a plain-language overview of how Gamiflow is intended to be used and does not constitute a complete subscription agreement. Additional commercial terms—including legal entity details, governing law, billing, renewal, cancellation, refund eligibility, warranties, liability limits, intellectual property, termination, and data processing terms—apply as agreed when commercial subscriptions are offered. Plan inquiries sent by email do not create an automated purchase contract.
         </p>
       </section>
 
