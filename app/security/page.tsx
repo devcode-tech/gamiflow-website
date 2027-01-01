@@ -44,24 +44,28 @@ export default function SecurityPage() {
         <ul className="list-disc pl-5 space-y-1.5 m-0">
           <li><strong>Hashed codes:</strong> Reward claim codes and staff visit codes are normalized and hashed with SHA-256 for lookup and redemption checks.</li>
           <li><strong>Single-use redemption:</strong> Staff redemption uses workspace-scoped lookup, transactional locking, and optional location checks that reject codes issued for another activation.</li>
-          <li><strong>Rate limiting:</strong> Sensitive staff redemption endpoints apply fail-closed rate limiting to reduce brute-force lookup attempts.</li>
+          <li><strong>Rate limiting:</strong> Sensitive staff redemption and public submission endpoints apply fail-closed rate limiting to help reduce brute-force lookup and automated abuse. Database-backed rate limits remain active independently of optional distributed rate limiting.</li>
         </ul>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-bold text-[#0F172A] m-0">4. Merchant Account &amp; Export Controls</h2>
+        <h2 className="text-xl font-bold text-[#0F172A] m-0">4. Merchant Account, Retention &amp; Export Controls</h2>
         <ul className="list-disc pl-5 space-y-1.5 m-0">
           <li><strong>Role-based permissions:</strong> Workspace permissions govern reward catalog changes, custom email sender configuration, and CSV exports.</li>
           <li><strong>CSV formula escaping:</strong> Exported CSV files escape formula-prefix characters to help protect spreadsheets opened by merchants.</li>
           <li><strong>Webhook safeguards:</strong> Outbound webhook destinations are validated for public HTTPS, and signing secrets are encrypted at rest.</li>
-          <li><strong>Scheduled job protection:</strong> Background retention and deletion cron endpoints require secret-based authorization and fail closed when unconfigured.</li>
+          <li><strong>Retention &amp; deletion safeguards:</strong> Plan-governed retention routines redact expired participant form submissions in place while preserving issued reward and duplicate-prevention keys. Scheduled workspace deletion applies a 30-day recovery window and blocks purge while unexpired issued rewards remain active.</li>
+          <li><strong>Scheduled job protection:</strong> Background retention, media, webhook, and deletion cron endpoints require secret-based authorization and fail closed when unconfigured.</li>
         </ul>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-bold text-[#0F172A] m-0">5. Participant Form &amp; Game Integrity</h2>
+        <h2 className="text-xl font-bold text-[#0F172A] m-0">5. Participant Forms, Bot Protection &amp; Game Integrity</h2>
         <p className="m-0">
-          Optional participant forms validate against immutable published schemas and support bot protection challenges and explicit consent recording. Server-side validation checks attempt timing and bounds, and quiz answers are graded server-side rather than trusting client-submitted answers. For security inquiries, contact{' '}
+          Published participant forms validate against immutable published schemas and record explicit consent selections separately when configured. Built-in bot protection using Cloudflare Turnstile with server-side verification helps protect published participant form submissions (across hosted links, QR experiences, and authorized website embeds) and enabled reward-admission flows from automated abuse. These checks do not guarantee complete fraud prevention and do not prompt on every interaction. Server-side validation checks attempt timing and bounds, and quiz answers are graded server-side rather than trusting client-submitted answers.
+        </p>
+        <p className="m-0">
+          No third-party security certifications (such as SOC 2 or ISO 27001) are claimed. For security inquiries, contact{' '}
           <a href="mailto:support@gamiflow.com" className="text-[#1D4ED8] font-semibold underline">
             support@gamiflow.com
           </a>.

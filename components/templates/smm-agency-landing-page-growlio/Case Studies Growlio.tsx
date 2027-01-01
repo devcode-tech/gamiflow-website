@@ -136,8 +136,8 @@ const PRODUCT_WORKFLOW_TABS: ReadonlyArray<ProductWorkflowTab> = [
 
 const INTEGRITY_CONTROLS = [
   {
-    title: 'Optional bot protection',
-    body: 'Add Turnstile verification on participant form submissions and security-sensitive flows where configured.',
+    title: 'Built-in bot protection',
+    body: 'Help protect your campaigns from automated abuse with participant security verification and server-side validation.',
   },
   {
     title: 'Configured participation rules',
@@ -149,7 +149,7 @@ const INTEGRITY_CONTROLS = [
   },
   {
     title: 'Consent & retention controls',
-    body: 'Keep required service consent separate from optional marketing opt-in, with configurable 30–365 day anonymization.',
+    body: 'Keep required service consent separate from optional marketing opt-in, with plan-governed retention and in-place redaction of expired form submissions.',
   },
 ] as const;
 

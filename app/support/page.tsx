@@ -73,7 +73,7 @@ export default function SupportPage() {
         <ul className="list-disc pl-5 space-y-1.5 m-0">
           <li><strong>Analytics &amp; cadence:</strong> Review views, plays, completions, issued rewards, and managed redemptions by location and touchpoint where supported. Refresh cadence (daily or real-time) varies by plan.</li>
           <li><strong>Participants &amp; exports:</strong> Authorized roles can inspect participant journeys, see where entries came from when available, and export CSV reports within plan and request limits (separate from data retention settings).</li>
-          <li><strong>Retention controls:</strong> Configure per-experience submission retention (30, 90, 180, or 365 days, or unset) or trigger manual workspace anonymization.</li>
+          <li><strong>Retention controls:</strong> Retention periods for participant submissions, gameplay records, and analytics follow your workspace&apos;s published plan terms (and any stricter setting preserved on an existing experience version). Expired participant form submissions are redacted in place (de-identified), while issued rewards and duplicate-prevention records remain preserved. Authorized roles can also run manual redaction for expired submissions.</li>
         </ul>
       </section>
 
