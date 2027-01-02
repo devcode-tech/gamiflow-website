@@ -382,7 +382,7 @@ export function createPricingRevalidationHandler(deps: RevalidationHandlerDeps) 
       headers: baseHeaders,
       body: {
         ok: true,
-        revalidated: ['/', 'pricing-snapshot'],
+        revalidated: ['/', '/pricing', 'pricing-snapshot'],
         sequence: currentPointer.sequence,
         snapshotVersion: currentPointer.snapshotVersion,
         environment: deps.environment,

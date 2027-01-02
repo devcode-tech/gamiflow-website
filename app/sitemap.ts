@@ -10,6 +10,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 1,
     },
+    {
+      url: `${SITE_URL}/pricing`,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
     ...SOLUTIONS.map((solution) => ({
       url: `${SITE_URL}/solutions/${solution.slug}`,
       changeFrequency: 'monthly' as const,

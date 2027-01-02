@@ -35,6 +35,7 @@ function resolveHandler() {
       revalidatePricingCache: () => {
         revalidateTag('pricing-snapshot')
         revalidatePath('/', 'page')
+        revalidatePath('/pricing', 'page')
       },
     })
   }

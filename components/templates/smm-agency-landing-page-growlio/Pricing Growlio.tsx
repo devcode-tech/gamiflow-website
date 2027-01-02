@@ -21,11 +21,17 @@ import {
   type PricingSnapshot,
 } from '@/lib/pricing-snapshot';
 
+const SIGNUP_URL = 'https://app.gamiflow.com/auth/signup';
+
 export interface PricingProps {
   /** Authoritative server-rendered pricing state loaded during ISR regeneration (W7). */
   pricingState?: LoadedPricingState;
   /** Optional legacy prop retained for isolated tests/stories only. */
   initialSnapshot?: PricingSnapshot | null;
+  /** Use `page` on `/pricing` to render an `<h1>` heading and account/activation guidance. */
+  variant?: 'section' | 'page';
+  /** Expand the full capability comparison table on initial render. */
+  defaultShowComparison?: boolean;
 }
 
 interface ComparisonRow {
@@ -168,7 +174,10 @@ function resolveCtaDestination(ctaHref?: string | null): string {
   if (typeof ctaHref === 'string' && isValidWebsiteCtaHref(ctaHref)) {
     return ctaHref.trim();
   }
-  return 'https://app.gamiflow.com/auth/signup';
+  // Future Dodo Payments integration seam: once merchant verification completes and
+  // gamiflow-app issues verified live hosted checkout URLs, replace the email-inquiry
+  // fallback only after verifying the checkout route contract and paid-only terms.
+  return SIGNUP_URL;
 }
 
 const PlanCard = ({
@@ -195,7 +204,7 @@ const PlanCard = ({
   const billingSub =
     effectiveCycle === 'annual'
       ? annualFormatted
-        ? `Billed ${annualFormatted}/year${planDiscount ? ` · Save ${planDiscount}%` : ''}`
+        ? `Billed ${annualFormatted}/year in advance${planDiscount ? ` · Save ${planDiscount}%` : ''}`
         : 'Annual billing unavailable for this plan'
       : monthlyFormatted
         ? plan.monthlyAmountMinor === 0
@@ -209,6 +218,7 @@ const PlanCard = ({
   const ctaHref = resolveCtaDestination(plan.ctaHref);
   const inquiryHref = getPlanInquiryHref(plan.planName, effectiveCycle);
   const isEmailCta = ctaHref.toLowerCase().startsWith('mailto:');
+  const isSignupCta = ctaHref === SIGNUP_URL;
 
   return (
     <article
@@ -257,6 +267,9 @@ const PlanCard = ({
               {activePeriod ? (
                 <span data-pricing-field="plan-period" className="text-[15px] font-medium text-[#64748B]">
                   {activePeriod}
+                  {effectiveCycle === 'annual' ? (
+                    <span className="sr-only"> (monthly equivalent, billed annually)</span>
+                  ) : null}
                 </span>
               ) : null}
             </>
@@ -316,16 +329,34 @@ const PlanCard = ({
       >
         {ctaLabel}
       </a>
-      {!isEmailCta && (
-        <a href={inquiryHref} className="mt-2 text-center text-[13px] font-medium text-[#1D4ED8] underline">
+      {isEmailCta ? (
+        <a
+          href={SIGNUP_URL}
+          className="mt-2.5 text-center text-[13px] font-medium text-[#475569] hover:text-[#1D4ED8] underline"
+        >
+          Create account first
+        </a>
+      ) : (
+        <a href={inquiryHref} className="mt-2.5 text-center text-[13px] font-medium text-[#1D4ED8] underline">
           Email about {plan.planName}
         </a>
       )}
+      {isSignupCta ? (
+        <span className="mt-1 text-center text-[11.5px] text-[#64748B]">
+          Subscription activated separately
+        </span>
+      ) : null}
     </article>
   );
 };
 
-const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
+const Pricing = ({
+  pricingState,
+  initialSnapshot = null,
+  variant = 'section',
+  defaultShowComparison,
+}: PricingProps) => {
+  const isPage = variant === 'page';
   const prefersReducedMotion = useReducedMotion();
 
   // W7: Strictly server-rendered snapshot. Zero mount-time browser pricing fetches.
@@ -361,7 +392,7 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
   );
 
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('annual');
-  const [showComparison, setShowComparison] = useState(false);
+  const [showComparison, setShowComparison] = useState(defaultShowComparison ?? isPage);
 
   const effectiveCycle: 'monthly' | 'annual' =
     billingCycle === 'annual' && !recurringHasAnnual
@@ -377,7 +408,11 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
       data-pricing-version={activeSnapshot?.snapshotVersion ?? ''}
       data-pricing-sequence={resolvedSequence !== null ? String(resolvedSequence) : ''}
       data-pricing-sha256={resolvedSha256 ?? ''}
-      className="w-full bg-[#ddebfb] pt-16 pb-10 md:pt-24 md:pb-12 overflow-x-clip"
+      className={
+        isPage
+          ? 'w-full bg-[#ddebfb] pt-12 pb-10 md:pt-16 md:pb-12 overflow-x-clip'
+          : 'w-full bg-[#ddebfb] pt-16 pb-10 md:pt-24 md:pb-12 overflow-x-clip'
+      }
     >
       <div className="gf-container max-w-[1200px] flex flex-col items-center">
         <div className="inline-flex items-center gap-2 mb-3">
@@ -387,11 +422,17 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
           </span>
         </div>
 
-        <h2 className="m-0 font-bold text-[#0F172A] tracking-[-0.025em] leading-[1.1] text-center text-[clamp(30px,4vw,50px)] max-w-[740px]">
-          Simple plans for every stage of growth
-        </h2>
+        {isPage ? (
+          <h1 className="m-0 font-bold text-[#0F172A] tracking-[-0.025em] leading-[1.08] text-center text-[clamp(32px,4.4vw,54px)] max-w-[760px]">
+            Simple plans for every stage of growth
+          </h1>
+        ) : (
+          <h2 className="m-0 font-bold text-[#0F172A] tracking-[-0.025em] leading-[1.1] text-center text-[clamp(30px,4vw,50px)] max-w-[740px]">
+            Simple plans for every stage of growth
+          </h2>
+        )}
 
-        <p className="mt-4 mb-0 text-[15.5px] sm:text-[17px] leading-[1.6] text-[#475569] text-center max-w-[600px]">
+        <p className="mt-4 mb-0 text-[15.5px] sm:text-[17px] leading-[1.6] text-[#475569] text-center max-w-[640px]">
           Launch playable brand experiences, distribute instant rewards, and scale with clear monthly or annual paid plans. No free plan or free trial — try our 15 interactive demos before subscribing.
         </p>
 
@@ -402,14 +443,22 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
           >
             <h3 className="m-0 text-[22px] font-bold text-[#0F172A]">Commercial plans &amp; onboarding</h3>
             <p className="mt-2.5 mb-5 text-[15px] leading-[1.6] text-[#475569]">
-              Published subscription plans are currently unavailable on this page. Contact support to ask about plan availability and workspace access.
+              Published subscription plans are currently unavailable on this page. Contact support to ask about plan availability and workspace access. You can also create a Gamiflow account now (workspaces start unlicensed until a paid plan is activated).
             </p>
-            <a
-              href="mailto:support@gamiflow.com?subject=Gamiflow%20Plan%20Onboarding"
-              className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-[#1D4ED8] text-[14px] font-semibold no-underline transition-colors"
-            >
-              Contact support@gamiflow.com
-            </a>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <a
+                href={SIGNUP_URL}
+                className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[14px] font-semibold no-underline transition-colors shadow-sm"
+              >
+                Create Account
+              </a>
+              <a
+                href="mailto:support@gamiflow.com?subject=Gamiflow%20Plan%20Onboarding"
+                className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-[#1D4ED8] text-[14px] font-semibold no-underline transition-colors"
+              >
+                Contact support@gamiflow.com
+              </a>
+            </div>
           </div>
         ) : (
           <>
@@ -462,8 +511,8 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
                     </div>
                     <p className="m-0 text-[13px] text-[#475569] text-center px-2">
                       {effectiveCycle === 'annual'
-                        ? 'Monthly equivalent shown · total billed annually below each price'
-                        : 'Billed monthly · switch to annual for yearly billing'}
+                        ? 'Monthly equivalent shown for comparison · full annual total is billed in advance below each price'
+                        : 'Billed monthly in advance · switch to annual for yearly billing'}
                     </p>
                   </div>
                 ) : (
@@ -482,6 +531,38 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
                   ))}
                 </div>
               </>
+            )}
+
+            {isPage && (
+              <div
+                data-testid="pricing-onboarding-note"
+                className="w-full mt-9 rounded-[24px] bg-white border border-[#BFDBFE] px-6 py-6 sm:px-8 sm:py-7 shadow-[0_8px_28px_rgba(37,99,235,0.05)]"
+              >
+                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+                  <div className="max-w-[660px]">
+                    <h2 className="m-0 text-[19px] sm:text-[21px] font-bold text-[#0F172A] tracking-[-0.015em]">
+                      Account creation and paid subscription activation are separate
+                    </h2>
+                    <p className="mt-2 mb-0 text-[14.5px] leading-[1.6] text-[#475569]">
+                      Self-serve online checkout is not yet enabled on Gamiflow. You can create an account now to get started, and your new workspace will start unlicensed (no free plan or free trial). To activate a paid subscription, use a plan button above to email <a href="mailto:support@gamiflow.com" className="font-semibold text-[#1D4ED8] underline">support@gamiflow.com</a> with your selected plan and billing interval for assisted onboarding.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-3 shrink-0">
+                    <a
+                      href={SIGNUP_URL}
+                      className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[14px] font-semibold no-underline transition-colors shadow-sm whitespace-nowrap"
+                    >
+                      Create Account
+                    </a>
+                    <a
+                      href="/#game-preview"
+                      className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-[#1D4ED8] text-[14px] font-semibold no-underline transition-colors whitespace-nowrap"
+                    >
+                      Try 15 Live Demos
+                    </a>
+                  </div>
+                </div>
+              </div>
             )}
 
             <div className="mt-9 flex flex-col items-center w-full">
@@ -517,7 +598,10 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
                     transition={{ duration: 0.25 }}
                     className="w-full overflow-hidden mt-6"
                   >
-                    <div className="w-full rounded-[20px] bg-white border border-[#BFDBFE]/90 shadow-[0_8px_30px_rgba(15,23,42,0.05)] overflow-x-auto">
+                    <p className="sm:hidden m-0 mb-2 text-center text-[12px] font-medium text-[#475569]">
+                      Swipe horizontally inside the table to compare all plans →
+                    </p>
+                    <div className="relative w-full min-w-0 max-w-full rounded-[20px] bg-white border border-[#BFDBFE]/90 shadow-[0_8px_30px_rgba(15,23,42,0.05)] overflow-x-auto [contain:layout_paint]">
                       <table className="w-full border-collapse text-[14px] min-w-[600px]">
                         <caption className="sr-only">Full Gamiflow plan capability comparison</caption>
                         <thead>
@@ -583,17 +667,32 @@ const Pricing = ({ pricingState, initialSnapshot = null }: PricingProps) => {
 
             {activeSnapshot ? (
               <p
-                className="mt-6 mb-0 text-[12.5px] text-[#475569] text-center max-w-[680px]"
+                className="mt-6 mb-0 text-[12.5px] text-[#475569] text-center max-w-[700px]"
                 data-testid="pricing-snapshot-meta"
               >
-                Signup creates a Gamiflow account. Subscriptions are billed in advance and generally non-refundable; cancel before the next renewal. Read our{' '}
+                Creating an account does not activate a paid plan or start a trial. Subscriptions are billed in advance and generally non-refundable; cancel before the next renewal. Read our{' '}
                 <a href="/refund-policy" className="font-semibold text-[#1D4ED8] underline">
                   Refund &amp; Cancellation Policy
+                </a>{' '}
+                and{' '}
+                <a href="/terms" className="font-semibold text-[#1D4ED8] underline">
+                  Terms &amp; Conditions
                 </a>
-                . Plan inquiry links open an email draft with your plan and billing interval. For general plan questions, email{' '}
-                <a href="mailto:support@gamiflow.com" className="font-semibold text-[#1D4ED8] underline">
-                  support@gamiflow.com
-                </a>.
+                . Plan inquiry links open an email draft with your plan and billing interval (self-serve checkout is not yet enabled).{' '}
+                {!isPage ? (
+                  <>
+                    <a href="/pricing" className="font-semibold text-[#1D4ED8] underline">
+                      View full pricing &amp; billing FAQ →
+                    </a>
+                  </>
+                ) : (
+                  <>
+                    For general plan questions, email{' '}
+                    <a href="mailto:support@gamiflow.com" className="font-semibold text-[#1D4ED8] underline">
+                      support@gamiflow.com
+                    </a>.
+                  </>
+                )}
               </p>
             ) : null}
           </>

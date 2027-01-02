@@ -90,6 +90,9 @@ export function LegalPageShell({
         <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs text-[#64748B]">
           <span>© {new Date().getFullYear()} Gamiflow. All rights reserved.</span>
           <div className="flex flex-wrap items-center gap-5">
+            <Link href="/pricing" className="text-[#334155] hover:text-[#2563EB] no-underline font-medium">
+              Pricing
+            </Link>
             <Link href="/support" className="text-[#334155] hover:text-[#2563EB] no-underline font-medium">
               Support
             </Link>

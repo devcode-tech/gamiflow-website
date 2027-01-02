@@ -3,7 +3,20 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
-const FAQS = [
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface FaqProps {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  items?: readonly FaqItem[];
+  className?: string;
+}
+
+const FAQS: FaqItem[] = [
   {
     question: 'What is Gamiflow?',
     answer:
@@ -52,7 +65,7 @@ const FAQS = [
   {
     question: 'How are subscription plans and workspace onboarding handled?',
     answer:
-      'Gamiflow offers monthly and annual paid plans with no free plan or free trial. You can explore 15 interactive demos on this website before subscribing. Paid subscriptions are billed in advance and are generally non-refundable (without ordinary prorated refunds), and cancelling before your next renewal stops future charges while keeping paid access through the end of the current period. Verified billing errors are reviewed and mandatory statutory rights remain preserved. Read our Refund & Cancellation Policy at gamiflow.com/refund-policy or email support@gamiflow.com to ask about plan availability and workspace access.',
+      'Gamiflow offers monthly and annual paid plans with no free plan or free trial. You can explore 15 interactive demos on this website before subscribing. Paid subscriptions are billed in advance and are generally non-refundable (without ordinary prorated refunds), and cancelling before your next renewal stops future charges while keeping paid access through the end of the current period. Verified billing errors are reviewed and mandatory statutory rights remain preserved. Review plans at gamiflow.com/pricing, read our Refund & Cancellation Policy at gamiflow.com/refund-policy, or email support@gamiflow.com to ask about plan availability and workspace access.',
   },
   {
     question: 'Can I track campaign performance and export results?',
@@ -66,29 +79,35 @@ const FAQS = [
   },
 ];
 
-const FAQ = () => {
+const FAQ = ({
+  id = 'faq',
+  eyebrow = 'Frequently Asked Questions',
+  title = "Got questions? We've got answers.",
+  items = FAQS,
+  className = 'w-full bg-[#ddebfb] pt-8 pb-16 md:pt-12 md:pb-24 overflow-x-clip',
+}: FaqProps) => {
   const [activeQuestion, setActiveQuestion] = useState<number>(0);
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section id="faq" className="w-full bg-[#ddebfb] pt-8 pb-16 md:pt-12 md:pb-24 overflow-x-clip">
+    <section id={id} className={className}>
       <div className="gf-container max-w-[920px]">
         <div className="flex flex-col items-center text-center mb-10 md:mb-12">
           <div className="inline-flex items-center gap-2 mb-3">
             <span className="w-2 h-2 rounded-[2px] bg-[#2563EB]" aria-hidden="true" />
             <span className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.08em] text-[#1D4ED8]">
-              Frequently Asked Questions
+              {eyebrow}
             </span>
           </div>
           <h2 className="m-0 font-bold text-[#0F172A] tracking-[-0.025em] leading-[1.1] text-[clamp(30px,4vw,48px)]">
-            Got questions? We&apos;ve got answers.
+            {title}
           </h2>
         </div>
 
         <div className="flex flex-col gap-3">
-          {FAQS.map((item, idx) => {
+          {items.map((item, idx) => {
             const isOpen = activeQuestion === idx;
-            const panelId = `faq-panel-${idx}`;
+            const panelId = `${id}-panel-${idx}`;
             return (
               <div
                 key={item.question}

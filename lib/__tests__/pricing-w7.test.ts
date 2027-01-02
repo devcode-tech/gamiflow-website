@@ -642,3 +642,45 @@ test('invalid content in a verified recurring publication throws to preserve las
   assert.equal(rolledBack.state, 'live')
   assert.equal(rolledBack.snapshot?.snapshotVersion, good.snapshotVersion)
 })
+
+test('W20-A dedicated /pricing surface shares authoritative snapshot, revalidation, and truthful paid-only navigation', () => {
+  const pricingPageSrc = readFileSync(resolve(__dirname, '../../app/pricing/page.tsx'), 'utf8')
+  const revalidateRouteSrc = readFileSync(
+    resolve(__dirname, '../../app/api/revalidate/pricing/route.ts'),
+    'utf8'
+  )
+  const revalidationLibSrc = readFileSync(resolve(__dirname, '../../lib/pricing-revalidation.ts'), 'utf8')
+  const sitemapSrc = readFileSync(resolve(__dirname, '../../app/sitemap.ts'), 'utf8')
+  const siteHeaderSrc = readFileSync(resolve(__dirname, '../../components/SiteHeader.tsx'), 'utf8')
+  const footerSrc = readFileSync(
+    resolve(__dirname, '../../components/templates/smm-agency-landing-page-growlio/Footer Growlio.tsx'),
+    'utf8'
+  )
+
+  // /pricing consumes exact same authoritative loader and 1h ISR fallback
+  assert.match(pricingPageSrc, /export const revalidate = 3600/)
+  assert.match(pricingPageSrc, /loadAuthoritativePricingForPage/)
+  assert.match(pricingPageSrc, /PricingGrowlio/)
+  assert.match(pricingPageSrc, /canonical:\s*'\/pricing'/)
+  assert.match(pricingPageSrc, /\/refund-policy/)
+  assert.match(pricingPageSrc, /\/terms/)
+  assert.match(pricingPageSrc, /no free plan or free trial/i)
+  assert.doesNotMatch(pricingPageSrc, /useEffect|fetch\(|NEXT_PUBLIC_PRICING_SNAPSHOT_URL|dodo|instant activation/i)
+
+  // Signed revalidation webhook invalidates both / and /pricing
+  assert.match(revalidateRouteSrc, /revalidatePath\('\/',\s*'page'\)/)
+  assert.match(revalidateRouteSrc, /revalidatePath\('\/pricing',\s*'page'\)/)
+  assert.match(revalidationLibSrc, /'\/pricing'/)
+
+  // Sitemap and navigation include /pricing, Create Account, and Open App
+  assert.match(sitemapSrc, /\/pricing/)
+  assert.match(siteHeaderSrc, /https:\/\/app\.gamiflow\.com\/auth\/signup/)
+  assert.match(siteHeaderSrc, /https:\/\/app\.gamiflow\.com\/auth\/login/)
+  assert.match(siteHeaderSrc, /Create Account/)
+  assert.match(siteHeaderSrc, /Open App/)
+  assert.match(siteHeaderSrc, /href:\s*'\/pricing'/)
+  assert.match(footerSrc, /https:\/\/app\.gamiflow\.com\/auth\/signup/)
+  assert.match(footerSrc, /https:\/\/app\.gamiflow\.com\/auth\/login/)
+  assert.match(footerSrc, /Create Account/)
+  assert.match(footerSrc, /href="\/pricing"/)
+})

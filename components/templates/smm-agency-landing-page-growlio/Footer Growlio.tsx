@@ -53,7 +53,18 @@ const FLOATING_TILES = [
   },
 ] as const;
 
-const Footer = () => {
+export interface FooterProps {
+  /** True on the homepage (`/`) so section anchors scroll in-page. */
+  isHome?: boolean;
+  /** Override FAQ anchor destination on subpages (e.g. `#pricing-faq`). */
+  faqHref?: string;
+}
+
+const Footer = ({ isHome = true, faqHref }: FooterProps) => {
+  const sectionPrefix = isHome ? '' : '/';
+  const resolvedFaqHref = faqHref ?? `${sectionPrefix}#faq`;
+  const ctaHref = isHome ? '#pricing' : '/pricing#pricing';
+  const ctaLabel = isHome ? 'View Plans' : 'Compare Plans';
   const footerRef = useRef<HTMLElement>(null);
   const eyesRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
@@ -170,11 +181,11 @@ const Footer = () => {
 
         {/* Original Signature White Pill-in-Ring Pricing CTA — immediately visible with no delayed entrance */}
         <a
-          href="#pricing"
+          href={ctaHref}
           className="group mt-8 inline-flex items-center gap-2 p-1.5 rounded-full border-[1.5px] border-white hover:border-[#DBEAFE] no-underline transition-colors"
         >
           <span className="px-7 min-h-[48px] rounded-full bg-white group-hover:bg-[#EFF6FF] text-[#1D4ED8] text-[17px] sm:text-[19px] font-bold flex items-center justify-center transition-colors">
-            View Plans
+            {ctaLabel}
           </span>
           <span
             aria-hidden="true"
@@ -234,8 +245,8 @@ const Footer = () => {
             {/* Brand Column */}
             <div className="col-span-2 md:col-span-3 lg:col-span-1 flex flex-col items-start">
               <a
-                href="#"
-                aria-label="Gamiflow — back to top"
+                href={isHome ? '#' : '/'}
+                aria-label={isHome ? 'Gamiflow — back to top' : 'Gamiflow — home'}
                 className="inline-flex items-center rounded-full bg-white/95 px-3.5 py-2 shadow-sm no-underline mb-3.5"
               >
                 <GamiflowLogo variant="horizontal-light" className="h-[22px] w-auto" />
@@ -252,25 +263,25 @@ const Footer = () => {
               </h3>
               <ul className="list-none m-0 p-0 flex flex-col gap-1 items-start">
                 <li>
-                  <a href="#game-preview" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                  <a href={`${sectionPrefix}#game-preview`} className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
                     <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
                     <span>Playable Catalog</span>
                   </a>
                 </li>
                 <li>
-                  <a href="#product-walkthrough" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                  <a href={`${sectionPrefix}#product-walkthrough`} className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
                     <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
                     <span>Platform Walkthrough</span>
                   </a>
                 </li>
                 <li>
-                  <a href="#why-gamiflow" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                  <a href={`${sectionPrefix}#why-gamiflow`} className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
                     <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
                     <span>Why Gamiflow</span>
                   </a>
                 </li>
                 <li>
-                  <a href="#pricing" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                  <a href="/pricing" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
                     <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
                     <span>Pricing</span>
                   </a>
@@ -363,6 +374,12 @@ const Footer = () => {
               </h3>
               <ul className="list-none m-0 p-0 flex flex-row flex-wrap gap-x-5 gap-y-1 md:flex-col md:gap-1 items-start">
                 <li>
+                  <a href="https://app.gamiflow.com/auth/signup" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-semibold text-white hover:text-[#DBEAFE] no-underline">
+                    <span className="w-1.5 h-1.5 rounded-[1px] bg-white" aria-hidden="true" />
+                    <span>Create Account</span>
+                  </a>
+                </li>
+                <li>
                   <a href="https://app.gamiflow.com/auth/login" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
                     <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
                     <span>Open App</span>
@@ -375,7 +392,7 @@ const Footer = () => {
                   </a>
                 </li>
                 <li>
-                  <a href="#faq" className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
+                  <a href={resolvedFaqHref} className="inline-flex items-center gap-2 min-h-[36px] text-[14.5px] font-medium text-[#EFF6FF] hover:text-white no-underline">
                     <span className="w-1.5 h-1.5 rounded-[1px] bg-[#DBEAFE]/75" aria-hidden="true" />
                     <span>FAQ</span>
                   </a>

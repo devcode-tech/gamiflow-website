@@ -51,7 +51,7 @@ export function SolutionPageShell({ solution }: SolutionPageShellProps) {
               Live Demos
             </Link>
             <Link
-              href="/#pricing"
+              href="/pricing"
               className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#334155] hover:bg-[#EFF6FF] hover:text-[#1D4ED8] no-underline transition-colors"
             >
               Pricing
@@ -190,7 +190,7 @@ export function SolutionPageShell({ solution }: SolutionPageShellProps) {
                 Try 15 Live Demos
               </Link>
               <Link
-                href="/#pricing"
+                href="/pricing"
                 className="inline-flex items-center justify-center rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-bold px-6 min-h-[42px] no-underline transition-colors"
               >
                 View Plans
@@ -220,6 +220,9 @@ export function SolutionPageShell({ solution }: SolutionPageShellProps) {
         <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs text-[#475569]">
           <span>© {new Date().getFullYear()} Gamiflow. All rights reserved.</span>
           <div className="flex flex-wrap items-center gap-5">
+            <Link href="/pricing" className="text-[#334155] hover:text-[#1D4ED8] no-underline font-medium">
+              Pricing
+            </Link>
             <Link href="/support" className="text-[#334155] hover:text-[#1D4ED8] no-underline font-medium">
               Support
             </Link>
