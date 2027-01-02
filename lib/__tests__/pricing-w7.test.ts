@@ -665,6 +665,7 @@ test('W20-A dedicated /pricing surface shares authoritative snapshot, revalidati
   assert.match(pricingPageSrc, /\/refund-policy/)
   assert.match(pricingPageSrc, /\/terms/)
   assert.match(pricingPageSrc, /no free plan or free trial/i)
+  assert.doesNotMatch(pricingPageSrc, /'@type':\s*'Offer'|"@type":\s*"Offer"/)
   assert.doesNotMatch(pricingPageSrc, /useEffect|fetch\(|NEXT_PUBLIC_PRICING_SNAPSHOT_URL|dodo|instant activation/i)
 
   // Signed revalidation webhook invalidates both / and /pricing

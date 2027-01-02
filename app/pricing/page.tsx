@@ -4,7 +4,6 @@ import PricingGrowlio from '@/components/templates/smm-agency-landing-page-growl
 import FAQGrowlio, { type FaqItem } from '@/components/templates/smm-agency-landing-page-growlio/FAQ Growlio';
 import FooterGrowlio from '@/components/templates/smm-agency-landing-page-growlio/Footer Growlio';
 import { loadAuthoritativePricingForPage } from '@/lib/pricing-loader';
-import { formatMinorAmount } from '@/lib/pricing-snapshot';
 
 // Event-driven on-demand revalidation via POST /api/revalidate/pricing
 // with mandatory 1-hour fallback ISR revalidation interval (matches app/page.tsx).
@@ -86,51 +85,10 @@ const PRICING_FAQS: FaqItem[] = [
   },
 ];
 
-function formatOfferPrice(amountMinor: number, currency: string): string | null {
-  try {
-    const base = new Intl.NumberFormat('en-US', { style: 'currency', currency });
-    const fractionDigits = base.resolvedOptions().maximumFractionDigits ?? 2;
-    return (amountMinor / Math.pow(10, fractionDigits)).toFixed(fractionDigits);
-  } catch {
-    return null;
-  }
-}
-
-function buildStructuredData(pricingState: Awaited<ReturnType<typeof loadAuthoritativePricingForPage>>) {
-  const recurringPlans =
-    pricingState.state === 'live' && pricingState.snapshot
-      ? pricingState.snapshot.plans.filter((p) => (p.offerGroup ?? 'recurring') === 'recurring')
-      : [];
-
-  const offers = recurringPlans.flatMap((plan) => {
-    const entries: Array<Record<string, unknown>> = [];
-    if (typeof plan.monthlyAmountMinor === 'number' && Number.isFinite(plan.monthlyAmountMinor)) {
-      const price = formatOfferPrice(plan.monthlyAmountMinor, plan.currency);
-      if (price && formatMinorAmount(plan.monthlyAmountMinor, plan.currency)) {
-        entries.push({
-          '@type': 'Offer',
-          name: `${plan.planName} (Monthly)`,
-          price,
-          priceCurrency: plan.currency,
-          url: 'https://gamiflow.com/pricing',
-        });
-      }
-    }
-    if (typeof plan.annualAmountMinor === 'number' && Number.isFinite(plan.annualAmountMinor)) {
-      const price = formatOfferPrice(plan.annualAmountMinor, plan.currency);
-      if (price && formatMinorAmount(plan.annualAmountMinor, plan.currency)) {
-        entries.push({
-          '@type': 'Offer',
-          name: `${plan.planName} (Annual)`,
-          price,
-          priceCurrency: plan.currency,
-          url: 'https://gamiflow.com/pricing',
-        });
-      }
-    }
-    return entries;
-  });
-
+// Structured data intentionally omits Offer/checkout availability markup until
+// self-serve online purchasing is operational. Retain accurate WebPage,
+// BreadcrumbList, and FAQPage metadata.
+function buildStructuredData() {
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -160,26 +118,13 @@ function buildStructuredData(pricingState: Awaited<ReturnType<typeof loadAuthori
           },
         })),
       },
-      ...(offers.length > 0
-        ? [
-            {
-              '@type': 'SoftwareApplication',
-              '@id': 'https://gamiflow.com/#application',
-              name: 'Gamiflow',
-              applicationCategory: 'BusinessApplication',
-              operatingSystem: 'Web',
-              url: 'https://gamiflow.com/',
-              offers,
-            },
-          ]
-        : []),
     ],
   };
 }
 
 export default async function PricingPage() {
   const pricingState = await loadAuthoritativePricingForPage();
-  const structuredData = buildStructuredData(pricingState);
+  const structuredData = buildStructuredData();
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[#ddebfb]">
